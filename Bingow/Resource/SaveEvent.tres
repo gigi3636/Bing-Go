@@ -1,0 +1,6 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dhaja8f3856qr"]
+
+[ext_resource type="Script" path="res://Script/Res/SaveEvent.cs" id="1_617kl"]
+
+[resource]
+script = ExtResource("1_617kl")

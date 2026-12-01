@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 public partial class AutoTicketPrinting : Upgrade
 {
     [Export] private SelectorManager selectorManagerRef;
-    [Export] private PlayerStatus playerStatusRes;
+    [Export] private PlayerDataRes playerStatusRes;
     [Export] private Control printerScreen;
     private TicketData ticketToPrint;
 
@@ -15,8 +15,8 @@ public partial class AutoTicketPrinting : Upgrade
 
     private int currentSpeedLevel = 0;
 
-    [Export] private float timeReductionPerLevel = 0.6f;
-    private const float MIN_PRINT_TIME = 0.1f;
+    [Export] private float timeReductionPerLevel = 0.4f;
+    private const float MIN_PRINT_TIME = 0.2f;
 
     public void Initialize()
     {

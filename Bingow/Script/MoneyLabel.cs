@@ -4,7 +4,7 @@ using System.Globalization;
 
 public partial class MoneyLabel : Label
 {
-    [Export] private PlayerStatus playerStatusRes;
+    [Export] private PlayerDataRes playerStatusRes;
 
     private double previousMoney = -1;
     private Tween moneyTween;

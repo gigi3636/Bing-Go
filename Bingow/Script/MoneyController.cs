@@ -4,7 +4,7 @@ using static TicketSpotUpgradeButton;
 
 public partial class MoneyController : Node
 {
-	[Export] private PlayerStatus playerStatusRes;
+	[Export] private PlayerDataRes playerStatusRes;
 	[Export] private BingoCage bingoCageRef;
 	[Export] private AugmentCountdwon augmentCountdwonRef;
 
@@ -16,7 +16,6 @@ public partial class MoneyController : Node
 	{
 		bingoCageRef.OnNewBall += OnBallBuyed;
 		augmentCountdwonRef.OnAugment += IncreaseBallsCost;
-        augmentCountdwonRef.OnPayoutAction += PayBills;
 
     }
 
@@ -24,7 +23,6 @@ public partial class MoneyController : Node
     {
         bingoCageRef.OnNewBall -= OnBallBuyed;
         augmentCountdwonRef.OnAugment -= IncreaseBallsCost;
-        augmentCountdwonRef.OnPayoutAction -= PayBills;
 
         base._ExitTree();
     }
@@ -35,12 +33,6 @@ public partial class MoneyController : Node
 
         playerStatusRes.BuyBall();
 	}
-
-
-    private void PayBills()
-    {
-        BuySomething(10);
-    }
 
     private void BuySomething(int pAmount)
     {
@@ -70,7 +62,6 @@ public partial class MoneyController : Node
         }
         else
         {
-            GD.Print(" no money u broke asf u cant ");
         }
     }   
 
@@ -80,9 +71,6 @@ public partial class MoneyController : Node
 
         if (pSpotCost <= playerStatusRes.playerCurrentMoney)
 		{
-
-            GD.Print("buyed");
-
             BuySomething(pSpotCost);
 			pBuySpot();
 		}

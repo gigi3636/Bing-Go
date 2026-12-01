@@ -1,0 +1,68 @@
+[gd_scene load_steps=6 format=3 uid="uid://ct5bf0d87k3ci"]
+
+[ext_resource type="Script" path="res://Script/SceneSwitcher.cs" id="1_p4gs4"]
+[ext_resource type="Resource" uid="uid://bqv3xrd5c1nc3" path="res://Resource/SceneEventRes.tres" id="2_wa0hq"]
+[ext_resource type="PackedScene" uid="uid://cq0xriu77qsm3" path="res://Scene/BlackMarket/BlackMarketStock.tscn" id="3_npcmr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_70hkl"]
+font_size = 121
+
+[sub_resource type="LabelSettings" id="LabelSettings_nvrom"]
+font_size = 161
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 695.0
+offset_right = 1297.0
+offset_bottom = 780.0
+focus_mode = 0
+text = "Play"
+
+[node name="BlackMarketButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 856.0
+offset_right = 1297.0
+offset_bottom = 941.0
+focus_mode = 0
+text = "Black market
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 665.0
+offset_right = 892.0
+offset_bottom = 335.0
+text = "Call 
+It A "
+label_settings = SubResource("LabelSettings_70hkl")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 908.0
+offset_top = 60.0
+offset_right = 1433.0
+offset_bottom = 281.0
+text = "BINGO"
+label_settings = SubResource("LabelSettings_nvrom")
+
+[node name="SceneSwitcher" type="Node2D" parent="."]
+script = ExtResource("1_p4gs4")
+sceneEvent = ExtResource("2_wa0hq")
+
+[node name="BlackMarketStock" parent="." instance=ExtResource("3_npcmr")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Button" to="SceneSwitcher" method="_on_button_pressed"]
+[connection signal="pressed" from="BlackMarketButton" to="BlackMarketStock" method="_on_black_market_button_pressed"]

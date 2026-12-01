@@ -12,11 +12,18 @@ public partial class TicketMoover : Node2D
 
     private TicketSpot ticketSpotAvailableRef;
 
+
     public override void _Ready()
     {
 
         TicketEventBus.OnFreeTicketSpotEnter += SetAvailableTicketSpot;
         TicketEventBus.OnFreeTicketSpotExit += ExitTicketSpot;
+    }
+    public override void _ExitTree()
+    {
+
+        TicketEventBus.OnFreeTicketSpotEnter -= SetAvailableTicketSpot;
+        TicketEventBus.OnFreeTicketSpotExit -= ExitTicketSpot;
     }
 
     private void _on_texture_button_button_down()
@@ -34,7 +41,6 @@ public partial class TicketMoover : Node2D
     private void _on_texture_button_mouse_entered()
     {
         if (isTicketMooving) return;
-
         Ticket topTicket = ticketQueuRef.GetTicketFromQueu();
         if (topTicket != null)
         {
@@ -73,7 +79,6 @@ public partial class TicketMoover : Node2D
             ResteTicketPosition();
         }
 
-
         isTicketMooving = false;
         ticketSpotAvailableRef = null;
         
@@ -92,11 +97,14 @@ public partial class TicketMoover : Node2D
 
     public void SetAvailableTicketSpot(TicketSpot pTicketSpot)
     {
+
         ticketSpotAvailableRef = pTicketSpot;
     }
 
-    public void ExitTicketSpot()
+    public void ExitTicketSpot(TicketSpot pTicketSpot)
     {
+        if (pTicketSpot != ticketSpotAvailableRef) return;
+
         ticketSpotAvailableRef = null;
     }
 

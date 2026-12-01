@@ -87,11 +87,13 @@ public partial class BlackMarrketBallVisuel : TextureRect
 
         if (ballRes != null && !ballRes.isUnlocked)
         {
+            AudioManager.Instance.PlaySfx("Lock");
             activeTween = CreateTween();
             activeTween.TweenProperty(this, "rotation_degrees", -12f, 0.05f);
             activeTween.TweenProperty(this, "rotation_degrees", 12f, 0.05f);
             activeTween.TweenProperty(this, "rotation_degrees", -6f, 0.05f);
             activeTween.TweenProperty(this, "rotation_degrees", 0f, 0.05f);
+
             return;
         }
 

@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("5_3kvgk")
-Cost = 100
-Value = 400
+Cost = 15
+Value = 80
 Column = 4
 Row = 4
 TimeToPrint = 2.0

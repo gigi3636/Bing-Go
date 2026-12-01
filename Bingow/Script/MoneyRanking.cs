@@ -4,7 +4,8 @@ using System.Globalization;
 
 public partial class MoneyRanking : Node
 {
-    [Export] private PlayerStatus playerStatusRes;
+    [Export] private PlayerDataRes playerStatusRes;
+    [Export] private RankingCheck rankingCheck;
 
     [Export] private Control upperContainer;
     [Export] private Control playerContainer;
@@ -16,172 +17,305 @@ public partial class MoneyRanking : Node
     [Export] private Label nexRankLabel;
     [Export] private Label lastRankLabel;
 
-    private double nextMoneyCap;
-    private double lastMoneyCap;
-    private int playerRanking;
-    private const int PLAYER_NUMBER = 100;
+    [ExportGroup("Reglages de simulation des bots")]
+    [Export] private double startMoney = 100;
+    [Export] private double roundDurationSeconds = 180.0; 
+    [Export] private double luckVariance = 0.12;          
+    [Export] private double spendMinRatio = 0.20;        
+    [Export] private double spendMaxRatio = 0.45;         
+    [Export] private float buyIntervalMin = 6.0f;        
+    [Export] private float buyIntervalMax = 18.0f;        
+    [Export] private float critChance = 0.08f;           
 
-    private RandomNumberGenerator rand = new RandomNumberGenerator();
+    private const int PLAYER_NUMBER = RankingCheck.PLAYER_START;
+    private const int BOT_COUNT = PLAYER_NUMBER - 1;
+    private const double SPEND_COMPENSATION = 1.10;       
+
+    private struct BotState
+    {
+        public double Money;
+        public double TargetRate;     
+        public double LuckFactor;      
+        public double RecoverySpeed;  
+        public double GainTimer;      
+        public double BuyTimer;       
+    }
+
+    private BotState[] bots = new BotState[BOT_COUNT];
+    private RandomNumberGenerator simRng = new RandomNumberGenerator();
+    private double elapsedSeconds = 0.0;
+
+    public int currentRank { get; private set; } = PLAYER_NUMBER;
+    private int displayedRank = PLAYER_NUMBER;
+    private double nextMoneyCap = double.NaN;
+    private double lastMoneyCap = double.NaN;
+
     private bool isAnimating = false;
+    private int activeBotCount = BOT_COUNT;
 
     private float upperOriginalY;
     private float playerOriginalY;
     private float lowerOriginalY;
 
-    private double botSimulationTimer = 0;
-
-    public override void _Process(double delta)
-    {
-        if (isAnimating) return;
-
-        botSimulationTimer += delta;
-        if (botSimulationTimer >= 2.0)
-        {
-            botSimulationTimer = 0;
-            SimulateBots();
-        }
-
-        CheckRankProgress();
-    }
-
-    private void SimulateBots()
-    {
-        float nextBotChange = rand.RandfRange(-0.015f, 0.035f);
-        float lastBotChange = rand.RandfRange(-0.015f, 0.035f);
-
-        nextMoneyCap += Math.Round(nextMoneyCap * nextBotChange);
-        lastMoneyCap += Math.Round(lastMoneyCap * lastBotChange);
-
-        if (nextMoneyCap <= playerStatusRes.playerCurrentMoney)
-        {
-            nextMoneyCap = playerStatusRes.playerCurrentMoney + 1;
-        }
-        if (lastMoneyCap >= playerStatusRes.playerCurrentMoney)
-        {
-            lastMoneyCap = playerStatusRes.playerCurrentMoney - 1;
-        }
-
-        UpdateUI();
-    }
-
     public override void _Ready()
     {
-        nextMoneyCap = Math.Round(playerStatusRes.playerCurrentMoney * rand.RandfRange(1.05f, 1.3f));
-        lastMoneyCap = Math.Round(playerStatusRes.playerCurrentMoney * rand.RandfRange(0.7f, 0.95f));
-        playerRanking = PLAYER_NUMBER - 7;
+        rankingCheck.OnRemoveRank += RemovRanks;
+        var rand = new RandomNumberGenerator();
+
+        if (playerStatusRes.leaderboardSeed == 0)
+        {
+            playerStatusRes.leaderboardSeed = (int)(rand.Randi() % int.MaxValue) + 1;
+            playerStatusRes.leaderboardStartUnix = Time.GetUnixTimeFromSystem();
+        }
+
+        simRng.Seed = (ulong)playerStatusRes.leaderboardSeed;
+        elapsedSeconds = Math.Max(0, Time.GetUnixTimeFromSystem() - playerStatusRes.leaderboardStartUnix);
+
+        GenerateBots(playerStatusRes.leaderboardSeed);
 
         upperOriginalY = upperContainer.Position.Y;
         playerOriginalY = playerContainer.Position.Y;
         lowerOriginalY = lowerContainer.Position.Y;
 
+        ComputeLeaderboard();
+        displayedRank = currentRank;
         UpdateUI();
     }
 
-    private void CheckRankProgress()
+    public override void _ExitTree()
     {
-        if (playerStatusRes.playerCurrentMoney >= nextMoneyCap)
+        rankingCheck.OnRemoveRank -= RemovRanks;
+    }
+
+    private void GenerateBots(int seed)
+    {
+        var rng = new RandomNumberGenerator();
+        int[] cutoffs = rankingCheck.RoundCutoffs;
+        double[] targets = rankingCheck.RoundTargetMoney;
+        int rounds = Math.Min(cutoffs.Length, targets.Length);
+
+        int[] gateIdx = new int[rounds];
+        double[] gateRate = new double[rounds];
+
+        for (int r = 0; r < rounds; r++)
         {
-            RankUpSequence();
+            gateIdx[r] = Math.Clamp(cutoffs[r] - 1, 0, BOT_COUNT - 1);
+            double roundNum = r + 1;
+            gateRate[r] = Math.Log(Math.Max(1.01, targets[r] / startMoney)) / roundNum;
         }
-        else if (playerStatusRes.playerCurrentMoney <= lastMoneyCap)
+
+        double weakestRate = gateRate[0] * 0.25;
+        double initialRounds = elapsedSeconds / roundDurationSeconds;
+
+        for (int i = 0; i < BOT_COUNT; i++)
         {
-            RankDownSequence();
+            rng.Seed = (ulong)seed * 1000UL + (ulong)i;
+
+            double baseRate;
+            if (i >= gateIdx[0])
+            {
+                int span = (BOT_COUNT - 1) - gateIdx[0];
+                double t = span > 0 ? (double)(i - gateIdx[0]) / span : 0.0;
+                baseRate = gateRate[0] + (weakestRate - gateRate[0]) * t;
+            }
+            else if (i <= gateIdx[rounds - 1])
+            {
+                baseRate = gateRate[rounds - 1];
+            }
+            else
+            {
+                baseRate = gateRate[0];
+                for (int r = 0; r < rounds - 1; r++)
+                {
+                    if (i <= gateIdx[r] && i >= gateIdx[r + 1])
+                    {
+                        int span = gateIdx[r] - gateIdx[r + 1];
+                        double t = span > 0 ? (double)(gateIdx[r] - i) / span : 0.0;
+                        baseRate = gateRate[r] + (gateRate[r + 1] - gateRate[r]) * t;
+                        break;
+                    }
+                }
+            }
+
+            double luck = 1.0 + rng.RandfRange((float)-luckVariance, (float)luckVariance);
+
+            double initialMoney = elapsedSeconds <= 0.1
+                ? startMoney
+                : startMoney * Math.Exp(baseRate * initialRounds) * luck;
+
+            bots[i] = new BotState
+            {
+                Money = initialMoney,
+                TargetRate = baseRate,
+                LuckFactor = luck,
+                RecoverySpeed = rng.RandfRange(0.18f, 0.35f),
+                GainTimer = rng.RandfRange(0.15f, 0.8f),
+                BuyTimer = rng.RandfRange(buyIntervalMin * 0.5f, buyIntervalMax)
+            };
         }
     }
 
-    private void RankUpSequence()
+    private void SimulateBots(double delta)
+    {
+        elapsedSeconds += delta;
+        double roundsElapsed = elapsedSeconds / roundDurationSeconds;
+
+        for (int i = 0; i < activeBotCount; i++)
+        {
+            ref BotState bot = ref bots[i];
+
+            double expected = startMoney * Math.Exp(bot.TargetRate * roundsElapsed)
+                              * bot.LuckFactor * SPEND_COMPENSATION;
+
+            bot.GainTimer -= delta;
+            if (bot.GainTimer <= 0.0)
+            {
+                double tickInterval = simRng.RandfRange(0.2f, 0.85f);
+                bot.GainTimer = tickInterval;
+
+                double baseIncome = expected * (bot.TargetRate / roundDurationSeconds) * tickInterval;
+
+                double catchUp = 0.0;
+                if (bot.Money < expected)
+                {
+                    catchUp = (expected - bot.Money) * bot.RecoverySpeed * tickInterval;
+                }
+                else
+                {
+                    baseIncome *= 0.55;
+                }
+
+                double variance = simRng.RandfRange(0.4f, 1.6f);
+                if (simRng.Randf() < critChance)
+                {
+                    variance *= simRng.RandfRange(2.0f, 3.5f); 
+                }
+
+                bot.Money += Math.Max(0.0, (baseIncome + catchUp) * variance);
+            }
+
+            bot.BuyTimer -= delta;
+            if (bot.BuyTimer <= 0.0)
+            {
+                bot.BuyTimer = simRng.RandfRange(buyIntervalMin, buyIntervalMax);
+
+                if (bot.Money > startMoney * 1.05 && bot.Money >= expected * 0.80)
+                {
+                    double spendRatio = simRng.RandfRange((float)spendMinRatio, (float)spendMaxRatio);
+                    bot.Money *= (1.0 - spendRatio);
+                }
+            }
+        }
+    }
+
+    private void ComputeLeaderboard()
+    {
+        double money = playerStatusRes.playerCurrentMoney;
+
+        int botsAbove = 0;
+        double closestAbove = double.MaxValue;
+        double closestBelow = double.MinValue;
+
+        for (int i = 0; i < activeBotCount; i++)
+        {
+            double v = Math.Round(bots[i].Money);
+
+            if (v >= money)
+            {
+                botsAbove++;
+                if (v < closestAbove) closestAbove = v;
+            }
+            else if (v > closestBelow)
+            {
+                closestBelow = v;
+            }
+        }
+
+        currentRank = botsAbove + 1;
+        nextMoneyCap = botsAbove > 0 ? closestAbove : double.NaN;
+        lastMoneyCap = botsAbove < activeBotCount ? closestBelow : double.NaN;
+    }
+
+    public override void _Process(double delta)
+    {
+        SimulateBots(delta);
+
+        if (isAnimating) return;
+
+        ComputeLeaderboard();
+
+        if (currentRank < displayedRank)
+            RankChangeSequence(true);
+        else if (currentRank > displayedRank)
+            RankChangeSequence(false);
+        else
+            UpdateUI();
+    }
+
+    private void RankChangeSequence(bool rankUp)
     {
         isAnimating = true;
+        displayedRank = currentRank;
 
-        playerRanking--;
-        lastMoneyCap = nextMoneyCap;
-        nextMoneyCap = Math.Round(playerStatusRes.playerCurrentMoney * rand.RandfRange(1.05f, 1.3f));
+        Control moving = rankUp ? upperContainer : lowerContainer;
+        Control leaving = rankUp ? lowerContainer : upperContainer;
+        float movingOriginalY = rankUp ? upperOriginalY : lowerOriginalY;
+        float movingTargetY = rankUp ? lowerOriginalY : upperOriginalY;
+        float leavingOriginalY = rankUp ? lowerOriginalY : upperOriginalY;
+        float leavingOffset = rankUp ? 60f : -60f;
 
-        playerContainer.SelfModulate = nextMoneyLabelRef.LabelSettings.FontColor;
+        playerContainer.SelfModulate = rankUp
+            ? nextMoneyLabelRef.LabelSettings.FontColor
+            : lastMoneyLabelRef.LabelSettings.FontColor;
+
+        float scaleTarget = rankUp ? 1.2f : 0.9f;
 
         Tween tween = CreateTween();
         tween.SetParallel(true);
 
         playerContainer.PivotOffset = playerContainer.Size / 2;
-        tween.TweenProperty(playerContainer, "scale", new Vector2(1.2f, 1.2f), 0.15f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+        tween.TweenProperty(playerContainer, "scale", new Vector2(scaleTarget, scaleTarget), 0.15f)
+            .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
         tween.TweenProperty(playerContainer, "scale", new Vector2(1f, 1f), 0.2f).SetDelay(0.15f);
 
-        tween.TweenProperty(upperContainer, "position:y", lowerOriginalY, 0.4f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+        tween.TweenProperty(moving, "position:y", movingTargetY, 0.4f)
+            .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
 
-        tween.TweenProperty(lowerContainer, "position:y", lowerOriginalY + 60f, 0.3f).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        tween.TweenProperty(lowerContainer, "modulate:a", 0f, 0.3f);
+        tween.TweenProperty(leaving, "position:y", leavingOriginalY + leavingOffset, 0.3f)
+            .SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        tween.TweenProperty(leaving, "modulate:a", 0f, 0.3f);
 
         tween.Chain().TweenCallback(Callable.From(() =>
         {
-            upperContainer.Position = new Vector2(upperContainer.Position.X, upperOriginalY - 60f);
-            upperContainer.Modulate = new Color(1, 1, 1, 0f);
+            moving.Position = new Vector2(moving.Position.X, movingOriginalY - leavingOffset);
+            moving.Modulate = new Color(1, 1, 1, 0f);
 
-            lowerContainer.Position = new Vector2(lowerContainer.Position.X, lowerOriginalY);
-            lowerContainer.Modulate = new Color(1, 1, 1, 1f);
+            leaving.Position = new Vector2(leaving.Position.X, leavingOriginalY);
+            leaving.Modulate = new Color(1, 1, 1, 1f);
 
+            ComputeLeaderboard();
+            displayedRank = currentRank;
             UpdateUI();
 
             Tween enterTween = CreateTween();
             enterTween.SetParallel(true);
-            enterTween.TweenProperty(upperContainer, "position:y", upperOriginalY, 0.3f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-            enterTween.TweenProperty(upperContainer, "modulate:a", 1f, 0.2f);
-
+            enterTween.TweenProperty(moving, "position:y", movingOriginalY, 0.3f)
+                .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+            enterTween.TweenProperty(moving, "modulate:a", 1f, 0.2f);
             enterTween.Chain().TweenCallback(Callable.From(() => { isAnimating = false; }));
 
-            playerContainer.SelfModulate = Colors.White;
-        }));
-    }
-
-    private void RankDownSequence()
-    {
-        isAnimating = true;
-
-        playerRanking++;
-        nextMoneyCap = lastMoneyCap;
-        lastMoneyCap = Math.Round(playerStatusRes.playerCurrentMoney * rand.RandfRange(0.7f, 0.95f));
-
-        playerContainer.SelfModulate = lastMoneyLabelRef.LabelSettings.FontColor;
-
-        Tween tween = CreateTween();
-        tween.SetParallel(true);
-
-        playerContainer.PivotOffset = playerContainer.Size / 2;
-        tween.TweenProperty(playerContainer, "scale", new Vector2(0.9f, 0.9f), 0.15f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-        tween.TweenProperty(playerContainer, "scale", new Vector2(1f, 1f), 0.2f).SetDelay(0.15f);
-
-        tween.TweenProperty(lowerContainer, "position:y", upperOriginalY, 0.4f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-
-        tween.TweenProperty(upperContainer, "position:y", upperOriginalY - 60f, 0.3f).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        tween.TweenProperty(upperContainer, "modulate:a", 0f, 0.3f);
-
-        tween.Chain().TweenCallback(Callable.From(() =>
-        {
-            lowerContainer.Position = new Vector2(lowerContainer.Position.X, lowerOriginalY + 60f);
-            lowerContainer.Modulate = new Color(1, 1, 1, 0f);
-
-            upperContainer.Position = new Vector2(upperContainer.Position.X, upperOriginalY);
-            upperContainer.Modulate = new Color(1, 1, 1, 1f);
-
-            UpdateUI();
-
-            Tween enterTween = CreateTween();
-            enterTween.SetParallel(true);
-            enterTween.TweenProperty(lowerContainer, "position:y", lowerOriginalY, 0.3f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-            enterTween.TweenProperty(lowerContainer, "modulate:a", 1f, 0.2f);
-
-            enterTween.Chain().TweenCallback(Callable.From(() => { isAnimating = false; }));
             playerContainer.SelfModulate = Colors.White;
         }));
     }
 
     private void UpdateUI()
     {
-        nextMoneyLabelRef.Text = FormatMoney(nextMoneyCap);
-        lastMoneyLabelRef.Text = FormatMoney(lastMoneyCap);
+        nextMoneyLabelRef.Text = double.IsNaN(nextMoneyCap) ? "-" : FormatMoney(nextMoneyCap);
+        lastMoneyLabelRef.Text = double.IsNaN(lastMoneyCap) ? "-" : FormatMoney(lastMoneyCap);
 
-        playerRankLabel.Text = "#" + playerRanking.ToString();
-        nexRankLabel.Text = "#" + (playerRanking - 1).ToString();
-        lastRankLabel.Text = "#" + (playerRanking + 1).ToString();
+        playerRankLabel.Text = "#" + currentRank;
+        nexRankLabel.Text = currentRank > 1 ? "#" + (currentRank - 1) : "-";
+        lastRankLabel.Text = currentRank < activeBotCount + 1 ? "#" + (currentRank + 1) : "-";
     }
 
     private string FormatMoney(double amount)
@@ -213,18 +347,46 @@ public partial class MoneyRanking : Node
 
         string formattedNumber;
         if (shortValue >= 100)
-        {
             formattedNumber = Math.Floor(shortValue).ToString("0", CultureInfo.InvariantCulture);
-        }
         else if (shortValue >= 10)
-        {
             formattedNumber = (Math.Floor(shortValue * 10) / 10).ToString("0.#", CultureInfo.InvariantCulture);
-        }
         else
-        {
             formattedNumber = (Math.Floor(shortValue * 100) / 100).ToString("0.##", CultureInfo.InvariantCulture);
-        }
 
         return $"{sign}{formattedNumber}{suffix}";
+    }
+
+    public void RemovRanks(int pRankAmount)
+    {
+        if (pRankAmount <= 0 || activeBotCount <= 0) return;
+
+        int toRemove = Math.Min(pRankAmount, activeBotCount);
+
+        for (int r = 0; r < toRemove; r++)
+        {
+            int minIdx = 0;
+            double minMoney = bots[0].Money;
+
+            for (int i = 1; i < activeBotCount; i++)
+            {
+                if (bots[i].Money < minMoney)
+                {
+                    minMoney = bots[i].Money;
+                    minIdx = i;
+                }
+            }
+
+            int last = activeBotCount - 1;
+            if (minIdx != last)
+            {
+                bots[minIdx] = bots[last];
+            }
+
+            activeBotCount--;
+        }
+
+        ComputeLeaderboard();
+        if (!isAnimating)
+            UpdateUI();
     }
 }

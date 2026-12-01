@@ -6,7 +6,7 @@ public partial class BallBag : Control
     public int bagPrice { get; private set; }
     public BagContaining bagContaining {  get; private set; }
 
-    public void Initialize(int pBagPrice , int pBallAmount, Func<IBallEffect> createBallFunc, int pPlayerNumberBalls )
+    public void Initialize(int pBagPrice , int pBallAmount, Func<BallEffectRes> createBallFunc, int pPlayerNumberBalls )
     {
         bagPrice = pBagPrice;
         bagContaining =  new BagContaining(pBallAmount, createBallFunc, pPlayerNumberBalls);

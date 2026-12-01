@@ -23,9 +23,10 @@ public partial class SpotInteractionManager : Node
     {
         if (!ticketSpotRef.isUnlocked) return;
 
+
         if (pIntruder.GetParent() is Ticket lTicket)
         {
-            TicketEventBus.ExitTikcetSpot();
+            TicketEventBus.ExitTikcetSpot(ticketSpotRef);
 
         }
 

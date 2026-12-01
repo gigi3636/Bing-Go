@@ -3,15 +3,16 @@ using System;
 
 public partial class AugmentCountdwon : Node
 {
-    private const float COUNTDOWN_TIME = 200;
+    private const float COUNTDOWN_TIME = 180;
+    private const int ADITIONAL_BALL_AMOUNT = 10;
     [Export] private Label countdownLabelRef;
+    [Export] private RunBallInventoryRes runBallInventory;
 
 
     private Timer countdownTimer;
     private Timer payoutTimer; 
 
     public Action OnAugment;
-    public Action OnPayoutAction; 
 
     public override void _Ready()
     {
@@ -27,7 +28,7 @@ public partial class AugmentCountdwon : Node
 
     public override void _Process(double delta)
     {
-        if (countdownTimer.TimeLeft > 0)
+        if (countdownTimer.TimeLeft > 0.1f)
         {
             int lTtotalSeconds = Mathf.CeilToInt((float)countdownTimer.TimeLeft);
 
@@ -45,8 +46,9 @@ public partial class AugmentCountdwon : Node
 
     public void OnTimerTimeOut()
     {
-        StartCountdown(); 
+        StartCountdown();
         OnAugment?.Invoke();
+        runBallInventory.ExpandRegistry(ADITIONAL_BALL_AMOUNT); 
     }
 
 

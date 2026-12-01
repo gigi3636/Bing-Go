@@ -7,22 +7,14 @@ public partial class BallUpgrader : Node
     [Export] private RichTextLabel textLabelRef;
     [Export] private TextureButton buyButtonRef;
 
-    public Action OnUpgradeBought;
+    public Action OnUpgradeRequested;
     private Tween upgradeTween;
 
     public override void _Ready()
     {
-        if (buyButtonRef == null)
-        {
-            buyButtonRef = GetNodeOrNull<TextureButton>("../TextureRect4/BuyButton");
-        }
-
-        if (buyButtonRef != null)
-        {
-            Callable.From(() => buyButtonRef.PivotOffset = buyButtonRef.Size / 2f).CallDeferred();
-            buyButtonRef.MouseEntered += OnButtonHover;
-            buyButtonRef.MouseExited += OnButtonExit;
-        }
+        Callable.From(() => buyButtonRef.PivotOffset = buyButtonRef.Size / 2f).CallDeferred();
+        buyButtonRef.MouseEntered += OnButtonHover;
+        buyButtonRef.MouseExited += OnButtonExit;
     }
 
     private void OnButtonHover()
@@ -43,20 +35,30 @@ public partial class BallUpgrader : Node
 
     public void UpdateVisuel(BallRes ballData)
     {
-        int lvl = ballData.ballLevel;
-        int nextLvl = lvl + 1;
+        if (ballData.ballName == EBallId.Basic)
+        {
+            textLabelRef.Text = "[center][color=gray]This cannot be upgraded[/color][/center]";
+            buyButtonRef.Visible = false;
+        }
+        else
+        {
+            buyButtonRef.Visible = true;
 
-        int dropIndex = Math.Min(lvl, Math.Max(0, ballData.dropPercents.Length - 1));
-        int nextDropIndex = Math.Min(nextLvl, Math.Max(0, ballData.dropPercents.Length - 1));
+            int lvl = ballData.ballLevel;
+            int nextLvl = lvl + 1;
 
-        int ballIndex = Math.Min(lvl, Math.Max(0, ballData.ballNumbers.Length - 1));
-        int nextBallIndex = Math.Min(nextLvl, Math.Max(0, ballData.ballNumbers.Length - 1));
+            int dropIndex = Math.Min(lvl, Math.Max(0, ballData.dropPercents.Length - 1));
+            int nextDropIndex = Math.Min(nextLvl, Math.Max(0, ballData.dropPercents.Length - 1));
 
-        textLabelRef.Text =
-            $"[center]Level {lvl} => [wave amp=25 freq=6][color=green]Level {nextLvl}[/color][/wave]\n" +
-            $"[font_size=8] \n[/font_size]" + 
-            $"Drop : {ballData.dropPercents[dropIndex]}% => [color=green]{ballData.dropPercents[nextDropIndex]}%[/color]\n" +
-            $"Balls : {ballData.ballNumbers[ballIndex]} => [color=green]{ballData.ballNumbers[nextBallIndex]}[/color][/center]";
+            int ballIndex = Math.Min(lvl, Math.Max(0, ballData.ballNumbers.Length - 1));
+            int nextBallIndex = Math.Min(nextLvl, Math.Max(0, ballData.ballNumbers.Length - 1));
+
+            textLabelRef.Text =
+                $"[center]Level {lvl} => [wave amp=25 freq=6][color=green]Level {nextLvl}[/color][/wave]\n" +
+                $"[font_size=8] \n[/font_size]" +
+                $"Drop : {ballData.dropPercents[dropIndex]}% => [color=green]{ballData.dropPercents[nextDropIndex]}%[/color]\n" +
+                $"Balls : {ballData.ballNumbers[ballIndex]} => [color=green]{ballData.ballNumbers[nextBallIndex]}[/color][/center]";
+        }
 
         textLabelRef.PivotOffset = textLabelRef.Size / 2f;
         upgradeTween?.Kill();
@@ -91,6 +93,6 @@ public partial class BallUpgrader : Node
                 .SetEase(Tween.EaseType.Out);
         }
 
-        OnUpgradeBought?.Invoke();
+        OnUpgradeRequested?.Invoke();
     }
 }

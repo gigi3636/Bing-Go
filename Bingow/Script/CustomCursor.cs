@@ -40,12 +40,14 @@ public partial class CustomCursor : Node
                 if (mouseEvent.Pressed)
                 {
                     Input.SetCustomMouseCursor(_curseurClicRedimensionne, Input.CursorShape.Arrow, hotspot);
-                    AudioManager.Instance.PlaySfx("MouseClick");
+                    AudioManager.Instance.PlaySfx("MouseDown");
 
                 }
                 else
                 {
                     Input.SetCustomMouseCursor(_curseurNormalRedimensionne, Input.CursorShape.Arrow, hotspot);
+                    AudioManager.Instance.PlaySfx("MouseUp");
+
                 }
             }
         }

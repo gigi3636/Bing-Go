@@ -22,8 +22,11 @@ public partial class TicketSpot : Node2D
     #region Public Properties
     public AutoStamper AutoStamperRef => autoStamperRef;
     public AutoFiller AutoFillerRef => autoFillerRef;
+    public AutoBingo AutoBingo => autoBingoRef;
     public bool isUnlocked { get; private set; }
     public bool isUsed { get; private set; } = false;
+
+
     public Ticket ticketContainer { get; private set; }
     public TicketSpotUpgrades ticketSpotUpgrades { get; private set; } = new TicketSpotUpgrades();
     #endregion
@@ -60,6 +63,7 @@ public partial class TicketSpot : Node2D
     public void SetNewTicket(Ticket pTicket, bool isAutoFilled)
     {
         isUsed = true;
+        pTicket.ZIndex = 10;
         ticketContainer = pTicket;
          autoStamperRef.SetNewTicket(pTicket);
 

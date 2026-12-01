@@ -5,10 +5,10 @@
 [ext_resource type="Script" path="res://Script/Shake.cs" id="3_nds8n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7g5x3"]
-size = Vector2(83, 115)
+size = Vector2(125, 163)
 
 [node name="BasicTicket" type="Control" node_paths=PackedStringArray("ticketTableVisual")]
-z_index = 2
+z_index = 100
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_0va4v")
@@ -38,8 +38,7 @@ stretch_mode = 5
 position = Vector2(99, 93)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-visible = false
-position = Vector2(2.5, 12.5)
+position = Vector2(-99.5, -82.5)
 shape = SubResource("RectangleShape2D_7g5x3")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]

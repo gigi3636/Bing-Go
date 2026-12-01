@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("5_hd2yl")
-Cost = 100000
-Value = 5
+Cost = 2000
+Value = 10000
 Column = 6
 Row = 6
 TimeToPrint = 5.0

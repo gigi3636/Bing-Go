@@ -3,7 +3,7 @@ using System;
 
 public partial class GameManager : Node
 {
-    [Export] private PlayerStatus playerStatusRes;
+    [Export] private PlayerDataRes playerStatusRes;
 
 
     public override void _Ready()

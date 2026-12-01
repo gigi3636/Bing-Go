@@ -1,8 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://2fgbsm3m67jt"]
+[gd_scene load_steps=39 format=3 uid="uid://2fgbsm3m67jt"]
 
 [ext_resource type="Script" path="res://Script/BingoCage/BingoCage.cs" id="1_cyemu"]
-[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatuRes.tres" id="2_o58nn"]
+[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatusRes.tres" id="2_o58nn"]
 [ext_resource type="Script" path="res://Script/BingoCage/BallSpawner.cs" id="3_430wu"]
+[ext_resource type="Resource" uid="uid://vdamoupmofu" path="res://Resource/RunBallInventoryRes.tres" id="3_mcvyc"]
 [ext_resource type="Texture2D" uid="uid://b40sjovm3aeyp" path="res://Assets/BingoCage/TubeFond1.png" id="3_t8m7g"]
 [ext_resource type="PackedScene" uid="uid://cqewmqjd2kqn7" path="res://Scene/BingoBall.tscn" id="4_ka7cr"]
 [ext_resource type="Script" path="res://Script/BingoCage/BallListManager.cs" id="5_kmfjr"]
@@ -18,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://d1uw5rxkb27xj" path="res://Assets/BingoCage/Boulier_frame1.png" id="16_70n8r"]
 [ext_resource type="Texture2D" uid="uid://casp2ek5r45ar" path="res://Assets/BingoCage/Boulier_frame2.png" id="17_4rwyi"]
 [ext_resource type="Texture2D" uid="uid://cdapb1k6o4fua" path="res://Assets/BingoCage/Boulier_frame3.png" id="18_1i3n2"]
+[ext_resource type="Texture2D" uid="uid://qf304dfgeilr" path="res://Assets/Bell/Switcher.png" id="18_a1v53"]
 [ext_resource type="Texture2D" uid="uid://bmgjr3u1ihx5u" path="res://Assets/BingoCage/Boulier_frame4.png" id="19_0maid"]
 [ext_resource type="Texture2D" uid="uid://c87qwnf1gn43v" path="res://Assets/BingoCage/Boulier_frame5.png" id="20_aj0d1"]
 [ext_resource type="Texture2D" uid="uid://iyfxgma7ktnr" path="res://Assets/BingoCage/CageRed.png" id="20_gdl0r"]
@@ -83,6 +85,75 @@ gravity = Vector3(0, 98, 0)
 scale_min = 3.0
 scale_max = 6.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeu31"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(45, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2hi8"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(30, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ttu7"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(15, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vki2v"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(0, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ect67"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(0, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brv3w"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(15, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5eo3"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(30, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjnnp"]
+atlas = ExtResource("18_a1v53")
+region = Rect2(45, 0, 15, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rshdp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yeu31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2hi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ttu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vki2v")
+}],
+"loop": false,
+"name": &"Off",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ect67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brv3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5eo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjnnp")
+}],
+"loop": false,
+"name": &"On",
+"speed": 15.0
+}]
+
 [node name="BingoCage" type="Control" node_paths=PackedStringArray("ballSpawnerRef", "ballListManagerRef", "autoBallRef", "ballVisualDisplayerRef", "crankManagerRef")]
 layout_mode = 3
 anchors_preset = 8
@@ -99,7 +170,7 @@ autoBallRef = NodePath("AutoBall")
 ballVisualDisplayerRef = NodePath("Visuel/BallContainer")
 playerStatusRef = ExtResource("2_o58nn")
 crankManagerRef = NodePath("CrankManager")
-ballsTextures = Array[Texture2D]([])
+runBallInventory = ExtResource("3_mcvyc")
 
 [node name="Visuel" type="Node2D" parent="."]
 
@@ -206,11 +277,14 @@ offset_bottom = 75.0
 focus_mode = 0
 flat = true
 
-[node name="AutoBall" type="Node2D" parent="." node_paths=PackedStringArray("cageLeverAnim", "ballCagedAnim", "redBingoCageRef")]
+[node name="AutoBall" type="Node2D" parent="." node_paths=PackedStringArray("cageLeverAnim", "ballCagedAnim", "redBingoCageRef", "crankManager", "switcherButton", "switcherAnim")]
 script = ExtResource("9_ay3r7")
 cageLeverAnim = NodePath("../Visuel/BingoCageAnim")
 ballCagedAnim = NodePath("../Visuel/BallAnim")
 redBingoCageRef = NodePath("../Visuel/RedButton")
+crankManager = NodePath("../CrankManager")
+switcherButton = NodePath("../SwitcherButton")
+switcherAnim = NodePath("../SwitcherButton/Switcher")
 
 [node name="CrankManager" type="Node2D" parent="." node_paths=PackedStringArray("cageLeverAnim", "ballCagedAnim", "redBingoCageRef")]
 script = ExtResource("10_f6sd6")
@@ -243,4 +317,23 @@ position = Vector2(157, -63)
 scale = Vector2(6, 6)
 texture = ExtResource("22_ervah")
 
+[node name="SwitcherButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 100.0
+offset_right = 148.0
+offset_bottom = 154.0
+focus_mode = 0
+flat = true
+
+[node name="Switcher" type="AnimatedSprite2D" parent="SwitcherButton"]
+texture_filter = 1
+position = Vector2(45, 27)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_rshdp")
+animation = &"Off"
+frame = 3
+frame_progress = 1.0
+
 [connection signal="pressed" from="CrankButton" to="CrankManager" method="_on_crank_button_pressed"]
+[connection signal="pressed" from="SwitcherButton" to="AutoBall" method="_on_switcher_button_pressed"]

@@ -1,13 +1,15 @@
-[gd_scene load_steps=27 format=3 uid="uid://b7y4gqywg84qt"]
+[gd_scene load_steps=29 format=3 uid="uid://b7y4gqywg84qt"]
 
 [ext_resource type="Script" path="res://Script/Shop/Shop.cs" id="1_iec5r"]
 [ext_resource type="Texture2D" uid="uid://c0c2qhxpgcada" path="res://Assets/Shop/tablette_vide.png" id="2_csigr"]
+[ext_resource type="Resource" uid="uid://vdamoupmofu" path="res://Resource/RunBallInventoryRes.tres" id="3_75rcu"]
 [ext_resource type="Texture2D" uid="uid://d3y5nso6ynk13" path="res://Assets/Shop/tablette_bords.png" id="3_mpocs"]
 [ext_resource type="FontFile" uid="uid://dxx6w24ue3ov" path="res://font/determination.ttf" id="6_wiinu"]
 [ext_resource type="Texture2D" uid="uid://bsi4w7kn3cipt" path="res://Assets/Shop/tablette_boouton_scroll.png" id="7_rfwuf"]
 [ext_resource type="Texture2D" uid="uid://dto0jyxx34dfa" path="res://Assets/Shop/tablette_boouton_scroll_hilight.png" id="8_r40uy"]
 [ext_resource type="Texture2D" uid="uid://ce0j5e5ejp2pp" path="res://Assets/Shop/tablette_boouton_scroll_pressed.png" id="9_2x22o"]
 [ext_resource type="Texture2D" uid="uid://3qbm0rlceln4" path="res://Assets/Shop/scroll_bar_bg.png" id="10_mxk1t"]
+[ext_resource type="Script" path="res://Script/Shop/TicketShoptContainer.cs" id="12_106mk"]
 [ext_resource type="Resource" uid="uid://kvixhhphwhml" path="res://Resource/Ticket/4x4TicketData.tres" id="13_35trp"]
 [ext_resource type="Texture2D" uid="uid://cua0iwfghddpc" path="res://Assets/Shop/tablette_bouton_rose.png" id="13_qo5yx"]
 [ext_resource type="Resource" uid="uid://ewywxwlpq30o" path="res://Resource/Ticket/5x5TicketData.tres" id="14_0bogf"]
@@ -47,7 +49,7 @@ VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_suptv")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_bswmw")
 VScrollBar/styles/scroll = SubResource("StyleBoxTexture_psap4")
 
-[node name="Shop" type="Control" node_paths=PackedStringArray("ticketWindowRef", "upgradeWindowRef", "upgradeItemContainer", "upgradesScrollContainerRef")]
+[node name="Shop" type="Control" node_paths=PackedStringArray("ticketWindowRef", "upgradeWindowRef", "upgradeItemContainer", "upgradesScrollContainerRef", "ticketShoptContainer")]
 z_index = 10
 layout_mode = 3
 anchors_preset = 8
@@ -65,6 +67,8 @@ upgradeWindowRef = NodePath("UpgradesWindow")
 upgradeItemContainer = NodePath("UpgradesWindow/UpgradesScrollContainer/UpgradeItemContainer")
 upgradeItemScene = ExtResource("15_uixmk")
 upgradesScrollContainerRef = NodePath("UpgradesWindow/UpgradesScrollContainer")
+ticketShoptContainer = NodePath("TicketsWindow/ScrollContainer/TicketShoptContainer")
+runBallInventory = ExtResource("3_75rcu")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(0, 0, 0, 0.254902)
@@ -185,48 +189,50 @@ size_flags_horizontal = 3
 texture = ExtResource("20_w2v3b")
 stretch_mode = 5
 
-[node name="GridContainer" type="GridContainer" parent="TicketsWindow/ScrollContainer"]
+[node name="TicketShoptContainer" type="GridContainer" parent="TicketsWindow/ScrollContainer"]
 custom_minimum_size = Vector2(754.235, 458.76)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 3
+script = ExtResource("12_106mk")
 
-[node name="TicketShop" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 
-[node name="TicketShop2" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop2" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("13_35trp")
 
-[node name="TicketShop3" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop3" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("14_0bogf")
 
-[node name="TicketShop4" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop4" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("15_650u8")
 
-[node name="TicketShop5" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop5" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("16_2eswe")
 
-[node name="TicketShop6" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop6" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("17_hfby5")
 
-[node name="TicketShop7" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop7" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("18_0akmv")
 
-[node name="TicketShop8" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop8" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 ticketRef = ExtResource("19_4e6x7")
 
-[node name="TicketShop9" parent="TicketsWindow/ScrollContainer/GridContainer" instance=ExtResource("19_ugw0n")]
+[node name="TicketShop9" parent="TicketsWindow/ScrollContainer/TicketShoptContainer" instance=ExtResource("19_ugw0n")]
 layout_mode = 2
 
 [node name="UpgradesWindow" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://vdamoupmofu"]
+
+[ext_resource type="Script" path="res://Script/Res/RunBallInventoryRes.cs" id="1_kjj3f"]
+[ext_resource type="Texture2D" uid="uid://bbf75fv7p6dw8" path="res://Assets/Ball/Red Ball.png" id="1_x3gr2"]
+
+[resource]
+script = ExtResource("1_kjj3f")
+basicBallTexture = ExtResource("1_x3gr2")

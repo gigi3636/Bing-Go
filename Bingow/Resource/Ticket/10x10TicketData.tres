@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("1_vqc1a")
-Cost = 1
-Value = 100000000000000
+Cost = 20000
+Value = 95000
 Column = 10
 Row = 10
 TimeToPrint = 5.0

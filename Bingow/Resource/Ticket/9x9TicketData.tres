@@ -8,10 +8,11 @@
 
 [resource]
 script = ExtResource("5_keetq")
-Cost = 1
-Value = 5
+Cost = 6500
+Value = 31500
 Column = 6
 Row = 6
+TimeToPrint = 5.0
 SizeLevel = 6
 TicketName = "Ticket 9x9"
 GridDisplayPosition = Vector2(-173, -100)

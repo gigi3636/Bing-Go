@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bsc540vc2hlxi"]
+[gd_scene load_steps=33 format=3 uid="uid://bsc540vc2hlxi"]
 
 [ext_resource type="PackedScene" uid="uid://dg1mej7x3bi1n" path="res://Scene/Bingo Ticket/GameScreen.tscn" id="1_27kul"]
 [ext_resource type="Script" path="res://Script/ShakeCamera2D.cs" id="2_y8oqq"]
@@ -7,7 +7,29 @@
 [ext_resource type="Texture2D" uid="uid://0vbb2jnu2rnj" path="res://Assets/Place Holder/On.png" id="5_wll7s"]
 [ext_resource type="Script" path="res://Script/AudioManager.cs" id="6_5rcyt"]
 [ext_resource type="AudioStream" uid="uid://dubo5ylky33gu" path="res://Sound/Sfx/CashRegister.wav" id="7_31khl"]
-[ext_resource type="AudioStream" uid="uid://bbserbgi3bjh0" path="res://Sound/Sfx/MouseClick.mp3" id="8_nfqhg"]
+[ext_resource type="AudioStream" uid="uid://ivukg1vw3rwd" path="res://Sound/Sfx/Wrong.mp3" id="8_xg44d"]
+[ext_resource type="AudioStream" uid="uid://c2btmtgrmmwp2" path="res://Sound/Sfx/Stamp.mp3" id="9_bgbdh"]
+[ext_resource type="Script" path="res://Script/ScreenManager.cs" id="9_wjh2j"]
+[ext_resource type="Resource" uid="uid://bqv3xrd5c1nc3" path="res://Resource/SceneEventRes.tres" id="10_fcax6"]
+[ext_resource type="AudioStream" uid="uid://blg54jajdmi27" path="res://Sound/Sfx/MouseUp.mp3" id="10_va6s4"]
+[ext_resource type="PackedScene" uid="uid://ct5bf0d87k3ci" path="res://Scene/TitleScreen.tscn" id="11_fxpeq"]
+[ext_resource type="AudioStream" uid="uid://d0s8m01ppnm5m" path="res://Sound/Sfx/MouseDown.mp3" id="11_t0jdw"]
+[ext_resource type="AudioStream" uid="uid://c6ht0q4hgkrte" path="res://Sound/Sfx/CallIt.mp3" id="11_vw56s"]
+[ext_resource type="AudioStream" uid="uid://bscld0gosrnf8" path="res://Sound/Sfx/Crank.mp3" id="12_paq05"]
+[ext_resource type="AudioStream" uid="uid://dpkn3nttngepx" path="res://Sound/Sfx/Shake.mp3" id="13_ogvy4"]
+[ext_resource type="AudioStream" uid="uid://fombj2lxe08j" path="res://Sound/Sfx/Error.mp3" id="14_aj5b1"]
+[ext_resource type="AudioStream" uid="uid://cu18xaxekrhx0" path="res://Sound/Sfx/Lock.mp3" id="14_m25yc"]
+[ext_resource type="AudioStream" uid="uid://d4jhvvmrrpy34" path="res://Sound/Sfx/Bell.mp3" id="16_kri00"]
+[ext_resource type="Script" path="res://Script/PlayerSave/SaveManager.cs" id="18_hn72o"]
+[ext_resource type="Resource" uid="uid://bj0hv3v1yygde" path="res://Resource/Balls/BasicBallRes.tres" id="19_2oche"]
+[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatusRes.tres" id="19_3oemb"]
+[ext_resource type="Resource" uid="uid://cvcdk4w7avvmp" path="res://Resource/Balls/CrossBallRes.tres" id="20_4qbtp"]
+[ext_resource type="Resource" uid="uid://dhaja8f3856qr" path="res://Resource/SaveEvent.tres" id="20_jankc"]
+[ext_resource type="Resource" uid="uid://b8khcb3idblqf" path="res://Resource/Balls/GoldenBall.tres" id="21_kl64k"]
+[ext_resource type="Resource" uid="uid://btoe7iud8jlr5" path="res://Resource/Balls/MultiplierBallRes.tres" id="22_yn2iy"]
+[ext_resource type="Resource" uid="uid://3p22rh876ixi" path="res://Resource/Balls/RandomBallRes.tres" id="23_m3gb1"]
+[ext_resource type="Resource" uid="uid://8sppcp1qm8og" path="res://Resource/Balls/SquareBallRes.tres" id="24_43dlt"]
+[ext_resource type="Resource" uid="uid://bymfba4m4jhyw" path="res://Resource/Balls/RedoBallRes.tres" id="30_ltagq"]
 
 [sub_resource type="AudioStream" id="AudioStream_dhog5"]
 
@@ -19,22 +41,17 @@
 position = Vector2(963, 537)
 script = ExtResource("2_y8oqq")
 
-[node name="GameScreen" parent="." instance=ExtResource("1_27kul")]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-
 [node name="CustomCursor" type="Node2D" parent="."]
+process_mode = 3
 texture_filter = 1
 script = ExtResource("3_umumh")
 _curseurNormal = ExtResource("4_1l8jq")
 _curseurClic = ExtResource("5_wll7s")
 
 [node name="AudioManager" type="Node2D" parent="." node_paths=PackedStringArray("_musicPlayer")]
+process_mode = 3
 script = ExtResource("6_5rcyt")
-_audioClips = Array[AudioStream]([ExtResource("7_31khl"), ExtResource("8_nfqhg")])
+_audioClips = Array[AudioStream]([ExtResource("7_31khl"), ExtResource("8_xg44d"), ExtResource("9_bgbdh"), ExtResource("11_t0jdw"), ExtResource("10_va6s4"), ExtResource("11_vw56s"), ExtResource("12_paq05"), ExtResource("13_ogvy4"), ExtResource("14_m25yc"), ExtResource("14_aj5b1"), ExtResource("16_kri00")])
 _musicPlayer = NodePath("../MusicPlayer")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
@@ -42,3 +59,22 @@ stream = SubResource("AudioStream_dhog5")
 
 [node name="SfxPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStream_ofihh")
+
+[node name="ScreenManager" type="Node2D" parent="." node_paths=PackedStringArray("SceneContainer")]
+script = ExtResource("9_wjh2j")
+SceneRegistery = {
+"Game": ExtResource("1_27kul"),
+"Title": ExtResource("11_fxpeq")
+}
+SceneContainer = NodePath("../SceneContainer")
+sceneEvent = ExtResource("10_fcax6")
+
+[node name="SceneContainer" type="Node2D" parent="."]
+
+[node name="TitleScreen" parent="SceneContainer" instance=ExtResource("11_fxpeq")]
+
+[node name="SaveManager" type="Node2D" parent="."]
+script = ExtResource("18_hn72o")
+playerData = ExtResource("19_3oemb")
+saveEvent = ExtResource("20_jankc")
+ballBallsRes = Array[Object]([ExtResource("19_2oche"), ExtResource("20_4qbtp"), ExtResource("21_kl64k"), ExtResource("22_yn2iy"), ExtResource("23_m3gb1"), ExtResource("24_43dlt"), ExtResource("30_ltagq")])

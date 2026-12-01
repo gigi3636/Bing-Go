@@ -61,6 +61,8 @@ public partial class CellStamped : Node2D
     {
         if (pIsStamped && !stampRef.Visible)
         {
+            AudioManager.Instance.StopSfx("MouseUp");
+            AudioManager.Instance.PlaySfx("Stamp");
             stampRef.Visible = true;
             stampRef.Scale = new Vector2(2.4f, 2.4f);
             stampRef.Modulate = new Color(2.5f, 2.5f, 2.5f, 0.4f);

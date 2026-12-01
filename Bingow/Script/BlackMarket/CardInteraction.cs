@@ -5,39 +5,71 @@ using System.Collections.Generic;
 public partial class CardInteraction : Node2D
 {
     [ExportGroup("References des Cartes")]
-    [Export] public Control CardLeft;
-    [Export] public Control CardMid;
-    [Export] public Control CardRight;
+    [Export] public MarketCardUI CardLeft;
+    [Export] public MarketCardUI CardMid;
+    [Export] public MarketCardUI CardRight;
 
     [ExportGroup("Parametres du Survol (Hover)")]
     [Export] public float HoverScale = 1.12f;
     [Export] public float HoverLift = -25.0f; 
-    [Export] public float MaxTiltAngle = 6.0f; 
+    [Export] public float MaxTiltAngle = 6.0f;
+
 
     private Dictionary<Control, Vector2> _initialPositions = new();
     private Dictionary<Control, Tween> _activeTweens = new();
 
     private Control _hoveredCard = null;
     private bool _hasSelected = false;
+    private bool _isInitialized = false;
+    private Tween _masterTween;
 
     [Signal]
     public delegate void CardChosenEventHandler(int cardIndex);
 
-    public override void _Ready()
-    {
-        CardLeft ??= GetNode<Control>("../CardLeft");
-        CardMid ??= GetNode<Control>("../CardMid");
-        CardRight ??= GetNode<Control>("../CarRight"); 
 
-        Control[] cards = { CardLeft, CardMid, CardRight };
+    public void InitiCards(List<MarketInventory.MarketOffer> offers)
+    {
+        _hasSelected = false;
+        _hoveredCard = null;
+
+        if (_masterTween != null && _masterTween.IsValid())
+            _masterTween.Kill();
+
+        MarketCardUI[] cards = { CardLeft, CardMid, CardRight };
 
         for (int i = 0; i < cards.Length; i++)
         {
-            Control card = cards[i];
+            MarketCardUI card = cards[i];
             int index = i;
 
-            Callable.From(() => SetupCard(card, index)).CallDeferred();
+            KillCardTween(card);
+
+            if (i >= offers.Count)
+            {
+                card.Visible = false;
+                continue;
+            }
+
+            card.SetOffer(offers[i]);
+
+            card.Modulate = Colors.White;
+            card.Scale = Vector2.One;
+            card.RotationDegrees = 0.0f;
+            card.ZIndex = 100;
+            card.Visible = true;
+
+            if (_initialPositions.TryGetValue(card, out Vector2 initialPos))
+            {
+                card.Position = initialPos;
+            }
+
+            if (!_isInitialized)
+            {
+                Callable.From(() => SetupCard(card, index)).CallDeferred();
+            }
         }
+
+        _isInitialized = true;
     }
 
     private void SetupCard(Control card, int index)
@@ -85,7 +117,7 @@ public partial class CardInteraction : Node2D
         if (_hasSelected) return;
 
         _hoveredCard = card;
-        card.ZIndex = 10; 
+        card.ZIndex = 100; 
 
         KillCardTween(card);
         Tween tween = CreateTween().SetParallel(true);
@@ -103,7 +135,7 @@ public partial class CardInteraction : Node2D
         if (_hoveredCard == card)
             _hoveredCard = null;
 
-        card.ZIndex = 0;
+        card.ZIndex = 100;
 
         KillCardTween(card);
         Tween tween = CreateTween().SetParallel(true);
@@ -128,7 +160,7 @@ public partial class CardInteraction : Node2D
     {
         _hasSelected = true;
         _hoveredCard = null;
-        selectedCard.ZIndex = 20;
+        selectedCard.ZIndex = 100;
 
         foreach (var card in _initialPositions.Keys)
             KillCardTween(card);
@@ -162,16 +194,12 @@ public partial class CardInteraction : Node2D
             .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.In);
         masterTween.Parallel().TweenProperty(selectedCard, "modulate:a", 0.0f, 0.15f);
 
-        Node parentScene = GetParent();
-        if (parentScene is CanvasItem canvasParent)
-        {
-            masterTween.Parallel().TweenProperty(canvasParent, "modulate:a", 0.0f, 0.25f);
-        }
+        BlackMarket parentScene = (BlackMarket)GetParent();
 
         masterTween.TweenCallback(Callable.From(() =>
         {
             EmitSignal(SignalName.CardChosen, index);
-            parentScene.QueueFree(); 
+            parentScene.CloseMarket();
         }));
     }
 

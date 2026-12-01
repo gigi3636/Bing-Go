@@ -29,6 +29,7 @@ public partial class GameScreenManager : Node
             bingoCageRef.OnNewBall += lTicketSpot.AutoStamperRef.VerifyGrid;
             lTicketSpot.AutoStamperRef.Initialize(bingoCageRef.IsNumbersAllowed, bingoCageRef.GetCurrentBalls, bingoCageRef.GetNumberEffect);
             lTicketSpot.AutoFillerRef.Initialize(ticketQueuRef);
+            lTicketSpot.AutoBingo.Initialize();
             
             
 
@@ -64,7 +65,7 @@ public partial class GameScreenManager : Node
     {
         // Check if this number is currently displayed in the bingoCage
         bool lIsNumbersAllowed = bingoCageRef.IsNumbersAllowed(pCellNumbers);
-        IBallEffect lBallEffect = bingoCageRef.GetNumberEffect(pCellNumbers);
+        BallEffectRes lBallEffect = bingoCageRef.GetNumberEffect(pCellNumbers);
 
         // Update the ticket information about this stamped number
         pTicketStamped.UpdateStampedNumber(pCellNumbers, lIsNumbersAllowed, lBallEffect, false);

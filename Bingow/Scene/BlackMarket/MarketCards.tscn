@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=3 uid="uid://cg6l5bt0kkhck"]
+
+[ext_resource type="Texture2D" uid="uid://bt73bkxjgxxpb" path="res://Assets/Shop/BlackMarketCard.png" id="1_y4ag7"]
+[ext_resource type="Script" path="res://Script/BlackMarket/MarketCardUI.cs" id="2_y1rl6"]
+[ext_resource type="Texture2D" uid="uid://bbf75fv7p6dw8" path="res://Assets/Ball/Red Ball.png" id="3_anejl"]
+[ext_resource type="FontFile" uid="uid://dxx6w24ue3ov" path="res://font/determination.ttf" id="4_c6cup"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cv0mv"]
+font = ExtResource("4_c6cup")
+font_size = 45
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1d0e"]
+font = ExtResource("4_c6cup")
+font_size = 21
+
+[sub_resource type="LabelSettings" id="LabelSettings_5sfug"]
+font = ExtResource("4_c6cup")
+font_size = 30
+
+[node name="MarketCards" type="TextureRect" node_paths=PackedStringArray("iconRect", "nameLabel", "descriptionLabel", "quantityLabel")]
+texture_filter = 1
+offset_left = 1322.0
+offset_top = 200.0
+offset_right = 1763.0
+offset_bottom = 839.0
+mouse_filter = 0
+texture = ExtResource("1_y4ag7")
+stretch_mode = 5
+script = ExtResource("2_y1rl6")
+iconRect = NodePath("BallTexture")
+nameLabel = NodePath("NameLabel")
+descriptionLabel = NodePath("DescLabel")
+quantityLabel = NodePath("Amount")
+
+[node name="BallTexture" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 107.0
+offset_top = 171.0
+offset_right = 332.0
+offset_bottom = 396.0
+texture = ExtResource("3_anejl")
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 62.0
+offset_right = 387.0
+offset_bottom = 125.0
+text = "Ball Name"
+label_settings = SubResource("LabelSettings_cv0mv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 441.0
+offset_right = 378.0
+offset_bottom = 567.0
+text = "Ball desc Ball desc Ball desc Ball desc Ball desc Ball desc Ball desc Ball desc Ball desc Ball desc"
+label_settings = SubResource("LabelSettings_t1d0e")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Amount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 181.0
+offset_right = 372.0
+offset_bottom = 215.0
+rotation = 0.383263
+text = "X99"
+label_settings = SubResource("LabelSettings_5sfug")
+horizontal_alignment = 1
+vertical_alignment = 1

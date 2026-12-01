@@ -1,6 +1,8 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 // Live data of each ticket
 public abstract partial class Ticket : Control
@@ -14,6 +16,7 @@ public abstract partial class Ticket : Control
     protected int cost;
 
     public bool isCompleted { get; private set; }
+    public bool isMoving { get; private set; }
 
     [Export] private TextureRect ticketTableVisual;
     public Texture2D ticketFullVisual { get; private set; }
@@ -40,13 +43,13 @@ public abstract partial class Ticket : Control
 
     public event Action OnEndOfTicket;
     
-    public virtual void Initialize(TicketData pData, PlayerStatus pPlayerStatusRef)
+    public virtual void Initialize(TicketData pData, int pHigherNumber)
     {
         // Get all the ticket data from the resource
         column = pData.Column;
         row = pData.Row;
         value = pData.Value;
-        higherNumber = pPlayerStatusRef.CurrentBingoBallsAmount - 1;   //normalement scale avec le joueur A PA OUBLIER ########################################################################
+        higherNumber = pHigherNumber;   //normalement scale avec le joueur A PA OUBLIER ########################################################################
         //higherNumber = column * row;
         cellScene = pData.CellScene;
         sizeLevel = pData.SizeLevel;
@@ -65,6 +68,15 @@ public abstract partial class Ticket : Control
         //Scale = new Vector2(TICKET_BASIC_SCALE, TICKET_BASIC_SCALE);
         SetupTicket();
         
+    }
+
+    public async Task SetMoving(float pMovingTime)
+    {
+        isMoving = true;
+
+        await ToSignal(GetTree().CreateTimer(pMovingTime), "timeout");
+
+        isMoving = false;
     }
 
     public List<int> GetTicketNumbers()
@@ -89,7 +101,7 @@ public abstract partial class Ticket : Control
     }
 
     // Update the ticket by the GameScreenManager
-    public void UpdateStampedNumber(int pCellNumbers, bool pIsNumbersAllowed, IBallEffect pBallEffect, bool pIsNumberAutostamped)
+    public void UpdateStampedNumber(int pCellNumbers, bool pIsNumbersAllowed, BallEffectRes pBallEffect, bool pIsNumberAutostamped)
     {
         if (ticketNumbersManager.IsNumberValidAndStamped(pCellNumbers))return;
 
@@ -180,13 +192,13 @@ public abstract partial class Ticket : Control
     }
 
     // Return all the valid effect
-    public List<IBallEffect> GetTicketValidEffects()
+    public List<BallEffectRes> GetTicketValidEffects()
     {
         return ticketNumbersManager.GetAllValidEffects();
     }
 
     // return the ball effect of this number
-    public IBallEffect GetEffectOfNumber(int number)
+    public BallEffectRes GetEffectOfNumber(int number)
     {
         return ticketNumbersManager.GetNumberEffect(number);
     }

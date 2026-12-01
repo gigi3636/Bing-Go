@@ -10,15 +10,24 @@ public partial class Shop : Control
     [Export] private PackedScene upgradeItemScene;
     [Export] private ScrollContainer upgradesScrollContainerRef;
 
-    private const int UPGRADES_SIZE_MARGIN = 90;
+    [Export] private AugmentCountdwon augmentCountdwon;
+    [Export] private TicketShoptContainer ticketShoptContainer;
+    [Export] private RunBallInventoryRes runBallInventory;
+
     private Tween _shopTween;
 
     public event Action<TicketSpotUpgradeButton.ShopUpgrades, IUpgradeGroup, Action<IUpgradeGroup>> OnAnyItemUpgradeRequested;
 
     public override void _Ready()
     {
-        base._Ready();
         ConnectTabButtonsJuice();
+
+        augmentCountdwon.OnAugment += () => ticketShoptContainer.UpdateTicket(runBallInventory.ballDataRegistry.Count);
+    }
+
+    public override void _ExitTree()
+    {
+        augmentCountdwon.OnAugment -= () => ticketShoptContainer.UpdateTicket(runBallInventory.ballDataRegistry.Count);
     }
 
     private void ConnectTabButtonsJuice()

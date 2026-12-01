@@ -9,6 +9,8 @@ public partial class TicketFullScreen : Control
     private Ticket currentTicketToShowRef;
     private Vector2 _baseVisualScale;
     private Tween _openCloseTween;
+    private Ticket _displayedGridTicket;
+    private bool _isClosing = false;
 
     public event Action<int, Ticket> OnTicketStamped;
     public event Action<Ticket> OnTicketUpdate;
@@ -29,11 +31,13 @@ public partial class TicketFullScreen : Control
 
     public void ShowTicket(Ticket pTicket)
     {
+        _isClosing = false;
+        _openCloseTween?.Kill();
+
         Visible = true;
         currentTicketToShowRef = pTicket;
         UpdateVisual();
 
-        _openCloseTween?.Kill();
         _openCloseTween = CreateTween();
         _openCloseTween.SetParallel(true);
 
@@ -58,7 +62,9 @@ public partial class TicketFullScreen : Control
 
     private void UpdateVisual()
     {
-        if (currentTicketToShowRef is null) return;
+        if (!Visible || _isClosing || currentTicketToShowRef is null || !GodotObject.IsInstanceValid(currentTicketToShowRef))
+            return;
+
         ticketFullVisual.Texture = currentTicketToShowRef.ticketFullVisual;
         UpdateGrid();
         OnTicketUpdate?.Invoke(currentTicketToShowRef);
@@ -72,7 +78,9 @@ public partial class TicketFullScreen : Control
         gridContainerRef.Position = currentTicketToShowRef.gridDisplayPosition;
         gridContainerRef.Size = currentTicketToShowRef.gridDisplaySize;
 
-        if (gridContainerRef.GetChildCount() == lTicketNumbers.Count)
+        // On ne reutlise les cellules QUE si c est exactement le meme ticket
+        if (_displayedGridTicket == currentTicketToShowRef
+            && gridContainerRef.GetChildCount() == lTicketNumbers.Count)
         {
             for (int i = 0; i < lTicketNumbers.Count; i++)
             {
@@ -86,6 +94,7 @@ public partial class TicketFullScreen : Control
         }
 
         ClearGrid();
+        _displayedGridTicket = currentTicketToShowRef;
 
         for (int i = 0; i < lTicketNumbers.Count; i++)
         {
@@ -112,10 +121,9 @@ public partial class TicketFullScreen : Control
 
     public void CloseTicket()
     {
-        if (!Visible) return;
+        if (!Visible || _isClosing) return;
+        _isClosing = true;
         OnTicketClose?.Invoke();
-
-        if (_openCloseTween.IsRunning() )  return;
 
         _openCloseTween?.Kill();
         _openCloseTween = CreateTween();
@@ -136,19 +144,23 @@ public partial class TicketFullScreen : Control
         _openCloseTween.TweenCallback(Callable.From(() =>
         {
             ClearGrid();
+            currentTicketToShowRef = null;
             Visible = false;
+            _isClosing = false;
             if (ticketFullVisual != null) ticketFullVisual.Scale = _baseVisualScale;
         }));
     }
 
     private void ClearGrid()
     {
+        _displayedGridTicket = null;
         foreach (Node child in gridContainerRef.GetChildren())
         {
             if (child is BingoCell lCell)
             {
                 lCell.OnCellStamped -= NumbersStamped;
             }
+            gridContainerRef.RemoveChild(child); 
             child.QueueFree();
         }
     }

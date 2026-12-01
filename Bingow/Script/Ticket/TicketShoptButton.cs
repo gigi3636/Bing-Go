@@ -4,7 +4,7 @@ using Godot;
 public partial class TicketShoptButton : TextureButton
 {
     private TicketData ticketRequestedData;
-    [Export] private PlayerStatus playerStatusRes;
+    [Export] private PlayerDataRes playerStatusRes;
     [Export] private TicketShoptJuice ticketShoptJuiceRef;
 
     public void Initialize(TicketData pTicketRequestedData)

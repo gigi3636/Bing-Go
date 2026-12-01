@@ -11,7 +11,7 @@ public partial class AutoFiller : Upgrade
 
     public void Initialize(TicketQueu pTicketQueuRef)
     {
-        upgradesLevelsAmount = new List<float> { 1f, 0.8f, 0.5f, 0.3f, 0.1f };
+        upgradesLevelsAmount = new List<float> { 2,1.4f,0.9f,0.5f,0.25f,0.10f };
 
         ticketQueuRef = pTicketQueuRef;
     }
@@ -26,6 +26,8 @@ public partial class AutoFiller : Upgrade
         {
             OnTicketDisponible?.Invoke(lNexTicket, currentReactionTime);
             ticketQueuRef.RemoveTicketFromQueu();
+
+            lNexTicket.SetMoving(currentReactionTime);
         }
 
     }

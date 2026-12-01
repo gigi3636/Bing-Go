@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BasicBall" load_steps=2 format=3 uid="uid://dnw510gqsrl5x"]
+
+[ext_resource type="Script" path="res://Script/BingoBalls/BallEffect/BasicBall.cs" id="1_xvwf1"]
+
+[resource]
+script = ExtResource("1_xvwf1")

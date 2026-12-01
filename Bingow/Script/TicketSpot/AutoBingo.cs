@@ -1,10 +1,13 @@
 using Godot;
-using System;
-using System.Reflection.Emit;
+using System.Collections.Generic;
 
 public partial class AutoBingo : Upgrade
 {
     [Export] private AnimatedSprite2D autobingoAnim;
+    public void Initialize()
+    {
+        upgradesLevelsAmount = new List<float> { 7f, 5f, 3f, 1f, 0.5f };
+    }
 
     public void HandleTicketCompleted(Ticket pTicket)
     {
@@ -17,7 +20,7 @@ public partial class AutoBingo : Upgrade
         tween.TweenCallback(Callable.From(() => autobingoAnim.Frame = 0));
 
 
-        TicketEventBus.PublishBingoCalled(pTicket);
+        TicketEventBus.PublishBingoCalled(pTicket, currentReactionTime);
     }
 
     public override void UpdateUpgradeStatus(int pCurrentLevel)

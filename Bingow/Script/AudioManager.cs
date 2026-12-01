@@ -58,7 +58,28 @@ public partial class AudioManager : Node
         }
     }
 
-    public void PlaySfx(string name)
+
+    public void StopAllSfx()
+    {
+        foreach (var player in _sfxPlayers)
+        {
+            player.Stop();
+        }
+    }
+
+    public void StopSfx(string pName)
+    {
+        foreach (var player in _sfxPlayers)
+        {
+            if (player.Playing && player.Stream != null &&
+                System.IO.Path.GetFileNameWithoutExtension(player.Stream.ResourcePath) == pName)
+            {
+                player.Stop();
+            }
+        }
+    }
+
+    public void PlaySfx(string name, float targetDuration = -1f)
     {
         AudioStream clip = _audioClips?.FirstOrDefault(c => c != null && System.IO.Path.GetFileNameWithoutExtension(c.ResourcePath) == name);
 
@@ -69,6 +90,20 @@ public partial class AudioManager : Node
             if (playerToUse == null)
             {
                 playerToUse = _sfxPlayers[0];
+            }
+
+            // Audio duration
+            double clipLength = clip.GetLength();
+
+            if (targetDuration > 0f && clipLength > 0)
+            {
+                // Speed for target duration
+                playerToUse.PitchScale = (float)(clipLength / targetDuration);
+            }
+            else
+            {
+                // Basic speed for other sound
+                playerToUse.PitchScale = 1.0f;
             }
 
             playerToUse.Stream = clip;

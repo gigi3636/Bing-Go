@@ -9,12 +9,12 @@ public partial class TicketEventBus : Node
     public static event Action<Ticket> OnTicketOpened;
 
     public static event Action<TicketSpot> OnFreeTicketSpotEnter;
-    public static event Action OnFreeTicketSpotExit;
 
     public static event Action OnTicketAutoStamped;
-
+    // Dans TicketEventBus.cs
+    public static Action<TicketSpot> OnFreeTicketSpotExit; 
     public static event Action OnUpgradeBought;
-    public static event Action<Ticket> OnBingoCalled;
+    public static event Action<Ticket, float> OnBingoCalled;
 
 
 
@@ -33,9 +33,9 @@ public partial class TicketEventBus : Node
         OnFreeTicketSpotEnter?.Invoke(pTicketSpot);
     }
 
-    public static void ExitTikcetSpot()
+    public static void ExitTikcetSpot(TicketSpot pTicketSpot)
     {
-        OnFreeTicketSpotExit?.Invoke();
+        OnFreeTicketSpotExit?.Invoke(pTicketSpot);
     }
 
     public static void UpdateAutoStampedTicket()
@@ -48,8 +48,8 @@ public partial class TicketEventBus : Node
         OnUpgradeBought?.Invoke();
     }
 
-    public static void PublishBingoCalled(Ticket pTicket)
+    public static void PublishBingoCalled(Ticket pTicket, float pBingoDuration)
     {
-        OnBingoCalled?.Invoke(pTicket);
+        OnBingoCalled?.Invoke(pTicket, pBingoDuration);
     }
 }

@@ -6,6 +6,7 @@ public partial class BallInfo : Node
     [Export] private TextureRect ballTxRectRef;
     [Export] private Label ballName;
     [Export] private Label ballDesc;
+    [Export] private Label ballPrice;
 
     private Tween infoTween;
     private float floatTimer = 0f;
@@ -37,10 +38,18 @@ public partial class BallInfo : Node
         ballTxRectRef.Position = baseBallPos + new Vector2(0f, Mathf.Sin(floatTimer) * 6f);
     }
 
-    public void ShowBall(Texture2D pBallTexture, string pBallDesc, string pBallName)
+    public void ShowBall(Texture2D pBallTexture, string pBallDesc, EBallId pBallName, int pPrice)
     {
+        if (pBallName == EBallId.Basic)
+        {
+            ballPrice.Text = "";
+        }
+        else ballPrice.Text = pPrice.ToString();
+
+
+
         ballTxRectRef.Texture = pBallTexture;
-        ballName.Text = pBallName;
+        ballName.Text = pBallName.ToString();
         ballDesc.Text = pBallDesc;
 
         ballTxRectRef.PivotOffset = ballTxRectRef.Size / 2f;

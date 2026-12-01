@@ -19,7 +19,7 @@ public partial class CrankManager : Upgrade
     public override void _Ready()
     {
         isActive = true;
-        upgradesLevelsAmount = new List<float> { 4f, 3f, 2.5f, 2f, 1f, 0.5f, 0.1f };
+        upgradesLevelsAmount = new List<float> { 4f, 3.5f, 3f, 2.5f, 2f,1.5f, 1f, 0.5f, 0.35f };
         reactionTimeTimer = new Timer();
         reactionTimeTimer.OneShot = true;
 
@@ -40,6 +40,8 @@ public partial class CrankManager : Upgrade
     {
         if (reactionTimeTimer.TimeLeft == 0 && !cageLeverAnim.IsPlaying())
         {
+            AudioManager.Instance.PlaySfx("Crank", currentReactionTime);
+            AudioManager.Instance.PlaySfx("Shake", currentReactionTime);
             redBingoCageRef.Visible = false;
             isManualCd = true;
 
@@ -78,6 +80,16 @@ public partial class CrankManager : Upgrade
             isManualCd = false;
 
         }
+    }
+
+    public void AbordCrank()
+    {
+        cageLeverAnim.Stop();
+        ballCagedAnim.Stop();
+        redBingoCageRef.Visible = true;
+        isManualCd = false;
+        AudioManager.Instance.StopAllSfx();
+
     }
 
     private void OnReactionTimeFinished()

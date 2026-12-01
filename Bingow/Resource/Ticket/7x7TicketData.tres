@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("4_dh1bi")
-Cost = 50000
-Value = 5
+Cost = 600
+Value = 3150
 Column = 6
 Row = 6
 TimeToPrint = 5.0

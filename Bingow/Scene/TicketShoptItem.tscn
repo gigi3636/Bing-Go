@@ -1,14 +1,15 @@
-[gd_scene load_steps=13 format=3 uid="uid://bnvq18hbqdc3g"]
+[gd_scene load_steps=14 format=3 uid="uid://bnvq18hbqdc3g"]
 
 [ext_resource type="Script" path="res://Script/Shop/TicketShopItem.cs" id="1_jp1mk"]
 [ext_resource type="Texture2D" uid="uid://b7gic1ar1gq8v" path="res://Assets/TicketTable/3x3 Ticket Table.png" id="1_pdqna"]
 [ext_resource type="Resource" uid="uid://dg00utji4h4v7" path="res://Resource/Ticket/3x3TicketData.tres" id="2_ghdne"]
 [ext_resource type="Texture2D" uid="uid://4847utxffyny" path="res://Assets/Shop/tablette_bouton_orange.png" id="2_ipc02"]
 [ext_resource type="Script" path="res://Script/Ticket/TicketShoptButton.cs" id="5_2vran"]
-[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatuRes.tres" id="6_247ti"]
+[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatusRes.tres" id="6_247ti"]
 [ext_resource type="Script" path="res://Script/VisualAnimation/TicketShoptJuice.cs" id="6_gd2jo"]
 [ext_resource type="FontFile" uid="uid://dxx6w24ue3ov" path="res://font/determination.ttf" id="8_5hyky"]
 [ext_resource type="Script" path="res://Script/Shake.cs" id="9_ond61"]
+[ext_resource type="Texture2D" uid="uid://b5qi1m6fb6kry" path="res://Assets/Shop/LockedIcon.png" id="10_d6wke"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bexac"]
 font = ExtResource("8_5hyky")
@@ -22,7 +23,7 @@ font = ExtResource("8_5hyky")
 font_size = 27
 font_color = Color(0.180392, 0.180392, 0.180392, 1)
 
-[node name="TicketShop" type="VBoxContainer" node_paths=PackedStringArray("ticketVisualRef", "ticketNameRef", "tikcetPriceRef", "buyButtonRef")]
+[node name="TicketShop" type="VBoxContainer" node_paths=PackedStringArray("ticketVisualRef", "ticketNameRef", "tikcetPriceRef", "buyButtonRef", "lockIcon")]
 custom_minimum_size = Vector2(200, 305)
 offset_right = 200.0
 offset_bottom = 305.0
@@ -34,8 +35,10 @@ ticketVisualRef = NodePath("TicketVisual")
 ticketNameRef = NodePath("TicketName")
 tikcetPriceRef = NodePath("TicketPrice")
 buyButtonRef = NodePath("BuyButton")
+lockIcon = NodePath("Lock/Lock")
 
 [node name="TicketName" type="Label" parent="."]
+texture_filter = 1
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 0
@@ -53,6 +56,7 @@ texture = ExtResource("1_pdqna")
 stretch_mode = 5
 
 [node name="TicketPrice" type="Label" parent="."]
+texture_filter = 1
 custom_minimum_size = Vector2(40, 20)
 layout_mode = 2
 size_flags_vertical = 0
@@ -61,6 +65,7 @@ label_settings = SubResource("LabelSettings_dkn8w")
 horizontal_alignment = 1
 
 [node name="BuyButton" type="TextureButton" parent="." node_paths=PackedStringArray("ticketShoptJuiceRef")]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(10, 87.73)
 layout_mode = 2
@@ -100,5 +105,29 @@ mouseArea = NodePath("../BuyButton")
 nodeToShakeRef = NodePath("../BuyButton/BuyButtonText")
 ShakeAngle = 2.0
 ShakeDuration = 0.2
+
+[node name="Unlock" type="Control" parent="."]
+layout_mode = 2
+
+[node name="Lock" type="Control" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Lock" type="TextureRect" parent="Lock"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -204.0
+offset_right = 41.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_d6wke")
+stretch_mode = 5
 
 [connection signal="pressed" from="BuyButton" to="BuyButton" method="_on_pressed"]

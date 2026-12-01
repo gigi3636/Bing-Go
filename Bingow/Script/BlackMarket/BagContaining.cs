@@ -5,20 +5,18 @@ using System.Linq;
 
 public partial class BagContaining 
 {
-    public List<IBallEffect> bagBalls {  get; private set; }
+    public List<BallEffectRes> bagBalls {  get; private set; }
     RandomNumberGenerator rand = new RandomNumberGenerator();
 
-    public BagContaining (int pBallAmount, Func<IBallEffect> createBallFunc, int pPlayerNumberBalls)
+    public BagContaining (int pBallAmount, Func<BallEffectRes> createBallFunc, int pPlayerNumberBalls)
     {
-        GD.Print("crreate a new bag");
-        bagBalls = new List<IBallEffect> ();
+        bagBalls = new List<BallEffectRes> ();
 
         while (bagBalls.Count <= pBallAmount)
         {
-            GD.Print("add a ball " + bagBalls.Count);
 
             int lBallNumber = rand.RandiRange(0, pBallAmount - 1);
-            IBallEffect lNewBall = createBallFunc();
+            BallEffectRes lNewBall = createBallFunc();
 
 
             if ( !bagBalls.Contains(lNewBall)) bagBalls.Add(lNewBall);

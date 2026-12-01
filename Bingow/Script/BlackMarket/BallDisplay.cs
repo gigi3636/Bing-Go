@@ -1,8 +1,10 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class BallDisplay : Node
 {
+    [Export] private PlayerDataRes playerDataRes;
     [Export] private BallRes[] ballRes;
 
     [Export] private VBoxContainer mainContainer;
@@ -17,7 +19,11 @@ public partial class BallDisplay : Node
     public override void _Ready()
     {
         mainContainer.AddThemeConstantOverride("separation", rowSpacing);
+    }
 
+    public void InitiDisplay()
+    {
+        // Refresh the grid
         foreach (Node rowNode in mainContainer.GetChildren())
         {
             foreach (Node child in rowNode.GetChildren())
@@ -27,7 +33,7 @@ public partial class BallDisplay : Node
                     lBall.OnBallClicked -= ballInfoRef.OnVisualUpdateRequested;
                 }
             }
-            mainContainer.RemoveChild(rowNode); 
+            mainContainer.RemoveChild(rowNode);
             rowNode.QueueFree();
         }
 
@@ -58,16 +64,34 @@ public partial class BallDisplay : Node
                 currentItems = 0;
             }
 
-            BallRes ball = ballRes[i];
-            BlackMarrketBallVisuel lBall =
-                (BlackMarrketBallVisuel)blackMarrketBallVisuelScene.Instantiate();
+            // Take the ball stats from the player save
 
-            lBall.Initialize(ball);
-            lBall.Texture = ball.miniTexture;
-            lBall.OnBallClicked += ballInfoRef.OnVisualUpdateRequested;
+            BallRes lResBall = ballRes[i];
+            Dictionary<EBallId, BallDataSave> lBallInventory = playerDataRes.playerDataSave.ballInventory;
 
-            currentRow.AddChild(lBall);
-            currentItems++;
+            if (lBallInventory.ContainsKey(lResBall.ballName))
+            {
+                BallRes lUpdatedBallData = (BallRes)lResBall.Duplicate();
+                BallDataSave lBallDataSave = lBallInventory[lResBall.ballName];
+
+                if (lBallDataSave.isUnlocked) lUpdatedBallData.Unlock();
+
+                lUpdatedBallData.SetLevel(lBallDataSave.ballLevel);
+
+                BlackMarrketBallVisuel lBall =
+                    (BlackMarrketBallVisuel)blackMarrketBallVisuelScene.Instantiate();
+
+                lBall.Initialize(lUpdatedBallData);
+                lBall.Texture = lUpdatedBallData.miniTexture;
+                lBall.OnBallClicked += ballInfoRef.OnVisualUpdateRequested;
+
+                currentRow.AddChild(lBall);
+                currentItems++;
+            }
+
+            ballInfoRef.OnVisualUpdateRequested(ballRes[0]);
+
+
         }
     }
 }

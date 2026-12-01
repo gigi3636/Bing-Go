@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cf3lhrh5uuxiy" path="res://Assets/BingoText.png" id="3_bch1u"]
 [ext_resource type="Texture2D" uid="uid://dcj6c1yqk4j6x" path="res://Assets/Ticket/ticket_6x6.png" id="3_crsgf"]
 [ext_resource type="Script" path="res://Script/Ticket/BingoManager.cs" id="4_5g4vc"]
-[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatuRes.tres" id="5_s6ngj"]
+[ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatusRes.tres" id="5_s6ngj"]
 [ext_resource type="Texture2D" uid="uid://be1xfq8b3aanb" path="res://Assets/Shop/Bouton.png" id="6_1m4w6"]
 [ext_resource type="Script" path="res://Script/BingoLabel.cs" id="6_yn0wf"]
 [ext_resource type="FontFile" uid="uid://csstirmsxk1eu" path="res://font/Pixeled.ttf" id="7_pkqf8"]
@@ -276,8 +276,6 @@ totalScoreLabelRef = NodePath("../ScoreHudContainer/TotalScoreLabel")
 floatingPopupTemplateRef = NodePath("../FloatingPopupTemplate")
 confettiParticlesRef = NodePath("../ConfettiParticles")
 cellBurstParticlesRef = NodePath("../CellBurstParticles")
-baseTimeBetweenCells = 0.6
-minTimeBetweenCells = 0.4
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
 visible = false

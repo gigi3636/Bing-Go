@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("1_m86pd")
-Cost = 1
-Value = 5
+Cost = 2
+Value = 15
 Column = 3
 Row = 3
 TimeToPrint = 1.0

@@ -8,8 +8,8 @@
 
 [resource]
 script = ExtResource("5_jrflf")
-Cost = 2000
-Value = 5
+Cost = 50
+Value = 275
 Column = 5
 Row = 5
 TimeToPrint = 3.0

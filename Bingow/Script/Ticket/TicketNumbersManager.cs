@@ -12,7 +12,7 @@ public partial class TicketNumbersManager
     }
 
 
-    public void UpdateStampedNumbersList(int pCellNumbers, bool pIsNumbersAllowed, IBallEffect pBallEffect, bool pIsNumberAutoStamped, Ticket pTicket)
+    public void UpdateStampedNumbersList(int pCellNumbers, bool pIsNumbersAllowed, BallEffectRes pBallEffect, bool pIsNumberAutoStamped, Ticket pTicket)
     {
         // if the auto stamper stamp an alredy stamped number => nothing
         if (pIsNumberAutoStamped && ticketNumbersStamped.ContainsKey(pCellNumbers)) return;
@@ -49,7 +49,7 @@ public partial class TicketNumbersManager
         return false;
     }
 
-    public IBallEffect GetNumberEffect(int pCellNumbers)
+    public BallEffectRes GetNumberEffect(int pCellNumbers)
     {
         if (ticketNumbersStamped.TryGetValue(pCellNumbers, out StampedCellData cellData))
         {
@@ -59,9 +59,9 @@ public partial class TicketNumbersManager
     }
 
     // Get all the ball effect 
-    public List<IBallEffect> GetAllValidEffects()
+    public List<BallEffectRes> GetAllValidEffects()
     {
-        List<IBallEffect> validEffects = new List<IBallEffect>();
+        List<BallEffectRes> validEffects = new List<BallEffectRes>();
 
         foreach (var kvp in ticketNumbersStamped)
         {
@@ -78,9 +78,9 @@ public partial class TicketNumbersManager
 public class StampedCellData
 {
     public bool IsAllowed { get; private set; }
-    public IBallEffect Effect { get; private set; }
+    public BallEffectRes Effect { get; private set; }
 
-    public StampedCellData(bool isAllowed, IBallEffect effect)
+    public StampedCellData(bool isAllowed, BallEffectRes effect)
     {
         IsAllowed = isAllowed;
         Effect = effect;

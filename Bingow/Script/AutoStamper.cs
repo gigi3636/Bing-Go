@@ -11,21 +11,23 @@ public partial class AutoStamper : Upgrade
     private Func<int, bool> checkNumberMethod; // CHech if the number stamping is still present in the cage
     private Func<List<int>> getActiveNumbersMethod;
 
-    private Func<int, IBallEffect> getBallEffectMethod; // return the effetc of the number stamped
+    private Func<int, BallEffectRes> getBallEffectMethod; // return the effetc of the number stamped
 
     [Export] private AnimatedSprite2D scanAnim;
 
 
     public void SetNewTicket(Ticket pNewTicket)
     {
+        reactionTimeTimer?.Stop();
+        isMoving = false;
         ticketContainer = pNewTicket;
-
+        VerifyBalls();
     }
 
 
-    public void Initialize(Func<int, bool> pCheckMethod, Func<List<int>> pGetListMethod, Func<int, IBallEffect> pGetEffectMethod)
+    public void Initialize(Func<int, bool> pCheckMethod, Func<List<int>> pGetListMethod, Func<int, BallEffectRes> pGetEffectMethod)
     {
-        upgradesLevelsAmount = new List<float> { 1f, 0.8f, 0.1f, 0.1f, 0.1f };
+        upgradesLevelsAmount = new List<float> { 1f, 0.75f, 0.5f,0.3f,0.18f,0.10f };
         reactionTimeTimer = new Timer();
         reactionTimeTimer.OneShot = true;
         scanAnim.Visible = false;
@@ -53,12 +55,12 @@ public partial class AutoStamper : Upgrade
         {
             if (!ticketContainer.IsNumberStamped(pNumberToVerify))
             {
-                StartMoving(pNumberToVerify);
+                AutoStamp(pNumberToVerify);
             }
         }
     }
 
-    private void StartMoving(int pNumberToStamp)
+    private void AutoStamp(int pNumberToStamp)
     {
         currentNumberStamping = pNumberToStamp;
         isMoving = true;
@@ -70,25 +72,46 @@ public partial class AutoStamper : Upgrade
 
     private void AutoStampNumber()
     {
+        if (!isActive
+            || ticketContainer == null
+            || !GodotObject.IsInstanceValid(ticketContainer)
+            || ticketContainer.isCompleted)
+        {
+            isMoving = false;
+            return;
+        }
+
+        if (ticketContainer.isMoving)
+        {
+            reactionTimeTimer.Start();
+            return;
+        }
+
         if (checkNumberMethod(currentNumberStamping))
         {
-            // get the effect of the number stamped
-            IBallEffect lCurrentEffect = getBallEffectMethod(currentNumberStamping);
-
-            // autoStamp
+            BallEffectRes lCurrentEffect = getBallEffectMethod(currentNumberStamping);
             ticketContainer.UpdateStampedNumber(currentNumberStamping, true, lCurrentEffect, true);
-
             TicketEventBus.UpdateAutoStampedTicket();
         }
+
         isMoving = false;
-        VerifyBalls();
+
+        if (!ticketContainer.isCompleted)
+        {
+            VerifyBalls();
+        }
     }
+
+
 
     private void VerifyBalls()
     {
+        if (ticketContainer == null || ticketContainer.isCompleted) return;
+
         foreach (int lBallNumber in getActiveNumbersMethod())
         {
             VerifyGrid(lBallNumber);
+            if (isMoving) break;
         }
     }
 

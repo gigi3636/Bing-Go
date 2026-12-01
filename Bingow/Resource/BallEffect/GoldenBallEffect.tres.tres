@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="GoldenBall" load_steps=2 format=3 uid="uid://ddeekp3ekf44d"]
+
+[ext_resource type="Script" path="res://Script/BingoBalls/BallEffect/GoldenBall.cs" id="1_1apxn"]
+
+[resource]
+script = ExtResource("1_1apxn")

@@ -8,6 +8,10 @@ public partial class AutoBall : Upgrade
     [Export] private AnimatedSprite2D cageLeverAnim;
     [Export] private AnimatedSprite2D ballCagedAnim;
     [Export] private TextureRect redBingoCageRef;
+    [Export] private CrankManager crankManager;
+
+    [Export] private Button switcherButton;
+    [Export] private AnimatedSprite2D switcherAnim;
 
 
     public const float BASE_TIME_BETWEEN_BALL = 1f;
@@ -20,10 +24,11 @@ public partial class AutoBall : Upgrade
     public event Action OnBallSpawnerTimeout;
 
     private bool isAutoCd;
+    private bool isOnAutoMode =false;
 
     public override void _Ready()
     {
-        upgradesLevelsAmount = new List<float> { 2f, 1f, 0.8f, 0.1f, 0.1f, 0.1f };
+        upgradesLevelsAmount = new List<float> { 8f, 6f, 5f, 4f, 3f, 2f, 1f, 0.8f, 0.5f, };
 
         reactionTimeTimer = new Timer();
         reactionTimeTimer.WaitTime = BASE_TIME_BETWEEN_BALL;
@@ -31,31 +36,52 @@ public partial class AutoBall : Upgrade
         AddChild(reactionTimeTimer);
         // when augment is bought : nextBallTimer.Start();
 
-        reactionTimeTimer.Timeout += AnimateCage;
-
+        switcherButton.Visible = isActive;
 
         cageLeverAnim.AnimationLooped += OnLoopFinished;
 
 
 
     }
+    
+    private void _on_switcher_button_pressed()
+    {
+        isOnAutoMode = !isOnAutoMode;
+
+        if (isOnAutoMode)
+        {
+            switcherAnim.Play("On");
+
+            if (isActive)
+            {
+                crankManager.AbordCrank();
+                //reactionTimeTimer.Start();
+                AnimateCage();
+            }
+        }
+        else
+        {
+            switcherAnim.Play("Off");
+            StopCage();
+        }
+    }
 
     private void OnLoopFinished()
     {
-        if (!isAutoCd) return;
+        if (!isAutoCd || !isOnAutoMode) return;
 
         loopCount++;
-        GD.Print("Loop = " + loopCount);
 
         if (loopCount >= TARGET_LOOPS)
         {
-            GD.Print("spawn ball");
 
             OnBallSpawnerTimeout?.Invoke();
-            isAutoCd = false;   
+            isAutoCd = false;
             //cageLeverAnim.Stop();
             //ballCagedAnim.Stop();
             //redBingoCageRef.Visible = true;
+
+            AnimateCage();
 
         }
     }
@@ -63,7 +89,6 @@ public partial class AutoBall : Upgrade
     public void AnimateCage()
     {
         isAutoCd = true;
-        GD.Print("animate cage reset loop");
         redBingoCageRef.Visible = false;
 
         loopCount = 0;
@@ -79,9 +104,19 @@ public partial class AutoBall : Upgrade
 
         cageLeverAnim.Play();
         ballCagedAnim.Play();
+        AudioManager.Instance.PlaySfx("Crank", currentReactionTime);
+        AudioManager.Instance.PlaySfx("Shake", currentReactionTime);
 
         reactionTimeTimer.Start(currentReactionTime);
 
+
+    }
+
+    private void StopCage()
+    {
+        cageLeverAnim.Stop();
+        ballCagedAnim.Stop();
+        AudioManager.Instance.StopAllSfx();
 
     }
 
@@ -89,12 +124,8 @@ public partial class AutoBall : Upgrade
     {
         base.UpdateUpgradeStatus(pCurrentLevel);
 
+        switcherButton.Visible = isActive;
 
-        if ( isActive)
-        {
-            reactionTimeTimer.Start();
-            AnimateCage();
-        }
     }
 
     private void EmitSpawnBallSignal()

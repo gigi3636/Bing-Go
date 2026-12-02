@@ -1,9 +1,10 @@
 res://Scene/Main.tscn
 res://Resource/Ticket/6x6TicketData.tres
 res://Script/Shop/TicketShopItem.cs
-res://Resource/Ticket/3x3TicketData.tres
 res://Script/Ticket/BingoManager.cs
+res://Resource/Balls/GoldenBall.tres
 res://Resource/Balls/MultiplierBallRes.tres
+res://Resource/Balls/RedoBallRes.tres
 res://Resource/Balls/RandomBallRes.tres
 res://Resource/Balls/SquareBallRes.tres
 res://Scene/TitleScreen.tscn
@@ -102,12 +103,3 @@ res://Script/Ticket/TicketSpawner.cs
 res://Script/Ticket/TicketSpot.cs
 res://Script/Ticket/TicketVisualManager.cs
 res://Script/VisualAnimation/TicketShoptJuice.cs
-res://Resource/Balls/CrossBallRes.tres
-res://Resource/Balls/GoldenBall.tres
-res://Resource/Balls/RedoBallRes.tres
-res://Resource/Ticket/4x4TicketData.tres
-res://Resource/Ticket/5x5TicketData.tres
-res://Resource/Ticket/7x7TicketData.tres
-res://Resource/Ticket/8x8TicketData.tres
-res://Resource/Ticket/9x9TicketData.tres
-res://Resource/Ticket/10x10TicketData.tres

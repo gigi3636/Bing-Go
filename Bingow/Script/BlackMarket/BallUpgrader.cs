@@ -6,6 +6,7 @@ public partial class BallUpgrader : Node
 {
     [Export] private RichTextLabel textLabelRef;
     [Export] private TextureButton buyButtonRef;
+    [Export] private SaveEvent saveEvent;
 
     public Action OnUpgradeRequested;
     private Tween upgradeTween;
@@ -94,5 +95,6 @@ public partial class BallUpgrader : Node
         }
 
         OnUpgradeRequested?.Invoke();
+        saveEvent.EmitSave();
     }
 }

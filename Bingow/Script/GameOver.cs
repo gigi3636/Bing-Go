@@ -3,7 +3,10 @@ using Godot;
 public partial class GameOver : Control
 {
 	[Export] private PlayerDataRes playerDataSave;
-	[Export] private Label gameOverText;
+    [Export] private SceneEvent sceneEvent;
+    [Export] private SaveEvent saveEvent;
+
+    [Export] private Label gameOverText;
 	[Export] private Label creditText;
 
 	// Called when the node enters the scene tree for the first time.
@@ -14,13 +17,25 @@ public partial class GameOver : Control
 
 	public void CallGameOver(int pRoundSurvived, int pPlayerRank)
 	{
+        playerDataSave.playerDataSave.credits += pRoundSurvived;
+        saveEvent.EmitSave();
         Visible = true;
         GetTree().Paused = true;
 
-        playerDataSave.playerDataSave.credits += pRoundSurvived;
 		gameOverText.Text = $"Disqualified , you finished at {pPlayerRank} ";
         creditText.Text = $"+{pRoundSurvived} c";
         Visible = true;
+
+    }
+
+
+    private void _on_leave_button_pressed()
+    {
+        GD.Print("leave");
+
+        GetTree().Paused = false;
+
+        sceneEvent.EmitSceneRequest("Title");
 
     }
 

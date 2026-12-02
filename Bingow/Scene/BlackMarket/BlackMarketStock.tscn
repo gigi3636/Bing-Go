@@ -220,6 +220,7 @@ offset_bottom = 1337.0
 script = ExtResource("12_7d0mo")
 textLabelRef = NodePath("../TextureRect4/UpgradeInfoLabel")
 buyButtonRef = NodePath("../TextureRect4/BuyButton")
+saveEvent = ExtResource("22_snttv")
 
 [node name="BallContainer" type="Panel" parent="."]
 layout_mode = 0

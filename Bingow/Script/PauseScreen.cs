@@ -21,6 +21,7 @@ public partial class PauseScreen : Control
 
 	private void _on_leave_button_pressed()
 	{
+		GD.Print("leave");
         GetTree().Paused = false;
 
         sceneEvent.EmitSceneRequest("Title");

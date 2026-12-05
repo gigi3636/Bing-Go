@@ -3,10 +3,10 @@ using System;
 
 public partial class TicketSpotUpgrades : IUpgradeGroup
 {
-    public UpgradeableStat autoStamperUpgrade { get; private set; } = new UpgradeableStat("Auto clicker", new int[] { 40,140,500,1800,6500,25000 });
-    public UpgradeableStat autoFillerUpgrade { get; private set; } = new UpgradeableStat("Auto filler", new int[] { 90,300,1100,4000,15000,55000 });
-    public UpgradeableStat autoBingoUpgrade { get; private set; } = new UpgradeableStat("Auto bingo", new int[] { 75,250,900,3200,12000 });
-    public UpgradeableStat sizeUpgrade { get; private set; } = new UpgradeableStat("Size level", new int[] { 100,450,1800,7000,25000,95000,350000 });
+    public UpgradeableStat autoStamperUpgrade { get; private set; } = new UpgradeableStat("Auto clicker", new int[] { 80, 480, 1700, 6000, 22000, 80000 });
+    public UpgradeableStat autoFillerUpgrade { get; private set; } = new UpgradeableStat("Auto filler", new int[] { 175, 700, 2500, 8500, 32000, 115000 });
+    public UpgradeableStat autoBingoUpgrade { get; private set; } = new UpgradeableStat("Auto bingo", new int[] { 110, 550, 2000, 7000, 26000, 95000 });
+    public UpgradeableStat sizeUpgrade { get; private set; } = new UpgradeableStat("Size level", new int[] { 120, 500, 2000, 8000, 30000, 110000, 400000 });
 
     public UpgradeableStat[] AllUpgrades => new UpgradeableStat[]
     {

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://Script/Ticket/TicketFullScreen.cs" id="1_8aqjq"]
 [ext_resource type="FontFile" uid="uid://dxx6w24ue3ov" path="res://font/determination.ttf" id="2_4fg34"]
 [ext_resource type="Texture2D" uid="uid://cf3lhrh5uuxiy" path="res://Assets/BingoText.png" id="3_bch1u"]
-[ext_resource type="Texture2D" uid="uid://dcj6c1yqk4j6x" path="res://Assets/Ticket/ticket_6x6.png" id="3_crsgf"]
+[ext_resource type="Texture2D" uid="uid://b52u65j7gqo27" path="res://Assets/Ticket/ticket_7x7.png" id="3_pku0m"]
 [ext_resource type="Script" path="res://Script/Ticket/BingoManager.cs" id="4_5g4vc"]
 [ext_resource type="Resource" uid="uid://bg2mexdji86ly" path="res://Resource/PlayerStatusRes.tres" id="5_s6ngj"]
 [ext_resource type="Texture2D" uid="uid://be1xfq8b3aanb" path="res://Assets/Shop/Bouton.png" id="6_1m4w6"]
@@ -189,14 +189,28 @@ layout_mode = 0
 offset_left = 721.0
 offset_top = -234.0
 offset_right = 960.0
-offset_bottom = 536.0
+offset_bottom = 336.0
+focus_mode = 0
 flat = true
 
-[node name="TicketFullVisual" type="Sprite2D" parent="."]
+[node name="TicketFullVisual" type="TextureRect" parent="."]
 texture_filter = 1
-position = Vector2(-14, 22)
-scale = Vector2(3.28568, 3.29821)
-texture = ExtResource("3_crsgf")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -300.0
+offset_right = 256.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(256, 300)
+texture = ExtResource("3_pku0m")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ConfettiParticles" type="GPUParticles2D" parent="."]
 position = Vector2(-10, -149)
@@ -223,10 +237,10 @@ stretch_mode = 5
 
 [node name="GridContainer" type="GridContainer" parent="."]
 layout_mode = 0
-offset_left = -172.0
-offset_top = -103.0
-offset_right = 146.0
-offset_bottom = 195.0
+offset_left = -176.0
+offset_top = -132.0
+offset_right = 176.0
+offset_bottom = 220.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 99
@@ -240,13 +254,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -177.0
-offset_top = 286.0
-offset_right = 154.0
-offset_bottom = 384.0
+offset_left = -151.0
+offset_top = 332.0
+offset_right = 180.0
+offset_bottom = 430.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(460, 115)
+pivot_offset = Vector2(165, 49)
 texture_normal = ExtResource("6_1m4w6")
 ignore_texture_size = true
 stretch_mode = 5
@@ -294,6 +308,7 @@ script = ExtResource("6_yn0wf")
 font = ExtResource("7_pkqf8")
 
 [node name="FloatingPopupTemplate" type="Label" parent="."]
+visible = false
 z_index = 456
 texture_filter = 1
 layout_mode = 0

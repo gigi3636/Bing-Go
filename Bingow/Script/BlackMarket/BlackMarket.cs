@@ -9,11 +9,14 @@ public partial class BlackMarket : Control
     [Export] private RunBallInventoryRes runBallInventory;
 
     [Export] private RankingCheck rankingCheckRef;
+    [Export] private PauseScreen pauseScreen;
 
     public override void _Ready()
     {
         rankingCheckRef.OnRoundSurvived += ShowMarket;
         cardInteraction.CardChosen += OnCardChosen;
+
+        ShowMarket();
     }
 
     public override void _ExitTree()
@@ -26,6 +29,7 @@ public partial class BlackMarket : Control
 
     public void ShowMarket()
     {
+        pauseScreen.PauseGame();
         var offers = inventoryRef.InitMarket(3);
         cardInteraction.InitiCards(offers);
         Visible = true;
@@ -33,6 +37,8 @@ public partial class BlackMarket : Control
 
     private void OnCardChosen(int cardIndex)
     {
+        pauseScreen.RestarGame();
+
         if (cardIndex < 0 || cardIndex >= inventoryRef.currentOffers.Count)
             return;
 

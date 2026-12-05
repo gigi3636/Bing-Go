@@ -18,27 +18,25 @@ public partial class MoneyRanking : Node
     [Export] private Label lastRankLabel;
 
     [ExportGroup("Reglages de simulation des bots")]
-    [Export] private double startMoney = 100;
-    [Export] private double roundDurationSeconds = 180.0; 
-    [Export] private double luckVariance = 0.12;          
-    [Export] private double spendMinRatio = 0.20;        
-    [Export] private double spendMaxRatio = 0.45;         
-    [Export] private float buyIntervalMin = 6.0f;        
-    [Export] private float buyIntervalMax = 18.0f;        
-    [Export] private float critChance = 0.08f;           
+    [Export] private double firstTicketValue = 15.0;
+    [Export] private double initialDelaySeconds = 10.0;
+    [Export] private double roundDurationSeconds = 180.0;
+    [Export] private double luckVariance = 0.25;
+    [Export] private double spreadPerRound = 1.15;
+    [Export] private float drawIntervalMin = 2.0f;
+    [Export] private float drawIntervalMax = 5.5f;
+    [Export] private float baseWinChance = 0.35f;
+    [Export] private float critChance = 0.08f;
 
     private const int PLAYER_NUMBER = RankingCheck.PLAYER_START;
     private const int BOT_COUNT = PLAYER_NUMBER - 1;
-    private const double SPEND_COMPENSATION = 1.10;       
 
     private struct BotState
     {
-        public double Money;
-        public double TargetRate;     
-        public double LuckFactor;      
-        public double RecoverySpeed;  
-        public double GainTimer;      
-        public double BuyTimer;       
+        public double TotalGenerated;
+        public double HomeRound;
+        public double LuckFactor;
+        public double DrawTimer;
     }
 
     private BotState[] bots = new BotState[BOT_COUNT];
@@ -87,6 +85,77 @@ public partial class MoneyRanking : Node
         rankingCheck.OnRemoveRank -= RemovRanks;
     }
 
+    private double GetRoundsElapsed(double totalSeconds)
+    {
+        if (totalSeconds <= initialDelaySeconds) return 0.0;
+
+        if (totalSeconds <= roundDurationSeconds)
+        {
+            double activeFirstRound = Math.Max(1.0, roundDurationSeconds - initialDelaySeconds);
+            return (totalSeconds - initialDelaySeconds) / activeFirstRound;
+        }
+
+        return 1.0 + (totalSeconds - roundDurationSeconds) / roundDurationSeconds;
+    }
+
+    private double GetBaseCurveValue(double roundsElapsed)
+    {
+        if (roundsElapsed <= 0.0) return 0.0;
+
+        double[] targets = rankingCheck.RoundTargetMoney;
+        int count = targets.Length;
+        if (count == 0) return 0.0;
+
+        if (roundsElapsed <= 1.0)
+        {
+            return targets[0] * Math.Pow(roundsElapsed, 1.35);
+        }
+
+        int upperIndex = (int)Math.Ceiling(roundsElapsed) - 1;
+        if (upperIndex < count)
+        {
+            int lowerIndex = upperIndex - 1;
+            double frac = roundsElapsed - (lowerIndex + 1);
+            double prev = targets[lowerIndex];
+            double next = targets[upperIndex];
+            return prev * Math.Pow(next / Math.Max(1.0, prev), frac);
+        }
+
+        double last = targets[count - 1];
+        double beforeLast = count >= 2 ? targets[count - 2] : Math.Max(1.0, last * 0.2);
+        double extraRounds = roundsElapsed - count;
+        return last * Math.Pow(last / Math.Max(1.0, beforeLast), extraRounds);
+    }
+
+    private double GetExpectedMoney(double homeRound, double roundsElapsed)
+    {
+        double baseVal = GetBaseCurveValue(roundsElapsed);
+        if (baseVal <= 0.0) return 0.0;
+
+        return baseVal * Math.Pow(spreadPerRound, homeRound - roundsElapsed);
+    }
+
+    private double SnapBingoPayout(double amount, double roundsElapsed)
+    {
+        if (amount <= firstTicketValue) return firstTicketValue;
+
+        if (roundsElapsed < 0.6 || amount < firstTicketValue * 10.0)
+        {
+            double mult = Math.Max(1.0, Math.Round(amount / firstTicketValue));
+            return mult * firstTicketValue;
+        }
+
+        if (amount < 1000.0)
+        {
+            double step = amount < 500.0 ? 25.0 : 50.0;
+            return Math.Max(step, Math.Round(amount / step) * step);
+        }
+
+        double magnitude = Math.Pow(10.0, Math.Floor(Math.Log10(amount)) - 1.0);
+        double snap = magnitude * 0.5;
+        return Math.Max(snap, Math.Round(amount / snap) * snap);
+    }
+
     private void GenerateBots(int seed)
     {
         var rng = new RandomNumberGenerator();
@@ -95,62 +164,65 @@ public partial class MoneyRanking : Node
         int rounds = Math.Min(cutoffs.Length, targets.Length);
 
         int[] gateIdx = new int[rounds];
-        double[] gateRate = new double[rounds];
-
         for (int r = 0; r < rounds; r++)
         {
             gateIdx[r] = Math.Clamp(cutoffs[r] - 1, 0, BOT_COUNT - 1);
-            double roundNum = r + 1;
-            gateRate[r] = Math.Log(Math.Max(1.01, targets[r] / startMoney)) / roundNum;
         }
 
-        double weakestRate = gateRate[0] * 0.25;
-        double initialRounds = elapsedSeconds / roundDurationSeconds;
+        double initialRounds = GetRoundsElapsed(elapsedSeconds);
 
         for (int i = 0; i < BOT_COUNT; i++)
         {
             rng.Seed = (ulong)seed * 1000UL + (ulong)i;
 
-            double baseRate;
+            double homeRound;
             if (i >= gateIdx[0])
             {
                 int span = (BOT_COUNT - 1) - gateIdx[0];
                 double t = span > 0 ? (double)(i - gateIdx[0]) / span : 0.0;
-                baseRate = gateRate[0] + (weakestRate - gateRate[0]) * t;
+                homeRound = 1.0 - t * 2.5;
             }
             else if (i <= gateIdx[rounds - 1])
             {
-                baseRate = gateRate[rounds - 1];
+                homeRound = rounds;
             }
             else
             {
-                baseRate = gateRate[0];
+                homeRound = 1.0;
                 for (int r = 0; r < rounds - 1; r++)
                 {
                     if (i <= gateIdx[r] && i >= gateIdx[r + 1])
                     {
                         int span = gateIdx[r] - gateIdx[r + 1];
                         double t = span > 0 ? (double)(gateIdx[r] - i) / span : 0.0;
-                        baseRate = gateRate[r] + (gateRate[r + 1] - gateRate[r]) * t;
+                        homeRound = (r + 1) + t;
                         break;
                     }
                 }
             }
 
             double luck = 1.0 + rng.RandfRange((float)-luckVariance, (float)luckVariance);
+            double initialGenerated = 0.0;
 
-            double initialMoney = elapsedSeconds <= 0.1
-                ? startMoney
-                : startMoney * Math.Exp(baseRate * initialRounds) * luck;
+            if (elapsedSeconds > initialDelaySeconds)
+            {
+                double expected = GetExpectedMoney(homeRound, initialRounds) * luck;
+                if (expected >= firstTicketValue * 0.75)
+                {
+                    initialGenerated = SnapBingoPayout(expected, initialRounds);
+                }
+            }
+
+            double firstTimer = elapsedSeconds < initialDelaySeconds
+                ? (initialDelaySeconds - elapsedSeconds) + rng.RandfRange(0.2f, 4.5f)
+                : rng.RandfRange(drawIntervalMin * 0.3f, drawIntervalMax);
 
             bots[i] = new BotState
             {
-                Money = initialMoney,
-                TargetRate = baseRate,
+                TotalGenerated = initialGenerated,
+                HomeRound = homeRound,
                 LuckFactor = luck,
-                RecoverySpeed = rng.RandfRange(0.18f, 0.35f),
-                GainTimer = rng.RandfRange(0.15f, 0.8f),
-                BuyTimer = rng.RandfRange(buyIntervalMin * 0.5f, buyIntervalMax)
+                DrawTimer = firstTimer
             };
         }
     }
@@ -158,59 +230,81 @@ public partial class MoneyRanking : Node
     private void SimulateBots(double delta)
     {
         elapsedSeconds += delta;
-        double roundsElapsed = elapsedSeconds / roundDurationSeconds;
+
+        if (elapsedSeconds < initialDelaySeconds) return;
+
+        double roundsElapsed = GetRoundsElapsed(elapsedSeconds);
 
         for (int i = 0; i < activeBotCount; i++)
         {
             ref BotState bot = ref bots[i];
 
-            double expected = startMoney * Math.Exp(bot.TargetRate * roundsElapsed)
-                              * bot.LuckFactor * SPEND_COMPENSATION;
+            bot.DrawTimer -= delta;
+            if (bot.DrawTimer > 0.0) continue;
 
-            bot.GainTimer -= delta;
-            if (bot.GainTimer <= 0.0)
+            bot.DrawTimer = simRng.RandfRange(drawIntervalMin, drawIntervalMax);
+
+            double expected = GetExpectedMoney(bot.HomeRound, roundsElapsed) * bot.LuckFactor;
+
+            if (bot.TotalGenerated <= 0.0)
             {
-                double tickInterval = simRng.RandfRange(0.2f, 0.85f);
-                bot.GainTimer = tickInterval;
-
-                double baseIncome = expected * (bot.TargetRate / roundDurationSeconds) * tickInterval;
-
-                double catchUp = 0.0;
-                if (bot.Money < expected)
+                double firstWinChance = Math.Clamp(baseWinChance * bot.LuckFactor * bot.LuckFactor, 0.10, 0.70);
+                if (expected > firstTicketValue * 1.5)
                 {
-                    catchUp = (expected - bot.Money) * bot.RecoverySpeed * tickInterval;
+                    firstWinChance = Math.Min(0.85, firstWinChance + 0.25);
+                }
+
+                if (simRng.Randf() < firstWinChance)
+                {
+                    bot.TotalGenerated += firstTicketValue;
+                }
+
+                continue;
+            }
+
+            bool behind = bot.TotalGenerated < expected;
+            double winChance = behind
+                ? Math.Clamp(baseWinChance * 1.45 * bot.LuckFactor, 0.25, 0.85)
+                : Math.Clamp(baseWinChance * 0.25 * bot.LuckFactor, 0.04, 0.22);
+
+            if (simRng.Randf() >= winChance) continue;
+
+            double rawPayout;
+            if (behind)
+            {
+                double deficit = expected - bot.TotalGenerated;
+                double baseStep = Math.Max(firstTicketValue, deficit * 0.45);
+                double tierRoll = simRng.Randf();
+
+                if (tierRoll < critChance)
+                {
+                    rawPayout = baseStep * simRng.RandfRange(1.6f, 2.5f);
+                }
+                else if (tierRoll < 0.38)
+                {
+                    rawPayout = baseStep * simRng.RandfRange(0.85f, 1.25f);
                 }
                 else
                 {
-                    baseIncome *= 0.55;
+                    rawPayout = baseStep * simRng.RandfRange(0.35f, 0.75f);
                 }
-
-                double variance = simRng.RandfRange(0.4f, 1.6f);
-                if (simRng.Randf() < critChance)
-                {
-                    variance *= simRng.RandfRange(2.0f, 3.5f); 
-                }
-
-                bot.Money += Math.Max(0.0, (baseIncome + catchUp) * variance);
             }
-
-            bot.BuyTimer -= delta;
-            if (bot.BuyTimer <= 0.0)
+            else
             {
-                bot.BuyTimer = simRng.RandfRange(buyIntervalMin, buyIntervalMax);
-
-                if (bot.Money > startMoney * 1.05 && bot.Money >= expected * 0.80)
-                {
-                    double spendRatio = simRng.RandfRange((float)spendMinRatio, (float)spendMaxRatio);
-                    bot.Money *= (1.0 - spendRatio);
-                }
+                double baseStep = Math.Max(firstTicketValue, expected * 0.08);
+                double mult = simRng.Randf() < critChance
+                    ? simRng.RandfRange(1.4f, 2.1f)
+                    : simRng.RandfRange(0.45f, 0.95f);
+                rawPayout = baseStep * mult;
             }
+
+            bot.TotalGenerated += SnapBingoPayout(rawPayout, roundsElapsed);
         }
     }
 
     private void ComputeLeaderboard()
     {
-        double money = playerStatusRes.playerCurrentMoney;
+        double money = playerStatusRes.playerTotalMoney;
 
         int botsAbove = 0;
         double closestAbove = double.MaxValue;
@@ -218,7 +312,7 @@ public partial class MoneyRanking : Node
 
         for (int i = 0; i < activeBotCount; i++)
         {
-            double v = Math.Round(bots[i].Money);
+            double v = Math.Round(bots[i].TotalGenerated);
 
             if (v >= money)
             {
@@ -310,8 +404,8 @@ public partial class MoneyRanking : Node
 
     private void UpdateUI()
     {
-        nextMoneyLabelRef.Text = double.IsNaN(nextMoneyCap) ? "-" : FormatMoney(nextMoneyCap);
-        lastMoneyLabelRef.Text = double.IsNaN(lastMoneyCap) ? "-" : FormatMoney(lastMoneyCap);
+        nextMoneyLabelRef.Text = double.IsNaN(nextMoneyCap) ? "-" : $"{FormatMoney(nextMoneyCap)} $";
+        lastMoneyLabelRef.Text = double.IsNaN(lastMoneyCap) ? "-" : $"{FormatMoney(lastMoneyCap)} $";
 
         playerRankLabel.Text = "#" + currentRank;
         nexRankLabel.Text = currentRank > 1 ? "#" + (currentRank - 1) : "-";
@@ -365,13 +459,13 @@ public partial class MoneyRanking : Node
         for (int r = 0; r < toRemove; r++)
         {
             int minIdx = 0;
-            double minMoney = bots[0].Money;
+            double minMoney = bots[0].TotalGenerated;
 
             for (int i = 1; i < activeBotCount; i++)
             {
-                if (bots[i].Money < minMoney)
+                if (bots[i].TotalGenerated < minMoney)
                 {
-                    minMoney = bots[i].Money;
+                    minMoney = bots[i].TotalGenerated;
                     minIdx = i;
                 }
             }

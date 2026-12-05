@@ -9,7 +9,7 @@ public partial class AutoFillerVisualMover : Node
         Vector2 startPosition = pTicketToMove.GlobalPosition;
 
         Sprite2D mouseSprite = new Sprite2D();
-        mouseSprite.ZIndex = 10;
+        mouseSprite.ZIndex = 120;
         mouseSprite.Scale = new Vector2(0.3f,0.3f);
         mouseSprite.Texture = mouseTexture;
 

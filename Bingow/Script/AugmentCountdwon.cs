@@ -4,9 +4,9 @@ using System;
 public partial class AugmentCountdwon : Node
 {
     private const float COUNTDOWN_TIME = 180;
-    private const int ADITIONAL_BALL_AMOUNT = 10;
     [Export] private Label countdownLabelRef;
     [Export] private RunBallInventoryRes runBallInventory;
+    [Export] private PlayerDataRes playerData;
 
 
     private Timer countdownTimer;
@@ -46,9 +46,9 @@ public partial class AugmentCountdwon : Node
 
     public void OnTimerTimeOut()
     {
+        runBallInventory.ExpandRegistry(playerData.BINGO_BALLS_INCREASE_AMOUNTS[playerData.bingoBallsIncreaseIndex]);
         StartCountdown();
         OnAugment?.Invoke();
-        runBallInventory.ExpandRegistry(ADITIONAL_BALL_AMOUNT); 
     }
 
 

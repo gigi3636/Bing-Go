@@ -4,7 +4,7 @@ using System;
 public partial class TicketFullScreen : Control
 {
     [Export] private GridContainer gridContainerRef;
-    [Export] private Sprite2D ticketFullVisual;
+    [Export] private TextureRect ticketFullVisual;
     private RandomNumberGenerator rand = new RandomNumberGenerator();
     private Ticket currentTicketToShowRef;
     private Vector2 _baseVisualScale;
@@ -75,8 +75,15 @@ public partial class TicketFullScreen : Control
         var lTicketNumbers = currentTicketToShowRef.GetTicketNumbers();
 
         gridContainerRef.Columns = currentTicketToShowRef.Column;
+        gridContainerRef.AddThemeConstantOverride("h_separation", currentTicketToShowRef.cellSeparation);
+        gridContainerRef.AddThemeConstantOverride("v_separation", currentTicketToShowRef.cellSeparation);
+
+        Vector2 gridSize = currentTicketToShowRef.ComputeGridSize();
+        gridContainerRef.CustomMinimumSize = gridSize;
+        gridContainerRef.Size = gridSize;
+
         gridContainerRef.Position = currentTicketToShowRef.gridDisplayPosition;
-        gridContainerRef.Size = currentTicketToShowRef.gridDisplaySize;
+
 
         // On ne reutlise les cellules QUE si c est exactement le meme ticket
         if (_displayedGridTicket == currentTicketToShowRef
@@ -105,7 +112,7 @@ public partial class TicketFullScreen : Control
             BingoCell lCell = (BingoCell)currentTicketToShowRef.CellScene.Instantiate();
             gridContainerRef.AddChild(lCell);
 
-            lCell.Initialize(lCellNumber, new Vector2I(lTicketPosX, lTicketPosY), currentTicketToShowRef.IsNumberStamped(lCellNumber), currentTicketToShowRef.cellScale);
+            lCell.Initialize(lCellNumber, new Vector2I(lTicketPosX, lTicketPosY), currentTicketToShowRef.IsNumberStamped(lCellNumber), currentTicketToShowRef.cellScale, currentTicketToShowRef.cellSize);
             lCell.OnCellStamped += NumbersStamped;
         }
     }

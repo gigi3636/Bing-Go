@@ -4,9 +4,9 @@ using System;
 public partial class PrinterUpgrade : IUpgradeGroup
 {
 
-    public UpgradeableStat unlockPrinter { get; private set; } = new UpgradeableStat("Unlock", new int[] { 100});
-    public UpgradeableStat printingSpeed { get; private set; } = new UpgradeableStat("Printer speed", new int[] { 90, 300, 1000, 3500, 12000, 42000,150000 });
-    public UpgradeableStat printerSize { get; private set; } = new UpgradeableStat("Printer size", new int[] { 200,850,3500,14000,55000,200000,750000  });
+    public UpgradeableStat unlockPrinter { get; private set; } = new UpgradeableStat("Unlock", new int[] { 5500 });
+    public UpgradeableStat printingSpeed { get; private set; } = new UpgradeableStat("Printer speed", new int[] { 11000, 24000, 55000, 130000, 320000, 800000, 2000000 });
+    public UpgradeableStat printerSize { get; private set; } = new UpgradeableStat("Printer size", new int[] { 500, 1500, 8000, 25000, 85000, 300000, 1100000 });
 
     public UpgradeableStat[] AllUpgrades => new UpgradeableStat[]
     {

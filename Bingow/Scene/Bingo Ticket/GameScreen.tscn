@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://dg1mej7x3bi1n"]
+[gd_scene load_steps=59 format=3 uid="uid://dg1mej7x3bi1n"]
 
 [ext_resource type="Script" path="res://Script/GameManager.cs" id="1_1kws5"]
 [ext_resource type="Script" path="res://Script/MoneyLabel.cs" id="2_qsald"]
@@ -37,6 +37,22 @@
 [ext_resource type="Script" path="res://Script/RankingCheck.cs" id="35_x8xyr"]
 [ext_resource type="Script" path="res://Script/GameOver.cs" id="36_ch2ge"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_qqddk"]
+font = ExtResource("4_r83t5")
+font_size = 50
+font_color = Color(0.462745, 0.878431, 0.678431, 1)
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0pp7g"]
+font = ExtResource("4_r83t5")
+font_size = 50
+font_color = Color(0.909804, 0, 0.101961, 1)
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_khfni"]
 font = ExtResource("4_r83t5")
 font_size = 35
@@ -58,45 +74,7 @@ font_color = Color(1, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_s5iw1"]
 font = ExtResource("4_r83t5")
 
-[sub_resource type="LabelSettings" id="LabelSettings_0pp7g"]
-font = ExtResource("4_r83t5")
-font_size = 50
-font_color = Color(0.909804, 0, 0.101961, 1)
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 8
-shadow_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_qqddk"]
-font = ExtResource("4_r83t5")
-font_size = 50
-font_color = Color(0.462745, 0.878431, 0.678431, 1)
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 8
-shadow_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_cn0hb"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_xhvxx"]
-font = ExtResource("4_r83t5")
-font_size = 50
-
-[sub_resource type="LabelSettings" id="LabelSettings_7me0s"]
-font = ExtResource("4_r83t5")
-font_size = 50
-
-[sub_resource type="LabelSettings" id="LabelSettings_csvyi"]
-font = ExtResource("4_r83t5")
-font_size = 35
-
-[sub_resource type="LabelSettings" id="LabelSettings_rexr3"]
-font = ExtResource("4_r83t5")
-font_size = 140
-
-[sub_resource type="LabelSettings" id="LabelSettings_tugkd"]
-font = ExtResource("4_r83t5")
-font_size = 30
-
-[sub_resource type="LabelSettings" id="LabelSettings_ihi4t"]
+[sub_resource type="LabelSettings" id="LabelSettings_dcigp"]
 font = ExtResource("4_r83t5")
 font_size = 40
 
@@ -151,6 +129,32 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_cn0hb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rexr3"]
+font = ExtResource("4_r83t5")
+font_size = 140
+
+[sub_resource type="LabelSettings" id="LabelSettings_tugkd"]
+font = ExtResource("4_r83t5")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_ihi4t"]
+font = ExtResource("4_r83t5")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_csvyi"]
+font = ExtResource("4_r83t5")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_xhvxx"]
+font = ExtResource("4_r83t5")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_7me0s"]
+font = ExtResource("4_r83t5")
+font_size = 50
+
 [node name="GameScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -177,6 +181,35 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="BallPrice" type="Label" parent="UI" node_paths=PackedStringArray("moneyControllerRef")]
+z_index = 1
+texture_filter = 1
+layout_mode = 1
+offset_left = 1820.0
+offset_top = 12.0
+offset_right = 1891.0
+offset_bottom = 81.0
+text = "1 $"
+label_settings = SubResource("LabelSettings_qqddk")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_ft83v")
+moneyControllerRef = NodePath("../../MoneyController")
+
+[node name="CountdownTimer" type="Label" parent="UI"]
+z_index = 10
+layout_mode = 1
+offset_left = 875.0
+offset_top = 12.0
+offset_right = 1044.0
+offset_bottom = 81.0
+pivot_offset = Vector2(84, 34)
+text = " 03 : 00
+"
+label_settings = SubResource("LabelSettings_0pp7g")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Floor" type="TextureRect" parent="UI"]
 modulate = Color(0.43134, 0.43134, 0.43134, 1)
 z_index = -10
@@ -202,9 +235,9 @@ stretch_mode = 5
 [node name="Pannel" type="TextureRect" parent="UI"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 72.0
+offset_left = 340.0
 offset_top = -44.0
-offset_right = 312.0
+offset_right = 580.0
 offset_bottom = 107.0
 texture = ExtResource("5_eipq7")
 
@@ -228,6 +261,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_qsald")
 playerStatusRes = ExtResource("3_uc7db")
+isTotalMoney = true
 
 [node name="PlayerRankingLabel" type="Label" parent="UI/Pannel/Label/PlayerMoneyLabel"]
 layout_mode = 0
@@ -291,6 +325,36 @@ theme_override_fonts/normal_font = ExtResource("4_r83t5")
 bbcode_enabled = true
 text = "Top [color=red]80[/color]"
 
+[node name="PannelArgentJoueur" type="TextureRect" parent="UI"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 72.0
+offset_top = -44.0
+offset_right = 312.0
+offset_bottom = 107.0
+texture = ExtResource("5_eipq7")
+
+[node name="Label" type="Control" parent="UI/PannelArgentJoueur"]
+anchors_preset = 0
+offset_left = -69.0
+offset_top = 38.0
+offset_right = -69.0
+offset_bottom = 38.0
+
+[node name="PlayerMoneyLabel" type="Label" parent="UI/PannelArgentJoueur/Label"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 81.0
+offset_top = 4.0
+offset_right = 297.0
+offset_bottom = 100.0
+text = "99 999$"
+label_settings = SubResource("LabelSettings_dcigp")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_qsald")
+playerStatusRes = ExtResource("3_uc7db")
+
 [node name="ShopButton" type="TextureButton" parent="UI"]
 texture_filter = 1
 layout_mode = 1
@@ -327,20 +391,6 @@ rotation = -0.319497
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="CountdownTimer" type="Label" parent="UI"]
-z_index = 10
-layout_mode = 1
-offset_left = 875.0
-offset_top = 12.0
-offset_right = 1044.0
-offset_bottom = 81.0
-pivot_offset = Vector2(84, 34)
-text = " 03 : 00
-"
-label_settings = SubResource("LabelSettings_0pp7g")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="TicketFullScreen" parent="UI" instance=ExtResource("13_26pyo")]
 visible = false
 layout_mode = 1
@@ -360,21 +410,6 @@ offset_bottom = 224.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="BallPrice" type="Label" parent="UI" node_paths=PackedStringArray("moneyControllerRef")]
-z_index = 1
-texture_filter = 1
-layout_mode = 1
-offset_left = 1820.0
-offset_top = 12.0
-offset_right = 1891.0
-offset_bottom = 81.0
-text = "1 $"
-label_settings = SubResource("LabelSettings_qqddk")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("10_ft83v")
-moneyControllerRef = NodePath("../../MoneyController")
-
 [node name="TicketPrinter" parent="UI" instance=ExtResource("18_taiau")]
 offset_left = 98.0
 offset_top = 360.0
@@ -384,9 +419,31 @@ offset_bottom = 360.0
 [node name="PrintPos" type="Marker2D" parent="UI/TicketPrinter"]
 position = Vector2(113, 259)
 
+[node name="MenuButton" type="Button" parent="UI" node_paths=PackedStringArray("spriteRef")]
+layout_mode = 0
+offset_left = 1712.0
+offset_top = 863.0
+offset_right = 1803.0
+offset_bottom = 955.0
+focus_mode = 0
+flat = true
+script = ExtResource("16_jevgk")
+spriteRef = NodePath("BellSprite")
+
+[node name="BellSprite" type="AnimatedSprite2D" parent="UI/MenuButton"]
+process_mode = 3
+texture_filter = 1
+position = Vector2(45, 46)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_7c2cm")
+animation = &"Press"
+frame = 4
+frame_progress = 1.0
+
 [node name="CanvasLayer" type="CanvasLayer" parent="UI"]
 
-[node name="BlackMarket" parent="UI/CanvasLayer" node_paths=PackedStringArray("rankingCheckRef") instance=ExtResource("17_hdnxw")]
+[node name="BlackMarket" parent="UI/CanvasLayer" node_paths=PackedStringArray("rankingCheckRef", "pauseScreen") instance=ExtResource("17_hdnxw")]
+process_mode = 3
 visible = false
 z_index = 450
 offset_left = -2.0
@@ -394,9 +451,150 @@ offset_top = 2.0
 offset_right = -2.0
 offset_bottom = 2.0
 rankingCheckRef = NodePath("../../../RankingCheck")
+pauseScreen = NodePath("../PauseScreen")
+
+[node name="PauseScreen" type="Control" parent="UI/CanvasLayer"]
+process_mode = 3
+visible = false
+z_index = 200
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 1919.0
+offset_bottom = 1077.0
+script = ExtResource("19_slymc")
+sceneEvent = ExtResource("20_hjn3p")
+
+[node name="TextureRect" type="TextureRect" parent="UI/CanvasLayer/PauseScreen"]
+modulate = Color(0, 0, 0, 0.254902)
+z_index = 1
+layout_mode = 0
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 1942.0
+offset_bottom = 1097.0
+mouse_filter = 2
+texture = SubResource("CanvasTexture_cn0hb")
+
+[node name="Panel" type="Panel" parent="UI/CanvasLayer/PauseScreen"]
+z_index = 5
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -432.5
+offset_top = -387.0
+offset_right = 432.5
+offset_bottom = 387.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/CanvasLayer/PauseScreen/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -415.0
+offset_right = 415.0
+offset_bottom = 187.0
+grow_horizontal = 2
+text = "Pause"
+label_settings = SubResource("LabelSettings_rexr3")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/CanvasLayer/PauseScreen/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 55.5
+offset_top = 574.5
+offset_right = 287.5
+offset_bottom = 614.5
+grow_horizontal = 2
+rotation = -0.417343
+text = "Run not saved"
+label_settings = SubResource("LabelSettings_tugkd")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="TextureButton" parent="UI/CanvasLayer/PauseScreen/Panel"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.0
+offset_top = -93.0
+offset_right = 201.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("19_xkgnh")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/CanvasLayer/PauseScreen/Panel/ResumeButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.0
+offset_top = -50.5
+offset_right = 166.0
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Resume"
+label_settings = SubResource("LabelSettings_ihi4t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeaveButton" type="TextureButton" parent="UI/CanvasLayer/PauseScreen/Panel"]
+process_mode = 3
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = 61.0
+offset_right = 183.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("19_xkgnh")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/CanvasLayer/PauseScreen/Panel/LeaveButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -173.0
+offset_top = -50.5
+offset_right = 166.0
+offset_bottom = 42.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Leave"
+label_settings = SubResource("LabelSettings_csvyi")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GameOver" type="Control" parent="UI/CanvasLayer" node_paths=PackedStringArray("gameOverText", "creditText")]
 process_mode = 3
+visible = false
 z_index = 200
 layout_mode = 3
 anchors_preset = 0
@@ -501,162 +699,6 @@ label_settings = SubResource("LabelSettings_csvyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PauseScreen" type="Control" parent="UI"]
-process_mode = 3
-visible = false
-anchors_preset = 0
-offset_right = 1921.0
-offset_bottom = 1075.0
-script = ExtResource("19_slymc")
-sceneEvent = ExtResource("20_hjn3p")
-
-[node name="TextureRect" type="TextureRect" parent="UI/PauseScreen"]
-modulate = Color(0, 0, 0, 0.254902)
-z_index = 1
-layout_mode = 0
-offset_left = -35.0
-offset_top = -30.0
-offset_right = 1942.0
-offset_bottom = 1097.0
-mouse_filter = 2
-texture = SubResource("CanvasTexture_cn0hb")
-
-[node name="Panel" type="Panel" parent="UI/PauseScreen"]
-z_index = 5
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -432.5
-offset_top = -387.0
-offset_right = 432.5
-offset_bottom = 387.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="UI/PauseScreen/Panel"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -415.0
-offset_right = 415.0
-offset_bottom = 187.0
-grow_horizontal = 2
-text = "Pause"
-label_settings = SubResource("LabelSettings_rexr3")
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="UI/PauseScreen/Panel"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 55.5
-offset_top = 574.5
-offset_right = 287.5
-offset_bottom = 614.5
-grow_horizontal = 2
-rotation = -0.417343
-text = "Run not saved"
-label_settings = SubResource("LabelSettings_tugkd")
-horizontal_alignment = 1
-
-[node name="ResumeButton" type="TextureButton" parent="UI/PauseScreen/Panel"]
-process_mode = 3
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -201.0
-offset_top = -93.0
-offset_right = 201.0
-offset_bottom = 22.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("19_xkgnh")
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="UI/PauseScreen/Panel/ResumeButton"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -173.0
-offset_top = -50.5
-offset_right = 166.0
-offset_bottom = 42.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Resume"
-label_settings = SubResource("LabelSettings_ihi4t")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LeaveButton" type="TextureButton" parent="UI/PauseScreen/Panel"]
-process_mode = 3
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -182.0
-offset_top = 61.0
-offset_right = 183.0
-offset_bottom = 151.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("19_xkgnh")
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="UI/PauseScreen/Panel/LeaveButton"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -173.0
-offset_top = -50.5
-offset_right = 166.0
-offset_bottom = 42.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Leave"
-label_settings = SubResource("LabelSettings_csvyi")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MenuButton" type="Button" parent="UI" node_paths=PackedStringArray("spriteRef")]
-layout_mode = 0
-offset_left = 1712.0
-offset_top = 863.0
-offset_right = 1803.0
-offset_bottom = 955.0
-focus_mode = 0
-flat = true
-script = ExtResource("16_jevgk")
-spriteRef = NodePath("BellSprite")
-
-[node name="BellSprite" type="AnimatedSprite2D" parent="UI/MenuButton"]
-process_mode = 3
-texture_filter = 1
-position = Vector2(45, 46)
-scale = Vector2(6, 6)
-sprite_frames = SubResource("SpriteFrames_7c2cm")
-animation = &"Press"
-frame = 4
-frame_progress = 1.0
-
 [node name="GameScreenManager" type="Node2D" parent="." node_paths=PackedStringArray("bingoCageRef", "ticketFullScreenRef", "ticketSpotArray", "moneyControllerRef", "ticketQueuRef", "shopRef", "ticketPrinterRef")]
 script = ExtResource("14_m887c")
 bingoCageRef = NodePath("../UI/BingoCage")
@@ -682,7 +724,6 @@ position = Vector2(182, 729)
 position = Vector2(964, 512)
 script = ExtResource("4_yqjur")
 ticketContainerRef = NodePath("../TicketContainer")
-runBallInventory = ExtResource("30_42qms")
 printerPos = NodePath("../../UI/TicketPrinter/PrintPos")
 
 [node name="TicketMoover" type="Node2D" parent="Ticket" node_paths=PackedStringArray("ticketQueuRef", "shakeRef")]
@@ -699,6 +740,7 @@ visible = false
 script = ExtResource("15_5uvl1")
 countdownLabelRef = NodePath("../UI/CountdownTimer")
 runBallInventory = ExtResource("30_42qms")
+playerData = ExtResource("3_uc7db")
 
 [node name="MoneyController" type="Node2D" parent="." node_paths=PackedStringArray("bingoCageRef", "augmentCountdwonRef")]
 script = ExtResource("16_k2e28")
@@ -717,27 +759,27 @@ spotId = 1
 
 [node name="TicketSpot2" parent="Object/TicketSpotContainer" instance=ExtResource("11_q0jeb")]
 position = Vector2(947, 420)
-unlockCost = 50
+unlockCost = 250
 spotId = 2
 
 [node name="TicketSpot3" parent="Object/TicketSpotContainer" instance=ExtResource("11_q0jeb")]
 position = Vector2(1250, 412)
-unlockCost = 220
+unlockCost = 1200
 spotId = 3
 
 [node name="TicketSpot4" parent="Object/TicketSpotContainer" instance=ExtResource("11_q0jeb")]
 position = Vector2(660, 698)
-unlockCost = 1200
+unlockCost = 7500
 spotId = 4
 
 [node name="TicketSpot5" parent="Object/TicketSpotContainer" instance=ExtResource("11_q0jeb")]
 position = Vector2(949, 702)
-unlockCost = 8000
+unlockCost = 45000
 spotId = 5
 
 [node name="TicketSpot6" parent="Object/TicketSpotContainer" instance=ExtResource("11_q0jeb")]
 position = Vector2(1239, 708)
-unlockCost = 60000
+unlockCost = 250000
 spotId = 6
 
 [node name="BallRegistry" type="Node2D" parent="."]
@@ -770,8 +812,8 @@ rankLimit = NodePath("../UI/Pannel/Label/RankingLimit")
 [connection signal="button_up" from="UI/TextureButton" to="Ticket/TicketMoover" method="_on_texture_button_button_up"]
 [connection signal="mouse_entered" from="UI/TextureButton" to="Ticket/TicketMoover" method="_on_texture_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/TextureButton" to="Ticket/TicketMoover" method="_on_texture_button_mouse_exited"]
-[connection signal="pressed" from="UI/CanvasLayer/GameOver/LeaveButton" to="UI/CanvasLayer/GameOver" method="_on_leave_button_pressed"]
-[connection signal="pressed" from="UI/PauseScreen/Panel/ResumeButton" to="UI/PauseScreen" method="_on_resume_button_pressed"]
-[connection signal="pressed" from="UI/PauseScreen/Panel/LeaveButton" to="UI/PauseScreen" method="_on_leave_button_pressed"]
-[connection signal="pressed" from="UI/MenuButton" to="UI/PauseScreen" method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UI/MenuButton" to="UI/MenuButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/MenuButton" to="UI/CanvasLayer/PauseScreen" method="_on_menu_button_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/PauseScreen/Panel/ResumeButton" to="UI/CanvasLayer/PauseScreen" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/PauseScreen/Panel/LeaveButton" to="UI/CanvasLayer/PauseScreen" method="_on_leave_button_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/GameOver/LeaveButton" to="UI/CanvasLayer/GameOver" method="_on_leave_button_pressed"]

@@ -1,6 +1,7 @@
-[gd_scene load_steps=71 format=3 uid="uid://jmxvaav3a21n"]
+[gd_scene load_steps=72 format=3 uid="uid://jmxvaav3a21n"]
 
 [ext_resource type="Script" path="res://Script/Ticket/TicketSpot.cs" id="1_db8tu"]
+[ext_resource type="Resource" uid="uid://vdamoupmofu" path="res://Resource/RunBallInventoryRes.tres" id="2_r7gq0"]
 [ext_resource type="Texture2D" uid="uid://j4us34xd8qpr" path="res://Assets/shit/TicketSpot.png" id="3_5jpgk"]
 [ext_resource type="Script" path="res://Script/TicketSpot/SpotInteractionManager.cs" id="4_2je18"]
 [ext_resource type="Script" path="res://Script/TicketSpot/VisualManager.cs" id="5_b6o14"]
@@ -388,12 +389,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="TicketSpot" type="Node2D" node_paths=PackedStringArray("autoStamperRef", "autoFillerRef", "autoFillerVisualMoverRef", "autoBingoRef", "capacityLevel", "ticketPos")]
+[node name="TicketSpot" type="Node2D" node_paths=PackedStringArray("autoStamperRef", "autoFillerRef", "autoFillerVisualMoverRef", "autoBingoRef", "autobingoAnim", "capacityLevel", "ticketPos")]
 script = ExtResource("1_db8tu")
 autoStamperRef = NodePath("AutoStamper")
 autoFillerRef = NodePath("AutoFiller")
 autoFillerVisualMoverRef = NodePath("AutoFillerVisualMover")
 autoBingoRef = NodePath("AutoBingo")
+autobingoAnim = NodePath("AutoBingoAnim")
+runBallInventory = ExtResource("2_r7gq0")
 capacityLevel = NodePath("CapacityLevelAnim")
 ticketPos = NodePath("TicketPosition")
 
@@ -414,6 +417,7 @@ flat = true
 position = Vector2(1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpotArea"]
+visible = false
 shape = SubResource("RectangleShape2D_k85gt")
 
 [node name="SpotInteractionManager" type="Node2D" parent="." node_paths=PackedStringArray("ticketSpotRef")]
@@ -449,8 +453,9 @@ text = "50 $"
 script = ExtResource("8_kppjk")
 ticketSpotRef = NodePath("..")
 
-[node name="AutoStamper" type="Node2D" parent="." node_paths=PackedStringArray("scanAnim")]
+[node name="AutoStamper" type="Node2D" parent="." node_paths=PackedStringArray("autobingoAnim", "scanAnim")]
 script = ExtResource("8_gj17g")
+autobingoAnim = NodePath("../AutoBingoAnim")
 scanAnim = NodePath("../ScanAnim")
 
 [node name="AutoFiller" type="Node2D" parent="."]

@@ -10,6 +10,9 @@ public partial class AudioManager : Node
     [Export] private AudioStreamPlayer _musicPlayer;
 
     private List<AudioStreamPlayer> _sfxPlayers = new List<AudioStreamPlayer>();
+
+    private List<AudioStreamPlayer> _pausedPlayers = new List<AudioStreamPlayer>();
+
     private const int MaxSfxPlayers = 8;
 
     public override void _Ready()
@@ -85,7 +88,7 @@ public partial class AudioManager : Node
 
         if (clip != null)
         {
-            AudioStreamPlayer playerToUse = _sfxPlayers.FirstOrDefault(p => !p.Playing);
+            AudioStreamPlayer playerToUse = _sfxPlayers.FirstOrDefault(p => !p.Playing && !p.StreamPaused);
 
             if (playerToUse == null)
             {
@@ -106,11 +109,47 @@ public partial class AudioManager : Node
                 playerToUse.PitchScale = 1.0f;
             }
 
+
             playerToUse.Stream = clip;
+            playerToUse.StreamPaused = false;
             playerToUse.Play();
 
             _sfxPlayers.Remove(playerToUse);
             _sfxPlayers.Add(playerToUse);
         }
+    }
+
+
+    public void Pause()
+    {
+        _pausedPlayers.Clear();
+
+        if (_musicPlayer != null && _musicPlayer.Playing)
+        {
+            _musicPlayer.StreamPaused = true;
+            _pausedPlayers.Add(_musicPlayer);
+        }
+
+        foreach (var player in _sfxPlayers)
+        {
+            if (player.Playing)
+            {
+                player.StreamPaused = true;
+                _pausedPlayers.Add(player);
+            }
+        }
+    }
+
+    public void Resume()
+    {
+        foreach (var player in _pausedPlayers)
+        {
+            if (IsInstanceValid(player))
+            {
+                player.StreamPaused = false;
+            }
+        }
+
+        _pausedPlayers.Clear();
     }
 }

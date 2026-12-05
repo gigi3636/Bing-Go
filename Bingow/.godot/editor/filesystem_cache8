@@ -1,5 +1,6 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1796197650
+::res://::1796460169
+export_presets.cfg::TextFile::-1::1796416357::0::1::::<><>::
 icon.svg::CompressedTexture2D::9134795696444336144::1787495356::1792240914::1::::<><>::
 Red Ball.png::CompressedTexture2D::5966997999792124157::1788692933::1792240914::1::::<><>::
 TicketPrinter.png::CompressedTexture2D::6382490830525519960::1789212106::1792240914::1::::<><>::
@@ -119,11 +120,14 @@ tablette_bouton_orange_sasnbords.png::CompressedTexture2D::1320737029553302563::
 tablette_bouton_rose.png::CompressedTexture2D::6178151614837064596::1789054666::1792240914::1::::<><>::
 tablette_vide.png::CompressedTexture2D::6533359549235884790::1789054666::1792240914::1::::<><>::
 UnlockedSheet.png::CompressedTexture2D::1354026935066441469::1792427685::1792427687::1::::<><>::
-::res://Assets/Ticket/::1793735653
+::res://Assets/Ticket/::1796415491
 ticket_3x3.png::CompressedTexture2D::5671019348104717259::1793730062::1793733302::1::::<><>::
-ticket_4x4.png::CompressedTexture2D::2035049088700539680::1789150434::1792240914::1::::<><>::
+ticket_4x4.png::CompressedTexture2D::2035049088700539680::1796415485::1796415491::1::::<><>::
 ticket_5x5.png::CompressedTexture2D::3071899236927814980::1793728566::1793728575::1::::<><>::
-ticket_6x6.png::CompressedTexture2D::7320106339929367265::1793735556::1793735653::1::::<><>::
+ticket_6x6.png::CompressedTexture2D::7320106339929367265::1796399067::1796399072::1::::<><>::
+ticket_7x7.png::CompressedTexture2D::4549095482726409230::1796393839::1796393938::1::::<><>::
+ticket_8x8.png::CompressedTexture2D::2412342907437643301::1796396021::1796397234::1::::<><>::
+ticket_9x9.png::CompressedTexture2D::5425048733125165940::1796397059::1796397234::1::::<><>::
 ticket_10x10.png::CompressedTexture2D::1880186454921769048::1793735190::1793735523::1::::<><>::
 ::res://Assets/TicketSpot/::1793304263
 AutobingoGreen.png::CompressedTexture2D::6350194438897110664::1793304260::1793304263::1::::<><>::
@@ -137,17 +141,21 @@ Capacity7.png::CompressedTexture2D::6067267152266339815::1793304180::1793304263:
 Capacity8.png::CompressedTexture2D::5407698308339530282::1793304190::1793304263::1::::<><>::
 Capacity9.png::CompressedTexture2D::5275626915468985892::1793304195::1793304263::1::::<><>::
 Capacity10.png::CompressedTexture2D::6075303106168178190::1793304201::1793304263::1::::<><>::
-::res://Assets/TicketTable/::1792240914
+::res://Assets/TicketTable/::1796397371
 3x3 Ticket Table.png::CompressedTexture2D::4645340620578943655::1788249848::1792240914::1::::<><>::
 4x4 Ticket Table.png::CompressedTexture2D::5539879396838977859::1789151193::1792240914::1::::<><>::
-5x5 Ticket Table.png::CompressedTexture2D::1354614288549862881::1789195992::1792240914::1::::<><>::
+5x5 Ticket Table.png::CompressedTexture2D::1354614288549862881::1796394591::1796394595::1::::<><>::
 6x6 Ticket Table.png::CompressedTexture2D::4133365026373339520::1788534269::1792240914::1::::<><>::
-7x7 Ticket Table.png::CompressedTexture2D::1229244625536895140::1788700705::1792240914::1::::<><>::
-8x8 Ticket Table.png::CompressedTexture2D::2208589043117837028::1788534462::1792240914::1::::<><>::
+7x7 Ticket Table.png::CompressedTexture2D::1229244625536895140::1796395062::1796395065::1::::<><>::
+8x8 Ticket Table.png::CompressedTexture2D::2208589043117837028::1796395153::1796395344::1::::<><>::
 9x9 Ticket Table.png::CompressedTexture2D::2763085777985250989::1788700707::1792240914::1::::<><>::
-10x10 table.png::CompressedTexture2D::1630070040483672681::1788534640::1792240914::1::::<><>::
-::res://font/::1793550026
-determination.ttf::FontFile::259500268270118945::1792509968::1793550026::1::::<><>::
+10x10 table.png::CompressedTexture2D::1630070040483672681::1796397369::1796397371::1::::<><>::
+::res://Build/::1796416356
+::res://Build/data_Bingow_windows_x86_64/::1796416357
+Bingow.deps.json::JSON::-1::1796416356::0::1::::<><>::
+Bingow.runtimeconfig.json::JSON::-1::1796416356::0::1::::<><>::
+::res://font/::1796400859
+determination.ttf::FontFile::259500268270118945::1792509968::1796400859::1::::<><>::
 Pixeled.ttf::FontFile::6074568173941265028::1788702709::1792240914::1::::<><>::
 upheavtt.ttf::FontFile::5315741427922380821::1788859225::1792240914::1::::<><>::
 ::res://Resource/::1796194762
@@ -155,58 +163,59 @@ PlayerStatusRes.tres::Resource::2864028905062135794::1796150166::0::1::::<><>::r
 RunBallInventoryRes.tres::Resource::43534736650259782::1796150166::0::1::::<><>::res://Script/Res/RunBallInventoryRes.cs<>uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png
 SaveEvent.tres::Resource::7651132151792511341::1795799249::0::1::::<><>::res://Script/Res/SaveEvent.cs
 SceneEventRes.tres::Resource::3554536162692286212::1795727939::0::1::::<><>::res://Script/Res/SceneEvent.cs
-::res://Resource/BallEffect/::1796149831
+::res://Resource/BallEffect/::1796377367
 BasicBallEffect.tres::Resource/Resource::8119002592491843303::1796149026::0::1::::<><>::res://Script/BingoBalls/BallEffect/BasicBall.cs
 CrossBallEffect.tres::Resource/Resource::3198124314746387462::1796149026::0::1::::<><>::res://Script/BingoBalls/BallEffect/CrossBall.cs
 GoldenBallEffect.tres.tres::Resource/Resource::7378347650219866137::1796149026::0::1::::<><>::res://Script/BingoBalls/BallEffect/GoldenBall.cs
-MultiplierBallEffect.tres.tres::Resource/Resource::6886624745519354174::1796149026::0::1::::<><>::res://Script/BingoBalls/BallEffect/MultiplierBall.cs
+MultiplierBallEffect.tres.tres::Resource/Resource::6886624745519354174::1796377367::0::1::::<><>::res://Script/BingoBalls/BallEffect/MultiplierBall.cs
 RandomBallEffect.tres.tres::Resource/Resource::5055543981899512797::1796149026::0::1::::<><>::res://Script/BingoBalls/BallEffect/RandomBall.cs
 RedoBallEffect.tres::Resource::817540444398085816::1796149831::0::1::::<><>::res://Script/BingoBalls/BallEffect/RedoBall.cs
-::res://Resource/Balls/::1796194366
+SquareBallEffect.tres::Resource::9172868834170963137::1796376303::0::1::::<><>::res://Script/BingoBalls/BallEffect/SquareBall.cs
+::res://Resource/Balls/::1796413880
 BasicBallRes.tres::Resource/Resource::3070193745217295170::1795873454::0::1::::<><>::res://Script/Res/BallRes.cs<>uid://dnw510gqsrl5x::::res://Resource/BallEffect/BasicBallEffect.tres<>uid://b1t17xmbmlu23::::res://Assets/Ball/Mini/MiniBallRed.png<>uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png
-CrossBallRes.tres::Resource/Resource::6251137406827985059::1796153327::0::1::::<><>::uid://bruh6gybx0lk8::::res://Assets/Ball/Mini/MiniBlueBall.png<>uid://bltgv1c5osbgg::::res://Resource/BallEffect/CrossBallEffect.tres<>res://Script/Res/BallRes.cs<>uid://ckf57r2gnrn0p::::res://Assets/Ball/BlueBall.png
-GoldenBall.tres::Resource/BallRes::4723724987971361289::1796194366::0::1::::<><>::uid://ddeekp3ekf44d::::res://Resource/BallEffect/GoldenBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://cxe5arodbupyc::::res://Assets/Ball/Mini/MiniBallGold.png<>uid://cppnog8mihmhk::::res://Assets/Ball/GoldBall.png
-MultiplierBallRes.tres::Resource/BallRes::3749210466012237636::1796194366::0::1::::<><>::uid://bifvkqmu7ax4w::::res://Assets/Ball/Mini/MiniBallPurple.png<>uid://c5d6x6e3olubu::::res://Resource/BallEffect/MultiplierBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://gga2nv6c0s6a::::res://Assets/Ball/PurpleBall.png
-RandomBallRes.tres::Resource/BallRes::1997941768669873678::1796194366::0::1::::<><>::uid://cea7cn2car40p::::res://Resource/BallEffect/RandomBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://ckt14ewaj48ba::::res://Assets/Ball/Mini/MiniBallWhite.png<>uid://bu81t6o4b1aty::::res://Assets/Ball/WhiteBall.png
-RedoBallRes.tres::Resource/BallRes::4096030880196002362::1796194366::0::1::::<><>::uid://lwa1ib6gtqgu::::res://Resource/BallEffect/RedoBallEffect.tres<>uid://d0ylb555crc0s::::res://Assets/Ball/Mini/MiniRedoBall.png<>res://Script/Res/BallRes.cs<>uid://beiig27pp5lea::::res://Assets/Ball/RedoBall.png
-SquareBallRes.tres::Resource/BallRes::2354328310850194246::1796194366::0::1::::<><>::res://Script/BingoBalls/BallEffect/RandomBall.cs<>res://Script/Res/BallRes.cs<>uid://owqllxj22vva::::res://Assets/Ball/Mini/MiniBallBlack.png<>uid://cxpraa2pmth1q::::res://Assets/Ball/BlackBall.png
-::res://Resource/Ticket/::1796194762
-3x3TicketData.tres::Resource/TicketData::7633559209705690406::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://cm2c4ikbkcm7l::::res://Assets/Ticket/ticket_3x3.png<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png
-4x4TicketData.tres::Resource/TicketData::745767557586364287::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://3817xdxnxpq3::::res://Assets/Ticket/ticket_4x4.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://ck6tae7g0whmp::::res://Assets/TicketTable/4x4 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
-5x5TicketData.tres::Resource/TicketData::327669422976994720::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://bj1by40w7t1yu::::res://Assets/Ticket/ticket_5x5.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://tkgkgeo1vpev::::res://Assets/TicketTable/5x5 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
-6x6TicketData.tres::Resource/TicketData::7848279050251688608::1796194762::0::1::::<><>::res://Script/Ticket/Res/TicketData.cs<>uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn
-7x7TicketData.tres::Resource/TicketData::2055766854264809817::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://rrpqkf4bwbd1::::res://Assets/TicketTable/7x7 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
-8x8TicketData.tres::Resource/TicketData::7358522907553417255::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://6p4eyr2j6h2k::::res://Assets/TicketTable/8x8 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
-9x9TicketData.tres::Resource/TicketData::8705270315928397789::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://bfmpvbv8tts66::::res://Assets/TicketTable/9x9 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
-10x10TicketData.tres::Resource/TicketData::5735013337598827823::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://111nqa140suq::::res://Assets/Ticket/ticket_10x10.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://xhvar2xw81wn::::res://Assets/TicketTable/10x10 table.png
-BasiTicketData.tres::Resource/TicketData::8068345039693252219::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://ctdtveq07nthi::::res://Assets/Place Holder/BingoTicket.png
-::res://Scene/::1796195516
+CrossBallRes.tres::Resource/Resource::6251137406827985059::1796380263::0::1::::<><>::uid://bruh6gybx0lk8::::res://Assets/Ball/Mini/MiniBlueBall.png<>uid://bltgv1c5osbgg::::res://Resource/BallEffect/CrossBallEffect.tres<>res://Script/Res/BallRes.cs<>uid://ckf57r2gnrn0p::::res://Assets/Ball/BlueBall.png
+GoldenBall.tres::Resource/Resource::4723724987971361289::1796380263::0::1::::<><>::uid://ddeekp3ekf44d::::res://Resource/BallEffect/GoldenBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://cxe5arodbupyc::::res://Assets/Ball/Mini/MiniBallGold.png<>uid://cppnog8mihmhk::::res://Assets/Ball/GoldBall.png
+MultiplierBallRes.tres::Resource/BallRes::3749210466012237636::1796413880::0::1::::<><>::uid://bifvkqmu7ax4w::::res://Assets/Ball/Mini/MiniBallPurple.png<>uid://c5d6x6e3olubu::::res://Resource/BallEffect/MultiplierBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://gga2nv6c0s6a::::res://Assets/Ball/PurpleBall.png
+RandomBallRes.tres::Resource/BallRes::1997941768669873678::1796413880::0::1::::<><>::uid://cea7cn2car40p::::res://Resource/BallEffect/RandomBallEffect.tres.tres<>res://Script/Res/BallRes.cs<>uid://ckt14ewaj48ba::::res://Assets/Ball/Mini/MiniBallWhite.png<>uid://bu81t6o4b1aty::::res://Assets/Ball/WhiteBall.png
+RedoBallRes.tres::Resource/Resource::4096030880196002362::1796380263::0::1::::<><>::uid://lwa1ib6gtqgu::::res://Resource/BallEffect/RedoBallEffect.tres<>uid://d0ylb555crc0s::::res://Assets/Ball/Mini/MiniRedoBall.png<>res://Script/Res/BallRes.cs<>uid://beiig27pp5lea::::res://Assets/Ball/RedoBall.png
+SquareBallRes.tres::Resource/BallRes::2354328310850194246::1796413880::0::1::::<><>::res://Script/Res/BallRes.cs<>uid://d3xn2r2ut53dl::::res://Resource/BallEffect/SquareBallEffect.tres<>uid://owqllxj22vva::::res://Assets/Ball/Mini/MiniBallBlack.png<>uid://cxpraa2pmth1q::::res://Assets/Ball/BlackBall.png
+::res://Resource/Ticket/::1796415688
+3x3TicketData.tres::Resource/TicketData::7633559209705690406::1796415339::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://cm2c4ikbkcm7l::::res://Assets/Ticket/ticket_3x3.png<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png
+4x4TicketData.tres::Resource/TicketData::745767557586364287::1796415600::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://3817xdxnxpq3::::res://Assets/Ticket/ticket_4x4.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://ck6tae7g0whmp::::res://Assets/TicketTable/4x4 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
+5x5TicketData.tres::Resource/TicketData::327669422976994720::1796415614::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://bj1by40w7t1yu::::res://Assets/Ticket/ticket_5x5.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://tkgkgeo1vpev::::res://Assets/TicketTable/5x5 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
+6x6TicketData.tres::Resource/TicketData::7848279050251688608::1796413880::0::1::::<><>::res://Script/Ticket/Res/TicketData.cs<>uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn
+7x7TicketData.tres::Resource/TicketData::2055766854264809817::1796415688::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://b52u65j7gqo27::::res://Assets/Ticket/ticket_7x7.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://rrpqkf4bwbd1::::res://Assets/TicketTable/7x7 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
+8x8TicketData.tres::Resource/Resource::7358522907553417255::1796397917::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://bams62et6pobd::::res://Assets/Ticket/ticket_8x8.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://6p4eyr2j6h2k::::res://Assets/TicketTable/8x8 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
+9x9TicketData.tres::Resource/Resource::8705270315928397789::1796397917::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://cjj603ua2t2fw::::res://Assets/Ticket/ticket_9x9.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://bfmpvbv8tts66::::res://Assets/TicketTable/9x9 Ticket Table.png<>res://Script/Ticket/Res/TicketData.cs
+10x10TicketData.tres::Resource/Resource::5735013337598827823::1796397917::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://111nqa140suq::::res://Assets/Ticket/ticket_10x10.png<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>uid://xhvar2xw81wn::::res://Assets/TicketTable/10x10 table.png
+BasiTicketData.tres::Resource/Resource::8068345039693252219::1796194762::0::1::::<><>::uid://chhopj7k24nq::::res://Scene/Bingo Ticket/BingoCell.tscn<>uid://cpwgddrpwn4e5::::res://Scene/Bingo Ticket/BasicTicket.tscn<>res://Script/Ticket/Res/TicketData.cs<>uid://ctdtveq07nthi::::res://Assets/Place Holder/BingoTicket.png
+::res://Scene/::1796416095
 BallBag.tscn::PackedScene::4770918926942030791::1791222879::0::1::::<><>::uid://ciltpmup5digs::::res://Assets/Place Holder/SacPlaceHolder.png<>res://Script/BlackMarket/BallBag.cs
 BingoBall.tscn::PackedScene::5905478434428321722::1796149026::0::1::::<><>::uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png<>res://Script/BingoBalls/BingoBall.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf
-BingoCage.tscn::PackedScene::1905787719995116157::1796195516::0::1::::<><>::res://Script/BingoCage/BingoCage.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/BingoCage/BallSpawner.cs<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://b40sjovm3aeyp::::res://Assets/BingoCage/TubeFond1.png<>uid://cqewmqjd2kqn7::::res://Scene/BingoBall.tscn<>res://Script/BingoCage/BallListManager.cs<>uid://bx7caj6526uj7::::res://Assets/BingoCage/TubeFront1.png<>uid://bxavfigdbwjya::::res://Assets/BingoCage/Balls/Boules1.png<>res://Script/BingoCage/BallTimer.cs<>uid://ducpma7bya0ik::::res://Assets/BingoCage/Balls/Boules2.png<>res://Script/BingoCage/BallVisualDisplayer.cs<>uid://wugcx354xg6h::::res://Assets/BingoCage/Balls/Boules3.png<>res://Script/BingoCage/AutoBall.cs<>uid://c70vx2selhohk::::res://Assets/BingoCage/Balls/Boules4.png<>res://Script/BingoCage/CrankManager.cs<>uid://d1uw5rxkb27xj::::res://Assets/BingoCage/Boulier_frame1.png<>uid://casp2ek5r45ar::::res://Assets/BingoCage/Boulier_frame2.png<>uid://cdapb1k6o4fua::::res://Assets/BingoCage/Boulier_frame3.png<>uid://qf304dfgeilr::::res://Assets/Bell/Switcher.png<>uid://bmgjr3u1ihx5u::::res://Assets/BingoCage/Boulier_frame4.png<>uid://c87qwnf1gn43v::::res://Assets/BingoCage/Boulier_frame5.png<>uid://iyfxgma7ktnr::::res://Assets/BingoCage/CageRed.png<>uid://cxm8u6gxkjfc2::::res://Assets/BingoCage/Boulier_frame6.png<>res://Script/Shake.cs<>uid://bhwk1f30f2lp8::::res://Assets/BingoCage/Boulier.png
-Main.tscn::PackedScene::3655823268143926314::1796195516::0::1::::<><>::uid://dg1mej7x3bi1n::::res://Scene/Bingo Ticket/GameScreen.tscn<>res://Script/ShakeCamera2D.cs<>res://Script/CustomCursor.cs<>uid://jtcnar7ouw84::::res://Assets/Place Holder/On2.png<>uid://0vbb2jnu2rnj::::res://Assets/Place Holder/On.png<>res://Script/AudioManager.cs<>uid://dubo5ylky33gu::::res://Sound/Sfx/CashRegister.wav<>uid://ivukg1vw3rwd::::res://Sound/Sfx/Wrong.mp3<>uid://c2btmtgrmmwp2::::res://Sound/Sfx/Stamp.mp3<>res://Script/ScreenManager.cs<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://blg54jajdmi27::::res://Sound/Sfx/MouseUp.mp3<>uid://ct5bf0d87k3ci::::res://Scene/TitleScreen.tscn<>uid://d0s8m01ppnm5m::::res://Sound/Sfx/MouseDown.mp3<>uid://c6ht0q4hgkrte::::res://Sound/Sfx/CallIt.mp3<>uid://bscld0gosrnf8::::res://Sound/Sfx/Crank.mp3<>uid://dpkn3nttngepx::::res://Sound/Sfx/Shake.mp3<>uid://fombj2lxe08j::::res://Sound/Sfx/Error.mp3<>uid://cu18xaxekrhx0::::res://Sound/Sfx/Lock.mp3<>uid://d4jhvvmrrpy34::::res://Sound/Sfx/Bell.mp3<>res://Script/PlayerSave/SaveManager.cs<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres
+BingoCage.tscn::PackedScene::1905787719995116157::1796244154::0::1::::<><>::res://Script/BingoCage/BingoCage.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/BingoCage/BallSpawner.cs<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://b40sjovm3aeyp::::res://Assets/BingoCage/TubeFond1.png<>uid://cqewmqjd2kqn7::::res://Scene/BingoBall.tscn<>res://Script/BingoCage/BallListManager.cs<>uid://bx7caj6526uj7::::res://Assets/BingoCage/TubeFront1.png<>uid://bxavfigdbwjya::::res://Assets/BingoCage/Balls/Boules1.png<>res://Script/BingoCage/BallTimer.cs<>uid://ducpma7bya0ik::::res://Assets/BingoCage/Balls/Boules2.png<>res://Script/BingoCage/BallVisualDisplayer.cs<>uid://wugcx354xg6h::::res://Assets/BingoCage/Balls/Boules3.png<>res://Script/BingoCage/AutoBall.cs<>uid://c70vx2selhohk::::res://Assets/BingoCage/Balls/Boules4.png<>res://Script/BingoCage/CrankManager.cs<>uid://d1uw5rxkb27xj::::res://Assets/BingoCage/Boulier_frame1.png<>uid://casp2ek5r45ar::::res://Assets/BingoCage/Boulier_frame2.png<>uid://cdapb1k6o4fua::::res://Assets/BingoCage/Boulier_frame3.png<>uid://qf304dfgeilr::::res://Assets/Bell/Switcher.png<>uid://bmgjr3u1ihx5u::::res://Assets/BingoCage/Boulier_frame4.png<>uid://c87qwnf1gn43v::::res://Assets/BingoCage/Boulier_frame5.png<>uid://iyfxgma7ktnr::::res://Assets/BingoCage/CageRed.png<>uid://cxm8u6gxkjfc2::::res://Assets/BingoCage/Boulier_frame6.png<>res://Script/Shake.cs<>uid://bhwk1f30f2lp8::::res://Assets/BingoCage/Boulier.png
+Main.tscn::PackedScene::3655823268143926314::1796415790::0::1::::<><>::uid://dg1mej7x3bi1n::::res://Scene/Bingo Ticket/GameScreen.tscn<>res://Script/ShakeCamera2D.cs<>res://Script/CustomCursor.cs<>uid://jtcnar7ouw84::::res://Assets/Place Holder/On2.png<>uid://0vbb2jnu2rnj::::res://Assets/Place Holder/On.png<>res://Script/AudioManager.cs<>uid://dubo5ylky33gu::::res://Sound/Sfx/CashRegister.wav<>uid://ivukg1vw3rwd::::res://Sound/Sfx/Wrong.mp3<>uid://c2btmtgrmmwp2::::res://Sound/Sfx/Stamp.mp3<>res://Script/ScreenManager.cs<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://blg54jajdmi27::::res://Sound/Sfx/MouseUp.mp3<>uid://ct5bf0d87k3ci::::res://Scene/TitleScreen.tscn<>uid://d0s8m01ppnm5m::::res://Sound/Sfx/MouseDown.mp3<>uid://c6ht0q4hgkrte::::res://Sound/Sfx/CallIt.mp3<>uid://bscld0gosrnf8::::res://Sound/Sfx/Crank.mp3<>uid://dpkn3nttngepx::::res://Sound/Sfx/Shake.mp3<>uid://fombj2lxe08j::::res://Sound/Sfx/Error.mp3<>uid://cu18xaxekrhx0::::res://Sound/Sfx/Lock.mp3<>uid://d4jhvvmrrpy34::::res://Sound/Sfx/Bell.mp3<>res://Script/PlayerSave/SaveManager.cs<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres
 PrinterScreen.tscn::PackedScene::203142797874462035::1796194762::0::1::::<><>::res://Script/Shop/AutoTicketPrinting.cs<>uid://425p74yxdxup::::res://Scene/PrinterTicketVisual.tscn<>res://Script/Shop/SelectorManager.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://dg00utji4h4v7::::res://Resource/Ticket/3x3TicketData.tres<>res://Script/Shop/PrinterManager.cs<>uid://kvixhhphwhml::::res://Resource/Ticket/4x4TicketData.tres<>uid://ewywxwlpq30o::::res://Resource/Ticket/5x5TicketData.tres<>uid://dj21ak056lqeq::::res://Resource/Ticket/6x6TicketData.tres<>uid://4j3gd1o7py7b::::res://Resource/Ticket/7x7TicketData.tres<>uid://cnyc3jsb72itr::::res://Resource/Ticket/10x10TicketData.tres
 PrinterTicketVisual.tscn::PackedScene::2093064688221984219::1791641256::0::1::::<><>::uid://4idy64ir4iem::::res://Assets/shit/None.png<>res://Script/Shop/PrinterTicketVisual.cs
-Shop.tscn::PackedScene::4683781132219065551::1796195516::0::1::::<><>::res://Script/Shop/Shop.cs<>uid://c0c2qhxpgcada::::res://Assets/Shop/tablette_vide.png<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://d3y5nso6ynk13::::res://Assets/Shop/tablette_bords.png<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://bsi4w7kn3cipt::::res://Assets/Shop/tablette_boouton_scroll.png<>uid://dto0jyxx34dfa::::res://Assets/Shop/tablette_boouton_scroll_hilight.png<>uid://ce0j5e5ejp2pp::::res://Assets/Shop/tablette_boouton_scroll_pressed.png<>uid://3qbm0rlceln4::::res://Assets/Shop/scroll_bar_bg.png<>res://Script/Shop/TicketShoptContainer.cs<>uid://kvixhhphwhml::::res://Resource/Ticket/4x4TicketData.tres<>uid://cua0iwfghddpc::::res://Assets/Shop/tablette_bouton_rose.png<>uid://ewywxwlpq30o::::res://Resource/Ticket/5x5TicketData.tres<>uid://dj21ak056lqeq::::res://Resource/Ticket/6x6TicketData.tres<>uid://do2h1vkwoym6y::::res://Scene/UpgradeItem.tscn<>uid://4j3gd1o7py7b::::res://Resource/Ticket/7x7TicketData.tres<>uid://dc3r2ds5yglh4::::res://Resource/Ticket/8x8TicketData.tres<>uid://dwa5sa73y24ej::::res://Resource/Ticket/9x9TicketData.tres<>uid://cnyc3jsb72itr::::res://Resource/Ticket/10x10TicketData.tres<>uid://bnvq18hbqdc3g::::res://Scene/TicketShoptItem.tscn<>uid://4ykbq62ty0lv::::res://Assets/Shop/tablette_bords_magasin.png
-TicketFullScreen.tscn::PackedScene::2384293257643607526::1796195516::0::1::::<><>::res://Script/Ticket/TicketFullScreen.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://cf3lhrh5uuxiy::::res://Assets/BingoText.png<>uid://dcj6c1yqk4j6x::::res://Assets/Ticket/ticket_6x6.png<>res://Script/Ticket/BingoManager.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://be1xfq8b3aanb::::res://Assets/Shop/Bouton.png<>res://Script/BingoLabel.cs<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>uid://7hlit1btqtex::::res://Assets/Shop/Confettis.png
+Shop.tscn::PackedScene::4683781132219065551::1796415791::0::1::::<><>::res://Script/Shop/Shop.cs<>uid://c0c2qhxpgcada::::res://Assets/Shop/tablette_vide.png<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://d3y5nso6ynk13::::res://Assets/Shop/tablette_bords.png<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://bsi4w7kn3cipt::::res://Assets/Shop/tablette_boouton_scroll.png<>uid://dto0jyxx34dfa::::res://Assets/Shop/tablette_boouton_scroll_hilight.png<>uid://ce0j5e5ejp2pp::::res://Assets/Shop/tablette_boouton_scroll_pressed.png<>uid://3qbm0rlceln4::::res://Assets/Shop/scroll_bar_bg.png<>res://Script/Shop/TicketShoptContainer.cs<>uid://kvixhhphwhml::::res://Resource/Ticket/4x4TicketData.tres<>uid://cua0iwfghddpc::::res://Assets/Shop/tablette_bouton_rose.png<>uid://ewywxwlpq30o::::res://Resource/Ticket/5x5TicketData.tres<>uid://dj21ak056lqeq::::res://Resource/Ticket/6x6TicketData.tres<>uid://do2h1vkwoym6y::::res://Scene/UpgradeItem.tscn<>uid://4j3gd1o7py7b::::res://Resource/Ticket/7x7TicketData.tres<>uid://dc3r2ds5yglh4::::res://Resource/Ticket/8x8TicketData.tres<>uid://dwa5sa73y24ej::::res://Resource/Ticket/9x9TicketData.tres<>uid://cnyc3jsb72itr::::res://Resource/Ticket/10x10TicketData.tres<>uid://bnvq18hbqdc3g::::res://Scene/TicketShoptItem.tscn<>uid://4ykbq62ty0lv::::res://Assets/Shop/tablette_bords_magasin.png
+TicketFullScreen.tscn::PackedScene::2384293257643607526::1796416095::0::1::::<><>::res://Script/Ticket/TicketFullScreen.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://cf3lhrh5uuxiy::::res://Assets/BingoText.png<>uid://b52u65j7gqo27::::res://Assets/Ticket/ticket_7x7.png<>res://Script/Ticket/BingoManager.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://be1xfq8b3aanb::::res://Assets/Shop/Bouton.png<>res://Script/BingoLabel.cs<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>uid://7hlit1btqtex::::res://Assets/Shop/Confettis.png
 TicketPrinter.tscn::PackedScene::8489795916668360142::1796194762::0::1::::<><>::res://Script/Shop/TicketPrinter.cs<>uid://dtgnkdu1306ll::::res://Assets/shit/TicketPrinter.png<>uid://c5ny5opfx88f::::res://Scene/PrinterScreen.tscn
 TicketShopButton.tscn::PackedScene::8965241423637167402::1795799163::0::1::::<><>::uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png<>res://Script/Ticket/TicketShoptButton.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/VisualAnimation/TicketShoptJuice.cs
-TicketShoptItem.tscn::PackedScene::3343247230499691710::1796195516::0::1::::<><>::res://Script/Shop/TicketShopItem.cs<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png<>uid://dg00utji4h4v7::::res://Resource/Ticket/3x3TicketData.tres<>uid://4847utxffyny::::res://Assets/Shop/tablette_bouton_orange.png<>res://Script/Ticket/TicketShoptButton.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/VisualAnimation/TicketShoptJuice.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Shake.cs<>uid://b5qi1m6fb6kry::::res://Assets/Shop/LockedIcon.png
-TicketSpot.tscn::PackedScene::657906119288233677::1796195516::0::1::::<><>::res://Script/Ticket/TicketSpot.cs<>uid://j4us34xd8qpr::::res://Assets/shit/TicketSpot.png<>res://Script/TicketSpot/SpotInteractionManager.cs<>res://Script/TicketSpot/VisualManager.cs<>uid://da6qjsuop0kua::::res://Assets/Place Holder/engrenange.png<>res://Script/AutoStamper.cs<>res://Script/TicketSpot/TicketSpotUpgradeManager.cs<>res://Script/AutoFiller.cs<>res://Script/TicketSpot/AutoFillerVisualMover.cs<>uid://bql0lpdm1r4i::::res://Assets/Place Holder/vector-high-quality-pixel-art-260nw-1688423425.png<>res://Script/TicketSpot/AutoBingo.cs<>uid://6g3dsehvimvl::::res://Assets/shit/TicketSpotAnim.png<>uid://b13mr3ysdvhu0::::res://Assets/TicketSpot/Capacity/Capacity3.png<>uid://b7mu0wcau6stt::::res://Assets/TicketSpot/Capacity/Capacity4.png<>uid://c7wnypkfo35rs::::res://Assets/TicketSpot/Capacity/Capacity5.png<>uid://d2pq6d874qwo2::::res://Assets/TicketSpot/Capacity/Capacity6.png<>uid://cspbaed5a03ff::::res://Assets/TicketSpot/Capacity/Capacity7.png<>uid://cjbsabh2rspqo::::res://Assets/TicketSpot/Capacity/Capacity8.png<>uid://chfs2ma20q4uy::::res://Assets/TicketSpot/Capacity/Capacity9.png<>uid://css6mb4cgdlkw::::res://Assets/TicketSpot/Capacity/Capacity10.png<>uid://c711tgojmgxnr::::res://Assets/TicketSpot/AutobingoRed.png<>uid://cwqc1lqg128rk::::res://Assets/TicketSpot/AutobingoGreen.png
+TicketShoptItem.tscn::PackedScene::3343247230499691710::1796244154::0::1::::<><>::res://Script/Shop/TicketShopItem.cs<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png<>uid://dg00utji4h4v7::::res://Resource/Ticket/3x3TicketData.tres<>uid://4847utxffyny::::res://Assets/Shop/tablette_bouton_orange.png<>res://Script/Ticket/TicketShoptButton.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/VisualAnimation/TicketShoptJuice.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Shake.cs<>uid://b5qi1m6fb6kry::::res://Assets/Shop/LockedIcon.png
+TicketSpot.tscn::PackedScene::657906119288233677::1796393959::0::1::::<><>::res://Script/Ticket/TicketSpot.cs<>uid://j4us34xd8qpr::::res://Assets/shit/TicketSpot.png<>res://Script/TicketSpot/SpotInteractionManager.cs<>res://Script/TicketSpot/VisualManager.cs<>uid://da6qjsuop0kua::::res://Assets/Place Holder/engrenange.png<>res://Script/AutoStamper.cs<>res://Script/TicketSpot/TicketSpotUpgradeManager.cs<>res://Script/AutoFiller.cs<>res://Script/TicketSpot/AutoFillerVisualMover.cs<>uid://bql0lpdm1r4i::::res://Assets/Place Holder/vector-high-quality-pixel-art-260nw-1688423425.png<>res://Script/TicketSpot/AutoBingo.cs<>uid://6g3dsehvimvl::::res://Assets/shit/TicketSpotAnim.png<>uid://b13mr3ysdvhu0::::res://Assets/TicketSpot/Capacity/Capacity3.png<>uid://b7mu0wcau6stt::::res://Assets/TicketSpot/Capacity/Capacity4.png<>uid://c7wnypkfo35rs::::res://Assets/TicketSpot/Capacity/Capacity5.png<>uid://d2pq6d874qwo2::::res://Assets/TicketSpot/Capacity/Capacity6.png<>uid://cspbaed5a03ff::::res://Assets/TicketSpot/Capacity/Capacity7.png<>uid://cjbsabh2rspqo::::res://Assets/TicketSpot/Capacity/Capacity8.png<>uid://chfs2ma20q4uy::::res://Assets/TicketSpot/Capacity/Capacity9.png<>uid://css6mb4cgdlkw::::res://Assets/TicketSpot/Capacity/Capacity10.png<>uid://c711tgojmgxnr::::res://Assets/TicketSpot/AutobingoRed.png<>uid://cwqc1lqg128rk::::res://Assets/TicketSpot/AutobingoGreen.png
 TicketSpotUpgradeScreen.tscn::PackedScene::5672808613190059181::1792264896::0::1::::<><>::uid://b2ali4wo6lox4::::res://Assets/Place Holder/TablettePlaceHolder.png
-TitleScreen.tscn::PackedScene::6168431694353625708::1796195516::0::1::::<><>::res://Script/SceneSwitcher.cs<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://cq0xriu77qsm3::::res://Scene/BlackMarket/BlackMarketStock.tscn
+TitleScreen.tscn::PackedScene::6168431694353625708::1796415790::0::1::::<><>::res://Script/SceneSwitcher.cs<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://cq0xriu77qsm3::::res://Scene/BlackMarket/BlackMarketStock.tscn
 UpgradeButton.tscn::PackedScene::8186984381180623732::1793865532::0::1::::<><>::uid://s21l043gxyop::::res://Assets/Shop/tablette_bouton_orange_sasnbords.png<>res://Script/TicketSpot/TicketSpotUpgradeButton.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Shake.cs<>res://Script/VisualAnimation/TicketShoptJuice.cs
 UpgradeItem.tscn::PackedScene::8198116630419906502::1796194762::0::1::::<><>::res://Script/Shop/ShopUpgradeItem.cs<>uid://n7osy3bn7vvx::::res://Assets/BingoCage/BoullierFull.png<>uid://dov3o30dior6c::::res://Scene/UpgradeButton.tscn<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Shop/LockedItem.cs<>uid://tj5vjoibbqxx::::res://Assets/Shop/UnlockedSheet.png<>uid://s21l043gxyop::::res://Assets/Shop/tablette_bouton_orange_sasnbords.png<>res://Script/VisualAnimation/TicketShoptJuice.cs<>res://Script/Shake.cs
-::res://Scene/Bingo Ticket/::1796195797
-BasicTicket.tscn::PackedScene::5871460176427517314::1796195516::0::1::::<><>::res://Script/Ticket/BasicTicket.cs<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png<>res://Script/Shake.cs
-BingoCell.tscn::PackedScene::155279154840401014::1793997214::0::1::::<><>::res://Script/Cell/BingoCell.cs<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>res://Script/Cell/CellStamped.cs<>uid://cn6t51lbjnoj7::::res://Assets/shit/Stamped.png<>res://Script/Shake.cs
-GameScreen.tscn::PackedScene::7634805204828243017::1796195797::0::1::::<><>::res://Script/GameManager.cs<>res://Script/MoneyLabel.cs<>uid://b7y4gqywg84qt::::res://Scene/Shop.tscn<>uid://v355vco84ne0::::res://Assets/shit/Floor.png<>uid://d3f801vdv728e::::res://Assets/Place Holder/TablePied.png<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Ticket/TicketSpawner.cs<>uid://qmr6h1pf8rgc::::res://Assets/Shop/Pannel.png<>uid://bh5dliaim31oj::::res://Assets/shit/Tablette_table.png<>res://Script/Ticket/TicketQueu.cs<>res://Script/BallPriceLabel.cs<>uid://jmxvaav3a21n::::res://Scene/TicketSpot.tscn<>res://Script/Ticket/TicketMoover.cs<>uid://2fgbsm3m67jt::::res://Scene/BingoCage.tscn<>uid://8777xu40ys6q::::res://Scene/TicketFullScreen.tscn<>res://Script/GameScreenManager.cs<>res://Script/AugmentCountdwon.cs<>uid://3urw8crdql6v::::res://Assets/Bell/Bell.png<>res://Script/MenuButton.cs<>res://Script/MoneyController.cs<>uid://blwr13g2vv4c6::::res://Scene/BlackMarket/BlackMarket.tscn<>uid://dqayglo6b0yqj::::res://Assets/Bell/BellSprite.png<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres<>uid://ds7rx0k30ifoo::::res://Scene/TicketPrinter.tscn<>res://Script/PauseScreen.cs<>uid://s21l043gxyop::::res://Assets/Shop/tablette_bouton_orange_sasnbords.png<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://j4us34xd8qpr::::res://Assets/shit/TicketSpot.png<>uid://n7osy3bn7vvx::::res://Assets/BingoCage/BoullierFull.png<>res://Script/Shake.cs<>uid://dtgnkdu1306ll::::res://Assets/shit/TicketPrinter.png<>res://Script/MoneyRanking.cs<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>res://Script/RankingCheck.cs<>res://Script/GameOver.cs
-::res://Scene/BlackMarket/::1796195516
-BlackMarket.tscn::PackedScene::3204994374997638575::1796195516::0::1::::<><>::res://Script/BlackMarket/BlackMarket.cs<>res://Script/BlackMarket/MarketInventory.cs<>uid://cg6l5bt0kkhck::::res://Scene/BlackMarket/MarketCards.tscn<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/BlackMarket/CardInteraction.cs<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres
-BlackMarketStock.tscn::PackedScene::5948899611356462460::1796195516::0::1::::<><>::res://Script/BlackMarket/BallDisplay.cs<>res://Script/BlackMarket/BlackMarketStock.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres<>uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png<>uid://bt23j0pajr8l6::::res://Scene/BlackMarket/BlackMarrketBallVisuel.tscn<>res://Script/BlackMarket/BallInfo.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres<>uid://c6qnl6byv3avq::::res://Assets/Shop/Suitcase.png<>res://Script/BlackMarket/BallInfoListener.cs<>res://Script/BlackMarket/BallUpgrader.cs<>uid://bva5cqe6tsnyv::::res://Assets/Shop/BlackMarketSHop.png<>uid://dcfaflmpswmf8::::res://Assets/Place Holder/Pannel2.png<>uid://bodo75yrlrede::::res://Assets/Place Holder/Pannel1.png<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>res://Script/BlackMarket/BlackMarketMoneyControler.cs<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres
-BlackMarrketBallVisuel.tscn::PackedScene::3777464396386488945::1796195516::0::1::::<><>::res://Script/BlackMarket/BlackMarrketBallVisuel.cs<>uid://owqllxj22vva::::res://Assets/Ball/Mini/MiniBallBlack.png
+::res://Scene/Bingo Ticket/::1796415791
+BasicTicket.tscn::PackedScene::5871460176427517314::1796382410::0::1::::<><>::res://Script/Ticket/BasicTicket.cs<>uid://b7gic1ar1gq8v::::res://Assets/TicketTable/3x3 Ticket Table.png<>res://Script/Shake.cs
+BingoCell.tscn::PackedScene::155279154840401014::1796415791::0::1::::<><>::res://Script/Cell/BingoCell.cs<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>res://Script/Cell/CellStamped.cs<>uid://cn6t51lbjnoj7::::res://Assets/shit/Stamped.png<>res://Script/Shake.cs
+GameScreen.tscn::PackedScene::7634805204828243017::1796415790::0::1::::<><>::res://Script/GameManager.cs<>res://Script/MoneyLabel.cs<>uid://b7y4gqywg84qt::::res://Scene/Shop.tscn<>uid://v355vco84ne0::::res://Assets/shit/Floor.png<>uid://d3f801vdv728e::::res://Assets/Place Holder/TablePied.png<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>res://Script/Ticket/TicketSpawner.cs<>uid://qmr6h1pf8rgc::::res://Assets/Shop/Pannel.png<>uid://bh5dliaim31oj::::res://Assets/shit/Tablette_table.png<>res://Script/Ticket/TicketQueu.cs<>res://Script/BallPriceLabel.cs<>uid://jmxvaav3a21n::::res://Scene/TicketSpot.tscn<>res://Script/Ticket/TicketMoover.cs<>uid://2fgbsm3m67jt::::res://Scene/BingoCage.tscn<>uid://8777xu40ys6q::::res://Scene/TicketFullScreen.tscn<>res://Script/GameScreenManager.cs<>res://Script/AugmentCountdwon.cs<>uid://3urw8crdql6v::::res://Assets/Bell/Bell.png<>res://Script/MenuButton.cs<>res://Script/MoneyController.cs<>uid://blwr13g2vv4c6::::res://Scene/BlackMarket/BlackMarket.tscn<>uid://dqayglo6b0yqj::::res://Assets/Bell/BellSprite.png<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres<>uid://ds7rx0k30ifoo::::res://Scene/TicketPrinter.tscn<>res://Script/PauseScreen.cs<>uid://s21l043gxyop::::res://Assets/Shop/tablette_bouton_orange_sasnbords.png<>uid://bqv3xrd5c1nc3::::res://Resource/SceneEventRes.tres<>uid://j4us34xd8qpr::::res://Assets/shit/TicketSpot.png<>uid://n7osy3bn7vvx::::res://Assets/BingoCage/BoullierFull.png<>res://Script/Shake.cs<>uid://dtgnkdu1306ll::::res://Assets/shit/TicketPrinter.png<>res://Script/MoneyRanking.cs<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>res://Script/RankingCheck.cs<>res://Script/GameOver.cs
+::res://Scene/BlackMarket/::1796382410
+BlackMarket.tscn::PackedScene::3204994374997638575::1796382410::0::1::::<><>::res://Script/BlackMarket/BlackMarket.cs<>res://Script/BlackMarket/MarketInventory.cs<>uid://cg6l5bt0kkhck::::res://Scene/BlackMarket/MarketCards.tscn<>uid://vdamoupmofu::::res://Resource/RunBallInventoryRes.tres<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>res://Script/BlackMarket/CardInteraction.cs<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres
+BlackMarketStock.tscn::PackedScene::5948899611356462460::1796244154::0::1::::<><>::res://Script/BlackMarket/BallDisplay.cs<>res://Script/BlackMarket/BlackMarketStock.cs<>uid://bg2mexdji86ly::::res://Resource/PlayerStatusRes.tres<>uid://bj0hv3v1yygde::::res://Resource/Balls/BasicBallRes.tres<>uid://cvcdk4w7avvmp::::res://Resource/Balls/CrossBallRes.tres<>uid://b8khcb3idblqf::::res://Resource/Balls/GoldenBall.tres<>uid://btoe7iud8jlr5::::res://Resource/Balls/MultiplierBallRes.tres<>uid://3p22rh876ixi::::res://Resource/Balls/RandomBallRes.tres<>uid://8sppcp1qm8og::::res://Resource/Balls/SquareBallRes.tres<>uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png<>uid://bt23j0pajr8l6::::res://Scene/BlackMarket/BlackMarrketBallVisuel.tscn<>res://Script/BlackMarket/BallInfo.cs<>uid://dxx6w24ue3ov::::res://font/determination.ttf<>uid://bymfba4m4jhyw::::res://Resource/Balls/RedoBallRes.tres<>uid://c6qnl6byv3avq::::res://Assets/Shop/Suitcase.png<>res://Script/BlackMarket/BallInfoListener.cs<>res://Script/BlackMarket/BallUpgrader.cs<>uid://bva5cqe6tsnyv::::res://Assets/Shop/BlackMarketSHop.png<>uid://dcfaflmpswmf8::::res://Assets/Place Holder/Pannel2.png<>uid://bodo75yrlrede::::res://Assets/Place Holder/Pannel1.png<>uid://csstirmsxk1eu::::res://font/Pixeled.ttf<>res://Script/BlackMarket/BlackMarketMoneyControler.cs<>uid://dhaja8f3856qr::::res://Resource/SaveEvent.tres
+BlackMarrketBallVisuel.tscn::PackedScene::3777464396386488945::1796244154::0::1::::<><>::res://Script/BlackMarket/BlackMarrketBallVisuel.cs<>uid://owqllxj22vva::::res://Assets/Ball/Mini/MiniBallBlack.png
 MarketCards.tscn::PackedScene::5258691683352111674::1795897193::0::1::::<><>::uid://bt73bkxjgxxpb::::res://Assets/Shop/BlackMarketCard.png<>res://Script/BlackMarket/MarketCardUI.cs<>uid://bbf75fv7p6dw8::::res://Assets/Ball/Red Ball.png<>uid://dxx6w24ue3ov::::res://font/determination.ttf
-::res://Script/::1796195514
+::res://Script/::1796378754
 AudioManager.cs::CSharpScript::-1::1795950736::0::1::::<>Node<>::
 AugmentCountdwon.cs::CSharpScript::-1::1796195514::0::1::::<>Node<>::
 AutoFiller.cs::CSharpScript::-1::1796158715::0::1::::<>Node<>::
@@ -214,18 +223,18 @@ AutoStamper.cs::CSharpScript::-1::1796158684::0::1::::<>Node<>::
 BallPriceLabel.cs::CSharpScript::-1::1787581712::0::1::::<>Label<>::
 BingoLabel.cs::CSharpScript::-1::1790950305::0::1::::<>RichTextLabel<>::
 CustomCursor.cs::CSharpScript::-1::1795773564::0::1::::<>Node<>::
-GameManager.cs::CSharpScript::-1::1795798079::0::1::::<>Node<>::
+GameManager.cs::CSharpScript::-1::1796378754::0::1::::<>Node<>::
 GameOver.cs::CSharpScript::-1::1796195465::0::1::::<>Control<>::
 GameScreenManager.cs::CSharpScript::-1::1795967749::0::1::::<>Node<>::
 IUpgradeGroup.cs::CSharpScript::-1::1789131451::0::1::::<><>::
 MenuButton.cs::CSharpScript::-1::1795898752::0::1::::<>Button<>::
 MoneyController.cs::CSharpScript::-1::1795862699::0::1::::<>Node<>::
-MoneyLabel.cs::CSharpScript::-1::1795798079::0::1::::<>Label<>::
-MoneyRanking.cs::CSharpScript::-1::1796156811::0::1::::<>Node<>::
+MoneyLabel.cs::CSharpScript::-1::1796243345::0::1::::<>Label<>::
+MoneyRanking.cs::CSharpScript::-1::1796378172::0::1::::<>Node<>::
 PauseScreen.cs::CSharpScript::-1::1796194631::0::1::::<>Control<>::
 PrinterUpgrade.cs::CSharpScript::-1::1796158356::0::1::::<><>::
 RankData.cs::CSharpScript::-1::1791819056::0::1::::<>RefCounted<>::
-RankingCheck.cs::CSharpScript::-1::1796156534::0::1::::<>Node<>::
+RankingCheck.cs::CSharpScript::-1::1796244135::0::1::::<>Node<>::
 SceneSwitcher.cs::CSharpScript::-1::1795727925::0::1::::<>Node2D<>::
 ScreenManager.cs::CSharpScript::-1::1795887650::0::1::::<>Node2D<>::
 Shake.cs::CSharpScript::-1::1792002735::0::1::::<>Node<>::
@@ -234,7 +243,7 @@ ShakeCamera2D.cs::CSharpScript::-1::1790930095::0::1::::<>Camera2D<>::
 BallData.cs::CSharpScript::-1::1796150224::0::1::::<><>::
 BingoBall.cs::CSharpScript::-1::1793286669::0::1::::<>Node2D<>::
 BingoCageUpgrade.cs::CSharpScript::-1::1796157918::0::1::::<><>::
-::res://Script/BingoBalls/BallEffect/::1796149065
+::res://Script/BingoBalls/BallEffect/::1796376303
 BasicBall.cs::CSharpScript::-1::1795872710::0::1::::BasicBall<>BallEffectRes<>::
 CrossBall.cs::CSharpScript::-1::1795873077::0::1::::CrossBall<>BallEffectRes<>::
 GoldenBall.cs::CSharpScript::-1::1795966947::0::1::::GoldenBall<>BallEffectRes<>::
@@ -242,7 +251,7 @@ IBallEffect.cs::CSharpScript::-1::1795873075::0::1::::<><>::
 MultiplierBall.cs::CSharpScript::-1::1795872966::0::1::::MultiplierBall<>BallEffectRes<>::
 RandomBall.cs::CSharpScript::-1::1795872964::0::1::::RandomBall<>BallEffectRes<>::
 RedoBall.cs::CSharpScript::-1::1796149065::0::1::::<>BallEffectRes<>::
-SquarreBall.cs::CSharpScript::-1::1795872962::0::1::::<><>::
+SquareBall.cs::CSharpScript::-1::1796375988::0::1::::<>BallEffectRes<>::
 ::res://Script/BingoCage/::1796158119
 AutoBall.cs::CSharpScript::-1::1796158119::0::1::::<>Node<>::
 BallListManager.cs::CSharpScript::-1::1793268504::0::1::::<>Node<>::
@@ -251,34 +260,34 @@ BallTimer.cs::CSharpScript::-1::1789651280::0::1::::<>Node2D<>::
 BallVisualDisplayer.cs::CSharpScript::-1::1793303128::0::1::::<>Node2D<>::
 BingoCage.cs::CSharpScript::-1::1795889459::0::1::::<>Node<>::
 CrankManager.cs::CSharpScript::-1::1796158017::0::1::::<>Node<>::
-::res://Script/BlackMarket/::1796195360
+::res://Script/BlackMarket/::1796375628
 BagContaining.cs::CSharpScript::-1::1795873102::0::1::::<><>::
 BallBag.cs::CSharpScript::-1::1795873120::0::1::::<>Control<>::
 BallDisplay.cs::CSharpScript::-1::1795872032::0::1::::<>Node<>::
 BallInfo.cs::CSharpScript::-1::1795860889::0::1::::<>Node<>::
 BallInfoListener.cs::CSharpScript::-1::1795872032::0::1::::<>Node2D<>::
 BallUpgrader.cs::CSharpScript::-1::1796195360::0::1::::<>Node<>::
-BlackMarket.cs::CSharpScript::-1::1796146968::0::1::::<>Control<>::
+BlackMarket.cs::CSharpScript::-1::1796375628::0::1::::<>Control<>::
 BlackMarketMoneyControler.cs::CSharpScript::-1::1795872032::0::1::::<>Node<>::
 BlackMarketStock.cs::CSharpScript::-1::1795810412::0::1::::<>Control<>::
 BlackMarrketBallVisuel.cs::CSharpScript::-1::1795861792::0::1::::<>TextureRect<>::
 CardInteraction.cs::CSharpScript::-1::1795870107::0::1::::<>Node2D<>::
 MarketCardUI.cs::CSharpScript::-1::1795872032::0::1::::<>Control<>::
 MarketInventory.cs::CSharpScript::-1::1795872032::0::1::::<>Node<>::
-::res://Script/Cell/::1795950755
-BingoCell.cs::CSharpScript::-1::1793890037::0::1::::<>Control<>::
+::res://Script/Cell/::1796400966
+BingoCell.cs::CSharpScript::-1::1796400966::0::1::::<>Control<>::
 CellStamped.cs::CSharpScript::-1::1795950755::0::1::::<>Node2D<>::
 ::res://Script/PlayerSave/::1795967009
 PlayerDataSave.cs::CSharpScript::-1::1795967009::0::1::::<><>::
 SaveManager.cs::CSharpScript::-1::1795966930::0::1::::<>Node<>::
-::res://Script/Res/::1796156948
+::res://Script/Res/::1796415784
 BallEffectRes.cs::CSharpScript::-1::1795872557::0::1::::BallEffectRes<>Resource<>::
 BallRes.cs::CSharpScript::-1::1795872665::0::1::::BallRes<>Resource<>::
-PlayerDataRes.cs::CSharpScript::-1::1796156948::0::1::::<>Resource<>::
+PlayerDataRes.cs::CSharpScript::-1::1796415784::0::1::::<>Resource<>::
 RunBallInventoryRes.cs::CSharpScript::-1::1795966942::0::1::::<>Resource<>::
 SaveEvent.cs::CSharpScript::-1::1795857840::0::1::::<>Resource<>::
 SceneEvent.cs::CSharpScript::-1::1795726047::0::1::::<>Resource<>::
-::res://Script/Shop/::1796194366
+::res://Script/Shop/::1796416339
 AutoTicketPrinting.cs::CSharpScript::-1::1796158387::0::1::::<>Node<>::
 LockedItem.cs::CSharpScript::-1::1793814496::0::1::::<>Control<>::
 PrinterManager.cs::CSharpScript::-1::1789204194::0::1::::<>Node<>::
@@ -287,26 +296,26 @@ SelectorManager.cs::CSharpScript::-1::1789211051::0::1::::<>Control<>::
 Shop.cs::CSharpScript::-1::1796157599::0::1::::<>Control<>::
 ShopUpgradeItem.cs::CSharpScript::-1::1793814924::0::1::::<>Control<>::
 TicketPrinter.cs::CSharpScript::-1::1789307493::0::1::::<>Control<>::
-TicketShopItem.cs::CSharpScript::-1::1796194366::0::1::::<>Node<>::
+TicketShopItem.cs::CSharpScript::-1::1796416339::0::1::::<>Node<>::
 TicketShoptContainer.cs::CSharpScript::-1::1795895414::0::1::::<>GridContainer<>::
-::res://Script/Ticket/::1796194366
+::res://Script/Ticket/::1796413880
 BasicTicket.cs::CSharpScript::-1::1787495356::0::1::::<>Control<>::
-BingoManager.cs::CSharpScript::-1::1796194366::0::1::::<>Node2D<>::
-Ticket.cs::CSharpScript::-1::1795963831::0::1::::<>Control<>::
+BingoManager.cs::CSharpScript::-1::1796413880::0::1::::<>Node2D<>::
+Ticket.cs::CSharpScript::-1::1796401543::0::1::::<>Control<>::
 TicketEventBus.cs::CSharpScript::-1::1795967132::0::1::::<>Node<>::
-TicketFullScreen.cs::CSharpScript::-1::1795951967::0::1::::<>Control<>::
+TicketFullScreen.cs::CSharpScript::-1::1796402130::0::1::::<>Control<>::
 TicketMoover.cs::CSharpScript::-1::1795787994::0::1::::<>Node2D<>::
 TicketNumbersManager.cs::CSharpScript::-1::1795873057::0::1::::<><>::
 TicketQueu.cs::CSharpScript::-1::1788699034::0::1::::<>Node<>::
 TicketShoptButton.cs::CSharpScript::-1::1795798079::0::1::::<>TextureButton<>::
 TicketSpawner.cs::CSharpScript::-1::1795963976::0::1::::<>Node<>::
-TicketSpot.cs::CSharpScript::-1::1795967741::0::1::::<>Node2D<>::
+TicketSpot.cs::CSharpScript::-1::1796382331::0::1::::<>Node2D<>::
 TicketVisualManager.cs::CSharpScript::-1::1787495356::0::1::::<>Node<>::
-::res://Script/Ticket/Res/::1789209637
-TicketData.cs::CSharpScript::-1::1789209637::0::1::::TicketData<>Resource<>::
-::res://Script/TicketSpot/::1796194400
+::res://Script/Ticket/Res/::1796401532
+TicketData.cs::CSharpScript::-1::1796401532::0::1::::TicketData<>Resource<>::
+::res://Script/TicketSpot/::1796382408
 AutoBingo.cs::CSharpScript::-1::1796158780::0::1::::<>Node<>::
-AutoFillerVisualMover.cs::CSharpScript::-1::1793736297::0::1::::<>Node<>::
+AutoFillerVisualMover.cs::CSharpScript::-1::1796382408::0::1::::<>Node<>::
 SpotInteractionManager.cs::CSharpScript::-1::1795862698::0::1::::<>Node<>::
 TicketSpotUpgradeButton.cs::CSharpScript::-1::1792246544::0::1::::<>TextureButton<>::
 TicketSpotUpgradeManager.cs::CSharpScript::-1::1788096599::0::1::::<>Node<>::

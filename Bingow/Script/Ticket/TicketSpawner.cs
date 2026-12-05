@@ -4,7 +4,6 @@ using System;
 public partial class TicketSpawner : Node
 {
     [Export] private Node2D ticketContainerRef;
-    [Export] private RunBallInventoryRes runBallInventory;
     [Export] private Marker2D printerPos;
     public event Action<Ticket> OnTicketAdded;
 
@@ -18,7 +17,7 @@ public partial class TicketSpawner : Node
         Ticket lNewTicket = (Ticket)pTicketDataToSpawn.TicketScene.Instantiate();
         ticketContainerRef.AddChild(lNewTicket);
 
-        lNewTicket.Initialize(pTicketDataToSpawn, runBallInventory.ballDataRegistry.Count - 1);
+        lNewTicket.Initialize(pTicketDataToSpawn);
         AnimNewTicket(lNewTicket, pIsPrintend);
     }
 

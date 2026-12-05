@@ -1,21 +1,18 @@
-[gd_resource type="Resource" script_class="BallRes" load_steps=6 format=3 uid="uid://8sppcp1qm8og"]
+[gd_resource type="Resource" script_class="BallRes" load_steps=5 format=3 uid="uid://8sppcp1qm8og"]
 
-[ext_resource type="Script" path="res://Script/BingoBalls/BallEffect/RandomBall.cs" id="1_4defl"]
 [ext_resource type="Script" path="res://Script/Res/BallRes.cs" id="1_5eqcs"]
+[ext_resource type="Resource" uid="uid://d3xn2r2ut53dl" path="res://Resource/BallEffect/SquareBallEffect.tres" id="1_8pakc"]
 [ext_resource type="Texture2D" uid="uid://owqllxj22vva" path="res://Assets/Ball/Mini/MiniBallBlack.png" id="1_bnta1"]
 [ext_resource type="Texture2D" uid="uid://cxpraa2pmth1q" path="res://Assets/Ball/BlackBall.png" id="2_yc3pm"]
-
-[sub_resource type="Resource" id="Resource_wkkx2"]
-script = ExtResource("1_4defl")
 
 [resource]
 script = ExtResource("1_5eqcs")
 ballName = 5
-ballEffect = SubResource("Resource_wkkx2")
+ballEffect = ExtResource("1_8pakc")
 ballDesc = "Coche en carré"
-dropPercents = PackedInt32Array(10, 30, 50, 70)
-ballNumbers = PackedInt32Array(1, 3, 5, 10)
-upgradesPrice = PackedInt32Array(1, 3, 5)
+dropPercents = PackedInt32Array(10, 20, 30, 40, 50)
+ballNumbers = PackedInt32Array(1, 3, 5, 10, 15)
+upgradesPrice = PackedInt32Array(1, 2, 3, 4, 5)
 miniTexture = ExtResource("1_bnta1")
 texture = ExtResource("2_yc3pm")
 isUnlocked = true

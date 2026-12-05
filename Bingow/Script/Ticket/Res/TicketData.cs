@@ -13,8 +13,11 @@ public partial class TicketData : Resource
     [Export] public int SizeLevel { get; private set; } = 1; // Level requiered for the spot to be allowed to set this ticket 
     [Export] public string TicketName { get; private set; } = "Ticket 3x3"; // Level requiered for the spot to be allowed to set this ticket 
     [Export] public Vector2 GridDisplayPosition { get; private set; } // Starting point (X, Y)
-    [Export] public Vector2 GridDisplaySize { get; private set; }     //  lenght & height
-    [Export] public int CellScale { get; private set; }   
+    [Export] public int CellScale { get; private set; }
+    [Export] public int CellSize { get; private set; } = 45;
+    [Export] public int CellSeparation { get; private set; } = 5;
+
+
 
     [Export] public PackedScene TicketScene { get; private set; }
 

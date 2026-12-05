@@ -42,8 +42,8 @@ offset_right = 10.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_horizontal = 0
+size_flags_vertical = 0
 script = ExtResource("1_y54de")
 cellAmountLabelRef = NodePath("CellAmountLabel")
 cellStampedRef = NodePath("CellStamped")
@@ -86,10 +86,12 @@ inkParticlesRef = NodePath("../InkParticles")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
 position = Vector2(34.5, 36)
 shape = SubResource("RectangleShape2D_bxu4j")
 
 [node name="Stamp" type="TextureRect" parent="."]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15

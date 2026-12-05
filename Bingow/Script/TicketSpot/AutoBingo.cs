@@ -11,14 +11,8 @@ public partial class AutoBingo : Upgrade
 
     public void HandleTicketCompleted(Ticket pTicket)
     {
+
         if (!isActive) return;
-        autobingoAnim.Frame = 1;
-
-        Tween tween = CreateTween();
-
-        tween.TweenProperty(autobingoAnim, "global_position", autobingoAnim.GlobalPosition, 1);
-        tween.TweenCallback(Callable.From(() => autobingoAnim.Frame = 0));
-
 
         TicketEventBus.PublishBingoCalled(pTicket, currentReactionTime);
     }
@@ -29,7 +23,6 @@ public partial class AutoBingo : Upgrade
 
         if (isActive)
         {
-            autobingoAnim.Frame = 0;
             autobingoAnim.Visible = true;
         }
     }

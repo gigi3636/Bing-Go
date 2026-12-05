@@ -7,19 +7,24 @@ public partial class PlayerDataRes : Resource
     [Export] public double leaderboardStartUnix = 0;
 
     private const int STARTIN_BINGO_BALLS_AMOUNT = 10;
-    private const int BINGO_BALLS_INCREASE_AMOUNT = 10;
+    private const int START_MONEY_AMOUNT = 25;
+
+    public readonly int[] BINGO_BALLS_INCREASE_AMOUNTS =
+    {
+        5 , 10, 10, 10 , 10, 10,10,10,15
+    };
 
     private readonly int[] BINGO_BALLS_PRICES =
     {
-        1, 2, 5, 15, 45, 150, 500, 1800, 6500, 25000
+        1, 2, 5, 10, 30, 100, 300, 1000, 3000, 10000
     };
 
+    public int bingoBallsIncreaseIndex { get; private set; } = 0;
     private int bingoBallsPriceIndex = 0;
 
     public PlayerDataSave playerDataSave { get; private set; }
     public int playerCurrentMoney { get; private set; }
-
-    private int startMoneyAmount = 100;
+    public int playerTotalMoney { get; private set; }
 
     public int bingoBallsCurrentPrice = 1;
 
@@ -42,12 +47,19 @@ public partial class PlayerDataRes : Resource
     public void AddMoney(int pPmount)
     {
         playerCurrentMoney += pPmount;
+        playerTotalMoney += pPmount;
         ActualiseMoney?.Invoke();
     }
 
     public void AddBalls()
     {
-        currentBingoBallsAmount += BINGO_BALLS_INCREASE_AMOUNT;
+        GD.Print("add " +BINGO_BALLS_INCREASE_AMOUNTS[bingoBallsIncreaseIndex]);
+        currentBingoBallsAmount += BINGO_BALLS_INCREASE_AMOUNTS[bingoBallsIncreaseIndex];
+
+        if (bingoBallsIncreaseIndex < BINGO_BALLS_INCREASE_AMOUNTS.Length - 1)
+        {
+            bingoBallsIncreaseIndex++;
+        }
     }
 
     public void IncreaseBallsPrice()
@@ -69,16 +81,15 @@ public partial class PlayerDataRes : Resource
         DiscountMoney(bingoBallsCurrentPrice);
     }
 
-    public void BuyTick()
-    {
-
-    }
-
     public void StartNewRun()
     {
-        playerCurrentMoney = startMoneyAmount;
+        playerCurrentMoney = START_MONEY_AMOUNT;
+        playerTotalMoney = 0;
+        leaderboardSeed = 0;
+        leaderboardStartUnix = 0;
         currentBingoBallsAmount = STARTIN_BINGO_BALLS_AMOUNT;
 
+        bingoBallsIncreaseIndex = 0;
         bingoBallsPriceIndex = 0;
         bingoBallsCurrentPrice = BINGO_BALLS_PRICES[0];
         ActualiseMoney?.Invoke();

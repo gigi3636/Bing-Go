@@ -5,6 +5,7 @@ using System.Globalization;
 public partial class MoneyLabel : Label
 {
     [Export] private PlayerDataRes playerStatusRes;
+    [Export] private bool isTotalMoney;
 
     private double previousMoney = -1;
     private Tween moneyTween;
@@ -20,7 +21,9 @@ public partial class MoneyLabel : Label
     public void ActualiseMoney()
     {
         double current = playerStatusRes.playerCurrentMoney;
-        Text = FormatMoney(current);
+        if (isTotalMoney) current = playerStatusRes.playerTotalMoney;
+
+        Text = $"{FormatMoney(current)} $";
         PivotOffset = Size / 2f;
 
         if (previousMoney != -1 && !Mathf.IsEqualApprox(current, previousMoney))

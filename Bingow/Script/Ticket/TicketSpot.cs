@@ -12,6 +12,8 @@ public partial class TicketSpot : Node2D
     [Export] private AutoFiller autoFillerRef;
     [Export] private AutoFillerVisualMover autoFillerVisualMoverRef;
     [Export] private AutoBingo autoBingoRef;
+    [Export] private AnimatedSprite2D autobingoAnim;
+    [Export] private RunBallInventoryRes runBallInventory;
 
     [Export] private AnimatedSprite2D capacityLevel;
     
@@ -62,13 +64,18 @@ public partial class TicketSpot : Node2D
     //When a new ticket is draggede in the empty spot
     public void SetNewTicket(Ticket pTicket, bool isAutoFilled)
     {
+        GD.Print("new ticket");
+        pTicket.SetupTicket(runBallInventory.ballDataRegistry.Count - 1);
         isUsed = true;
         pTicket.ZIndex = 10;
         ticketContainer = pTicket;
-         autoStamperRef.SetNewTicket(pTicket);
+        autoStamperRef.SetNewTicket(pTicket);
 
 
         ticketContainer.OnTicketCompleted += autoBingoRef.HandleTicketCompleted;
+        ticketContainer.OnTicketCompleted += (Ticket pTicket) => autobingoAnim.Frame = 1;
+     
+
         if (!isAutoFilled) pTicket.GlobalPosition = ticketPos.GlobalPosition;
         pTicket.OnEndOfTicket += DeleteTicket;
     }
@@ -90,7 +97,9 @@ public partial class TicketSpot : Node2D
     public void DeleteTicket()
     {
         isUsed = false;
+        autobingoAnim.Frame = 0;
         ticketContainer.OnTicketCompleted -= autoBingoRef.HandleTicketCompleted;
+        ticketContainer.OnTicketCompleted -= (Ticket pTicket) => autobingoAnim.Frame = 1;
 
         ticketContainer.OnEndOfTicket -= DeleteTicket;
         ticketContainer.QueueFree();

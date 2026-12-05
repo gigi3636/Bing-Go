@@ -4,6 +4,8 @@ using System.Collections.Generic;
 
 public partial class AutoStamper : Upgrade
 {
+    [Export] private AnimatedSprite2D autobingoAnim;
+
     public Ticket ticketContainer { get; private set; }
     private bool isMoving;
     private int currentNumberStamping;
@@ -123,6 +125,9 @@ public partial class AutoStamper : Upgrade
         {
             scanAnim.Play();
             scanAnim.Visible = true;
+            autobingoAnim.Frame = 0;
+            autobingoAnim.Visible = true;
+
         }
     }
 

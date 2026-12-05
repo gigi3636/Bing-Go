@@ -1,9 +1,9 @@
+TextureRect
 Label
 Control
 Node2D
 Button
 AnimatedSprite2D
-TextureRect
 Sprite2D
 TextureButton
 Panel

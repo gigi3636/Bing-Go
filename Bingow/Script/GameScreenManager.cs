@@ -22,6 +22,19 @@ public partial class GameScreenManager : Node
 
         ticketFullScreenRef.OnTicketStamped += HandleStampedNumbers;
 
+        shopRef.AddUniqueItem("Bingo cage",
+            bingoCageRef.bingoCageUpgrade, shopTextures[2], true,
+            ShopUpgrades.ManualCd,
+            ShopUpgrades.BallPerS,
+            ShopUpgrades.CageCapacity);
+
+        shopRef.AddUniqueItem("Ticket printer",
+            ticketPrinterRef.globalUpgrade, shopTextures[1], true,
+            ShopUpgrades.UnlockPrinter,
+            ShopUpgrades.PintingSpeed,
+            ShopUpgrades.PrinterSize);
+
+
 
         foreach (TicketSpot lTicketSpot in ticketSpotArray)
         {
@@ -36,8 +49,8 @@ public partial class GameScreenManager : Node
 
             shopRef.AddSpotItem(lTicketSpot, shopTextures[0], lTicketSpot.isPrimaryUnlocked,
                 ShopUpgrades.AutoClicker,
-                ShopUpgrades.AutoFiller,
                 ShopUpgrades.AutoBingo,
+                ShopUpgrades.AutoFiller,
                 ShopUpgrades.SizeUpgrade);
 
             lTicketSpot.OnUpgradeShopClicked += shopRef.OpenSpecificWindow;
@@ -46,17 +59,7 @@ public partial class GameScreenManager : Node
         }
         shopRef.OnAnyItemUpgradeRequested += moneyControllerRef.UpgradeAugment;
 
-        shopRef.AddUniqueItem("Ticket printer",
-            ticketPrinterRef.globalUpgrade, shopTextures[1], true,
-            ShopUpgrades.UnlockPrinter,
-            ShopUpgrades.PintingSpeed,
-            ShopUpgrades.PrinterSize);
 
-        shopRef.AddUniqueItem("Bingo cage",
-            bingoCageRef.bingoCageUpgrade, shopTextures[2], true,
-            ShopUpgrades.ManualCd,
-            ShopUpgrades.BallPerS,
-            ShopUpgrades.CageCapacity);
 
     }
 

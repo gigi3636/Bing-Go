@@ -14,7 +14,7 @@ public partial class BingoCell : Control
 
     public event Action<int> OnCellStamped;
 
-    public void Initialize(int pCellAmount, Vector2I pCellId, bool pIsCellCheck, int pCellScale)
+    public void Initialize(int pCellAmount, Vector2I pCellId, bool pIsCellCheck, int pCellScale, int pCellSize)
     {
         cellAmountLabelRef.Text = pCellAmount.ToString();
         cellNumbers = pCellAmount;
@@ -22,8 +22,14 @@ public partial class BingoCell : Control
         cellAmountLabelRef.LabelSettings.FontSize = pCellScale;
         cellStampedRef.Initialize(pCellScale);
         cellStampedRef.SetInitialState(pIsCellCheck);
-        cellAmountLabelRef.OffsetTop = -4;
-        cellAmountLabelRef.OffsetBottom = -4;
+        CustomMinimumSize = new Vector2(pCellSize, pCellSize);
+        cellAmountLabelRef.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        cellAmountLabelRef.OffsetLeft = 0;
+        cellAmountLabelRef.OffsetRight = 0;
+        cellAmountLabelRef.OffsetTop = 0;
+        cellAmountLabelRef.OffsetBottom = 0;
+        cellAmountLabelRef.HorizontalAlignment = HorizontalAlignment.Center;
+        cellAmountLabelRef.VerticalAlignment = VerticalAlignment.Center;
     }
 
     public void UpdateCellState(bool pIsCellCheck)

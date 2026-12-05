@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -27,14 +28,13 @@ public abstract partial class Ticket : Control
     public int sizeLevel { get; private set; }
 
     public int cellScale { get; private set; }
-
+    public int cellSize { get; private set; }
+    public int cellSeparation { get; private set; }
     public int Column => column; // Geteur public exterieur
     public int Value => value;
     public PackedScene CellScene => cellScene;
 
     public event Action<Ticket> OnTicketCompleted;
-
-    protected int higherNumber;
 
     protected List<int> ticketNumbers;
     public List<int> winningLineNumbers { get; private set; } = new List<int>();
@@ -43,13 +43,14 @@ public abstract partial class Ticket : Control
 
     public event Action OnEndOfTicket;
     
-    public virtual void Initialize(TicketData pData, int pHigherNumber)
+    public virtual void Initialize(TicketData pData)
     {
         // Get all the ticket data from the resource
         column = pData.Column;
         row = pData.Row;
         value = pData.Value;
-        higherNumber = pHigherNumber;   //normalement scale avec le joueur A PA OUBLIER ########################################################################
+        cellSize = pData.CellSize;
+        cellSeparation = pData.CellSeparation;
         //higherNumber = column * row;
         cellScene = pData.CellScene;
         sizeLevel = pData.SizeLevel;
@@ -57,7 +58,6 @@ public abstract partial class Ticket : Control
         ticketFullVisual = pData.TicketFullVisual;
 
         gridDisplayPosition = pData.GridDisplayPosition;
-        gridDisplaySize = pData.GridDisplaySize;
         cellScale = pData.CellScale;
 
         // Create a new empty List of number for the ticket
@@ -66,16 +66,24 @@ public abstract partial class Ticket : Control
 
 
         //Scale = new Vector2(TICKET_BASIC_SCALE, TICKET_BASIC_SCALE);
-        SetupTicket();
-        
+
+
     }
+
+    public Vector2 ComputeGridSize()
+    {
+        float w = column * cellSize + (column - 1) * cellSeparation;
+        float h = row * cellSize + (row - 1) * cellSeparation;
+        return new Vector2(w, h);
+    }
+
 
     public async Task SetMoving(float pMovingTime)
     {
         isMoving = true;
-
+        ZIndex = 100;
         await ToSignal(GetTree().CreateTimer(pMovingTime), "timeout");
-
+        ZIndex = 10;
         isMoving = false;
     }
 
@@ -208,6 +216,7 @@ public abstract partial class Ticket : Control
         OnEndOfTicket?.Invoke();
     }
 
-    protected abstract void SetupTicket();
+    public abstract void SetupTicket(int pHigherNumber);
+
 
 }

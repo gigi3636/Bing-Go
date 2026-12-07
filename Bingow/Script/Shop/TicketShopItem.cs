@@ -18,7 +18,7 @@ public partial class TicketShopItem : Node
         tikcetPriceRef.Text =  $"{ ticketRef.Cost.ToString() + " $" }";
 
         buyButtonRef.Initialize(ticketRef);
-        UpdateTicket(10);
+        UpdateTicket(100);
     }
 
     public void UpdateTicket(int pBallAmount)

@@ -4,14 +4,14 @@ using System;
 public partial class PlayerDataRes : Resource
 {
     [Export] public int leaderboardSeed = 0;
-    [Export] public double leaderboardStartUnix = 0;
+    [Export] public double leaderboardStartUnix = 200;
 
-    private const int STARTIN_BINGO_BALLS_AMOUNT = 10;
-    private const int START_MONEY_AMOUNT = 25;
+    private const int STARTIN_BINGO_BALLS_AMOUNT = 100;
+    private const int START_MONEY_AMOUNT = 300000000;
 
     public readonly int[] BINGO_BALLS_INCREASE_AMOUNTS =
     {
-        5 , 10, 10, 10 , 10, 10,10,10,15
+        5 , 5, 10, 10 , 10, 10,10,15,15
     };
 
     private readonly int[] BINGO_BALLS_PRICES =

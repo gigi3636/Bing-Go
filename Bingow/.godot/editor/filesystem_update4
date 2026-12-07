@@ -1,3 +1,22 @@
+res://Scene/Main.tscn
+res://Resource/Ticket/6x6TicketData.tres
+res://Script/Shop/TicketShopItem.cs
+res://Script/Ticket/BingoManager.cs
+res://Resource/Balls/MultiplierBallRes.tres
+res://Resource/Balls/RandomBallRes.tres
+res://Resource/Balls/SquareBallRes.tres
+res://Scene/TitleScreen.tscn
+res://Scene/Bingo Ticket/GameScreen.tscn
+res://Scene/TicketFullScreen.tscn
+res://Scene/Shop.tscn
+res://Scene/Bingo Ticket/BingoCell.tscn
+res://Scene/TicketSpot.tscn
+res://Scene/BlackMarket/BlackMarketStock.tscn
+res://Scene/BlackMarket/BlackMarrketBallVisuel.tscn
+res://Scene/BlackMarket/BlackMarket.tscn
+res://Scene/Bingo Ticket/BasicTicket.tscn
+res://Scene/TicketShopButton.tscn
+res://Scene/TicketShoptItem.tscn
 res://Script/AudioManager.cs
 res://Script/AugmentCountdwon.cs
 res://Script/AutoFiller.cs
@@ -63,7 +82,6 @@ res://Script/Shop/SelectorManager.cs
 res://Script/Shop/Shop.cs
 res://Script/Shop/ShopUpgradeItem.cs
 res://Script/Shop/TicketPrinter.cs
-res://Script/Shop/TicketShopItem.cs
 res://Script/Shop/TicketShoptContainer.cs
 res://Script/TicketSpot/AutoBingo.cs
 res://Script/TicketSpot/AutoFillerVisualMover.cs
@@ -74,7 +92,6 @@ res://Script/TicketSpot/TicketSpotUpgradeScreen.cs
 res://Script/TicketSpot/Upgrade.cs
 res://Script/TicketSpot/VisualManager.cs
 res://Script/Ticket/BasicTicket.cs
-res://Script/Ticket/BingoManager.cs
 res://Script/Ticket/Res/TicketData.cs
 res://Script/Ticket/Ticket.cs
 res://Script/Ticket/TicketEventBus.cs
@@ -86,20 +103,3 @@ res://Script/Ticket/TicketSpawner.cs
 res://Script/Ticket/TicketSpot.cs
 res://Script/Ticket/TicketVisualManager.cs
 res://Script/VisualAnimation/TicketShoptJuice.cs
-res://Scene/Bingo Ticket/GameScreen.tscn
-res://Resource/Ticket/6x6TicketData.tres
-res://Resource/Balls/MultiplierBallRes.tres
-res://Resource/Balls/RandomBallRes.tres
-res://Resource/Balls/SquareBallRes.tres
-res://Scene/Main.tscn
-res://Scene/TitleScreen.tscn
-res://Scene/TicketFullScreen.tscn
-res://Scene/Shop.tscn
-res://Scene/Bingo Ticket/BingoCell.tscn
-res://Scene/TicketSpot.tscn
-res://Scene/BlackMarket/BlackMarketStock.tscn
-res://Scene/BlackMarket/BlackMarrketBallVisuel.tscn
-res://Scene/BlackMarket/BlackMarket.tscn
-res://Scene/Bingo Ticket/BasicTicket.tscn
-res://Scene/TicketShopButton.tscn
-res://Scene/TicketShoptItem.tscn

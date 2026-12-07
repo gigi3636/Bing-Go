@@ -16,7 +16,7 @@ public partial class RankingCheck : Node
 
     [Export]
     public double[] RoundTargetMoney { get; private set; } =
-        { 120, 450, 1800, 8500, 40000, 190000, 900000, 4500000, 22000000, 110000000 };
+        { 100, 450, 1800, 8500, 40000, 190000, 900000, 4500000, 22000000, 110000000 };
 
     public const int PLAYER_START = 100;
 

@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\shop\\ticketshopitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\shop\\ticketshopitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\shop\\shop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\shop\\shop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\res\\playerdatares.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\res\\playerdatares.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -11,20 +19,16 @@
       "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\augmentcountdwon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\ticket\\basicticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\ticket\\basicticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\rankingcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\rankingcheck.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\ticket\\ticketspot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\ticket\\ticketspot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\playersave\\playerdatasave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\playersave\\playerdatasave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\ticket\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\ticket\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\ticket\\ticketspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\ticket\\ticketspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|c:\\users\\kheol\\documents\\isart\\bing-go\\bingow\\script\\moneyranking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51A777C4-59CF-4415-A767-EF98A5861B00}|Bingow.csproj|solutionrelative:script\\moneyranking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,73 +38,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 875,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 14,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AugmentCountdwon.cs",
-              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\AugmentCountdwon.cs",
-              "RelativeDocumentMoniker": "Script\\AugmentCountdwon.cs",
-              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\AugmentCountdwon.cs",
-              "RelativeToolTip": "Script\\AugmentCountdwon.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T12:08:52.16Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "PlayerDataRes.cs",
-              "DocumentMoniker": "C:\\USERS\\KHEOL\\DOCUMENTS\\ISART\\BING-GO\\BINGOW\\Script\\Res\\PlayerDataRes.cs",
-              "RelativeDocumentMoniker": "Script\\Res\\PlayerDataRes.cs",
-              "ToolTip": "C:\\USERS\\KHEOL\\DOCUMENTS\\ISART\\BING-GO\\BINGOW\\Script\\Res\\PlayerDataRes.cs",
-              "RelativeToolTip": "Script\\Res\\PlayerDataRes.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T12:07:52.076Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "BasicTicket.cs",
-              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\BasicTicket.cs",
-              "RelativeDocumentMoniker": "Script\\Ticket\\BasicTicket.cs",
-              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\BasicTicket.cs",
-              "RelativeToolTip": "Script\\Ticket\\BasicTicket.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T12:01:09.845Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "TicketSpawner.cs",
-              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\TicketSpawner.cs",
-              "RelativeDocumentMoniker": "Script\\Ticket\\TicketSpawner.cs",
-              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\TicketSpawner.cs",
-              "RelativeToolTip": "Script\\Ticket\\TicketSpawner.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T11:59:46.372Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Ticket.cs",
-              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\Ticket.cs",
-              "RelativeDocumentMoniker": "Script\\Ticket\\Ticket.cs",
-              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\Ticket.cs",
-              "RelativeToolTip": "Script\\Ticket\\Ticket.cs",
-              "ViewState": "AgIAAEQAAAAAAAAAAAAqwCwAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T11:58:46.637Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
@@ -159,15 +98,93 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TicketSpot.cs",
-              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\TicketSpot.cs",
-              "RelativeDocumentMoniker": "Script\\Ticket\\TicketSpot.cs",
-              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Ticket\\TicketSpot.cs",
-              "RelativeToolTip": "Script\\Ticket\\TicketSpot.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAswEMAAABHAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "TicketShopItem.cs",
+              "DocumentMoniker": "C:\\USERS\\KHEOL\\DOCUMENTS\\ISART\\BING-GO\\BINGOW\\Script\\Shop\\TicketShopItem.cs",
+              "RelativeDocumentMoniker": "Script\\Shop\\TicketShopItem.cs",
+              "ToolTip": "C:\\USERS\\KHEOL\\DOCUMENTS\\ISART\\BING-GO\\BINGOW\\Script\\Shop\\TicketShopItem.cs",
+              "RelativeToolTip": "Script\\Shop\\TicketShopItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T11:58:08.778Z",
+              "WhenOpened": "2026-12-06T14:22:58.045Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Shop.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Shop\\Shop.cs",
+              "RelativeDocumentMoniker": "Script\\Shop\\Shop.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Shop\\Shop.cs",
+              "RelativeToolTip": "Script\\Shop\\Shop.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T14:22:28.313Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PlayerDataSave.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\PlayerSave\\PlayerDataSave.cs",
+              "RelativeDocumentMoniker": "Script\\PlayerSave\\PlayerDataSave.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\PlayerSave\\PlayerDataSave.cs",
+              "RelativeToolTip": "Script\\PlayerSave\\PlayerDataSave.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T13:24:59.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RankingCheck.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\RankingCheck.cs",
+              "RelativeDocumentMoniker": "Script\\RankingCheck.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\RankingCheck.cs",
+              "RelativeToolTip": "Script\\RankingCheck.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T19:26:59.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MoneyRanking.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\MoneyRanking.cs",
+              "RelativeDocumentMoniker": "Script\\MoneyRanking.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\MoneyRanking.cs",
+              "RelativeToolTip": "Script\\MoneyRanking.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T19:25:34.271Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AugmentCountdwon.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\AugmentCountdwon.cs",
+              "RelativeDocumentMoniker": "Script\\AugmentCountdwon.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\AugmentCountdwon.cs",
+              "RelativeToolTip": "Script\\AugmentCountdwon.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T12:08:52.16Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PlayerDataRes.cs",
+              "DocumentMoniker": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Res\\PlayerDataRes.cs",
+              "RelativeDocumentMoniker": "Script\\Res\\PlayerDataRes.cs",
+              "ToolTip": "C:\\Users\\kheol\\Documents\\Isart\\Bing-Go\\Bingow\\Script\\Res\\PlayerDataRes.cs",
+              "RelativeToolTip": "Script\\Res\\PlayerDataRes.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T12:07:52.076Z",
               "EditorCaption": ""
             }
           ]

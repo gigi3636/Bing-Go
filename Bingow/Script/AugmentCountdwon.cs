@@ -3,7 +3,7 @@ using System;
 
 public partial class AugmentCountdwon : Node
 {
-    private const float COUNTDOWN_TIME = 180;
+    private const float COUNTDOWN_TIME = 30;
     [Export] private Label countdownLabelRef;
     [Export] private RunBallInventoryRes runBallInventory;
     [Export] private PlayerDataRes playerData;
